@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Download repositories as source archives and index them. Nothing downloaded is executed.
 
-Usage: build_index.py REPOS.json INDEX.db [SECONDS] [--named-only]
+Usage: build_index.py REPOS.json INDEX.db [SECONDS] [--named-only] [--part=0/4]
 --named-only keeps just what the search site shows, which needs far less memory and disk.
+--part=I/N handles every Nth repository starting at I, so that several machines can share the work.
 """
 import json, os, signal, sys, tempfile, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -43,8 +44,11 @@ def download(repo, named_only):
         return L.rows_of((name, path), named_only)
 
 
-def main(listing, out, seconds, named_only=False):
-    repos = json.load(open(listing))
+def main(listing, out, seconds, named_only=False, part="0/1"):
+    with open(listing) as f:
+        repos = json.load(f)
+    which, parts = map(int, part.split("/"))
+    repos = repos[which::parts]
     db = L.connect(out)
     done = {r[0] for r in db.execute("SELECT name FROM repo")}
     todo = sorted((r for r in repos if r["name"] not in done), key=lambda r: not r.get("required"))
@@ -72,5 +76,6 @@ def main(listing, out, seconds, named_only=False):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--named-only"]
-    main(args[0], args[1], float(args[2]) if len(args) > 2 else 1e9, len(args) < len(sys.argv) - 1)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    flags = dict(a[2:].partition("=")[::2] for a in sys.argv[1:] if a.startswith("--"))
+    main(args[0], args[1], float(args[2]) if len(args) > 2 else 1e9, "named-only" in flags, flags.get("part", "0/1"))

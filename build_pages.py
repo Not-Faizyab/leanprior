@@ -24,10 +24,10 @@ PAGE = """<!DOCTYPE html>
 <h1>{head}</h1>
 {body}
 <footer><p>Found automatically by name in the source text of public Lean 4 projects. Nothing is compiled,
-and a result can be a special case or a different theorem with the same name, so read the statement first.
-On 25 December 2026 the first result from public projects on every page was compared with the theorem by reading its
-description, with AI help, and results about other theorems were removed. Later additions have not been checked.
-<a href="https://github.com/Not-Faizyab/leanprior/issues">Report a wrong match</a>.
+and a result can be a special case, a simplified statement under a famous name, or a different theorem with the same name,
+so read the statement first.
+"Description checked" means that it was read, with AI help, and is about this theorem, possibly a special case or
+one part of it. The other results have not been read. <a href="https://github.com/Not-Faizyab/leanprior/issues">Report a wrong match</a>.
 Theorem titles come from the <a href="https://1000-plus.github.io/">1000+ theorems project</a>.</p></footer>
 </main>
 </body>
@@ -99,12 +99,23 @@ def choices(path=os.path.join(HERE, "page_choices.txt")):
     return out
 
 
-def named(site, title, limit=20, only=None, skip=()):
-    """Results whose docstring opens with the title, plain statements first, at most four per project."""
+def reviewed():
+    """Read reviewed.txt into {theorem id: {(repository, declaration)}}."""
+    out = {}
+    with open(os.path.join(HERE, "reviewed.txt"), encoding="utf-8") as f:
+        for line in f:
+            word = line.split("#")[0].split()
+            if len(word) == 3:
+                out.setdefault(word[0], set()).add((word[1], word[2]))
+    return out
+
+
+def named(site, title, limit=20, only=None, skip=(), good=()):
+    """Results whose docstring opens with the title: checked ones, then plain statements, at most four per project."""
     hits = [h for h in site.search(title, 10**6, reach=10**6)
             if h["kind"] != "module" and not h["sorry"] and L.states(title, h["doc"]) and (h["repo"], h["name"]) not in skip
             and (only is None or (h["repo"], h["name"]) in only)]
-    hits.sort(key=lambda h: not L.exact(title, h["doc"]))
+    hits.sort(key=lambda h: ((h["repo"], h["name"]) not in good, not L.exact(title, h["doc"])))
     out, per = [], {}
     for h in hits:
         per[h["repo"]] = per.get(h["repo"], 0) + 1
@@ -123,13 +134,13 @@ def main(root, listing):
     site = L.Site("file://" + os.path.abspath(root))
     base, folder = L.SITE + "/theorems/", os.path.join(root, "theorems")
     os.makedirs(folder, exist_ok=True)
-    made, chosen, listed = [], choices(), list(entries(listing))
+    made, chosen, read, listed = [], choices(), reviewed(), list(entries(listing))
     # A name used by two theorems on the list, or needing "(...)" to tell it apart, proves little by itself.
     names = collections.Counter(bare(t) for _, t, _ in listed)
     for qid, title, decls in listed:
         shared = "(" in title or names[bare(title)] > 1 or qid in chosen["none"]
-        hits = [] if shared else named(site, title, only=chosen["only"].get(qid),
-                                           skip=chosen["not"].get(qid, ()))
+        good = read.get(qid, set()) | chosen["only"].get(qid, set())
+        hits = [] if shared else named(site, title, only=chosen["only"].get(qid), skip=chosen["not"].get(qid, ()), good=good)
         if not hits and not decls:
             continue
         file = slug(qid, title) + ".html"
@@ -142,7 +153,8 @@ def main(root, listing):
         if hits:
             body += "<h2>Results with this name in public projects</h2>\n<ul>" + "".join(
                 f'<li><a href="{esc(h["url"])}">{esc(h["name"])}</a><p>{esc(readable(h["doc"]))}</p>'
-                f'<div class="where">{esc(h["repo"])}</div></li>' for h in hits) + "</ul>\n"
+                f'<div class="where">{esc(h["repo"])}{", description checked" if (h["repo"], h["name"]) in good else ""}</div></li>'
+                for h in hits) + "</ul>\n"
         about = (f"{title} in Lean 4: " + (f"listed in Mathlib as {decls[0]}. " if decls else "")
                  + (f"{len(hits)} named result{'s' if len(hits) > 1 else ''} found in {', '.join(repos[:3])}." if hits else ""))
         with open(os.path.join(folder, file), "w", encoding="utf-8") as f:

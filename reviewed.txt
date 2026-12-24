@@ -1,0 +1,806 @@
+# Results whose description was read and found to be about the theorem, possibly a special case or one part of it.
+# <theorem id> <repository> <declaration>  # title. These are listed first and marked as checked.
+Q1008566 google-deepmind/formal-papers gaussLucas_im_neg  # Gauss–Lucas theorem
+Q1032886 google-deepmind/formal-papers-2020 halesJewett_finite_words  # Hales–Jewett theorem
+Q10369454 TauCetiProject/TauCeti forall_generatorTranspose_euler_eq_zero_iff_mem_range_totalDivergence  # Noether's second theorem
+Q1037559 google-deepmind/formal-papers card_nsmul_sum_orbitWeight_coloringWeight  # Pólya enumeration theorem
+Q1038716 TauCetiProject/TauCeti ofBounded_injective  # Identity theorem
+Q1046232 google-deepmind/formal-papers-2021 szemeredi_thm  # Szemerédi's theorem
+Q1047749 google-deepmind/formal-papers turan_card_edgeFinset_le_real  # Turán's theorem
+Q104841721 TauCetiProject/TauCeti exists_isSl2Triple_of_isNilpotent_ad  # Jacobson–Morozov theorem
+Q1050037 LeanEconomics/LeanMicroeconomics coase_theorem  # Coase theorem
+Q1050203 google-deepmind/formal-papers-2024 cantor_intersection_theorem  # Cantor's intersection theorem
+Q1050932 google-deepmind/formal-papers IsZFModel.exists_hartogs_ord  # Hartogs's theorem
+Q1051404 google-deepmind/formal-papers tendsto_cesaroMean_of_tendsto  # Cesàro's theorem
+Q1052021 google-deepmind/formal-papers-2024 craig_interpolation  # Craig's interpolation theorem
+Q1052678 google-deepmind/formal-papers-2026 baire_category_ball_iUnion  # Baire category theorem
+Q1052752 google-deepmind/formal-papers tendsto_stolz_cesaro_atTop  # Stolz–Cesàro theorem
+Q1067156 Robby955/FormalSLT dominatedConvergenceIntegral  # Dominated convergence theorem
+Q1067156X google-deepmind/formal-papers-2026 bounded_convergence_integral  # Bounded convergence theorem
+Q1068085 kencyke/quantum-system IsClosed.continuous  # Closed graph theorem
+Q1068283 google-deepmind/formal-papers exists_countable_isZ2BigOmega  # Löwenheim–Skolem theorem
+Q1068976 Deicyde/hartshorne vanishingIdeal_zeroSet_eq_radical  # Hilbert's Nullstellensatz
+Q1075398 google-deepmind/formal-papers affineSubgroup_sup_jonquieresSubgroup_eq_top  # Jung's theorem
+Q107710112 google-deepmind/formal-papers cantor_countableDenseNoEndpoints_orderIso  # Cantor's isomorphism theorem
+Q1077741 TauCetiProject/TauCeti exists_eq_zero_of_inner_eq_zero  # Hairy ball theorem
+Q1082910 google-deepmind/formal-papers-2023 euler_partition_theorem  # Euler's partition theorem
+Q1095330 google-deepmind/formal-papers-2026 apery_riemannZeta_three_not_rat  # Apéry's theorem
+Q1119094 TauCetiProject/TauCeti exists_paleyWienerFunction_of_exp_type  # Paley–Wiener theorem
+Q111982312 TauCetiProject/TauCeti friedberg_muchnik  # Friedberg–Muchnik theorem
+Q1121027 google-deepmind/formal-papers exists_vaddInvariantMeasure_integral_eq_of_tendsto_folnerSumAvg  # Krylov–Bogolyubov theorem
+Q112740521 google-deepmind/formal-papers-2021 netto_manifold_not_continuous_bijective  # Netto's theorem
+Q1129636 TauCetiProject/TauCeti isMinimumVarianceUnbiasedEstimator_of_isCompleteStatistic  # Lehmann–Scheffé theorem
+Q1131601 formal-applied-math/mathfinlib isCopula_copulaOf  # Sklar's theorem
+Q1134296 google-deepmind/formal-papers-2025 supporting_hyperplane_frontier_convex  # Supporting hyperplane theorem
+Q1134776 google-deepmind/formal-papers-2026 dilworth_chainPartition_via_chainMerge  # Dilworth's theorem
+Q11352023 google-deepmind/formal-papers-2026 vitali_convergence  # Vitali convergence theorem
+Q1136262 google-deepmind/formal-papers optical_theorem_tfae  # Optical theorem
+Q1137014 AItoBit/mathematics tychonoff  # Tychonoff's theorem
+Q1137206 lsernau/abc-lean isTaylorPoint  # Taylor's theorem
+Q1140119 TauCetiProject/TauCeti morera  # Morera's theorem
+Q1140200 SamuelSchlesinger/complexitylib-v1 PCP_theorem  # PCP theorem
+Q1144897 TauCetiProject/TauCeti brouwerFixedPoint_topCatDisk  # Brouwer fixed-point theorem
+Q1149022 TauCetiProject/TauCeti _root_.MeasureTheory.AEStronglyMeasurable.fubini_of_countable_rectangles  # Fubini's theorem
+Q11518 google-deepmind/formal-papers-2026 pythagorean_identity  # Pythagorean theorem
+Q1153584 google-deepmind/formal-papers-2026 monotone_convergence_lintegral_ofReal_ae  # Monotone convergence theorem
+Q11704319 google-deepmind/formal-papers chernGaussBonnet_euclidean  # Chern–Gauss–Bonnet theorem
+Q117553 formal-applied-math/mathfinlib modiglianiMiller_withTaxes  # Modigliani–Miller theorem
+Q1179446 TauCetiProject/TauCeti bijective_deRhamHom  # De Rham's theorem
+Q1182249 google-deepmind/formal-papers deduction  # Deduction theorem
+Q1186808 0thernes/catalytic-register-frontiers lucas_theorem  # Lucas's theorem
+Q1188392 google-deepmind/formal-papers-2025 existsUnique_zeckendorfSeq  # Zeckendorf's theorem
+Q1191319 google-deepmind/formal-papers-2026 exists_radonNikodym_of_measureLatticeKLDiv_ne_top  # Radon–Nikodym theorem
+Q1191709 google-deepmind/formal-papers-2025 egorov_distMeasurable  # Egorov's theorem
+Q1191862 TauCetiProject/TauCeti rouche  # Rouché's theorem
+Q119450 google-deepmind/formal-papers brianchon_theorem  # Brianchon's theorem
+Q1196538 google-deepmind/formal-papers descartes_of_tangencySpinor_div_zero  # Descartes's theorem
+Q1209546 TauCetiProject/TauCeti closure_unitBall_eq_unitBall_double_centralizer  # Kaplansky density theorem
+Q1217677 google-deepmind/formal-papers SaksSpace.seqIntervalIntegral_eq_sub_of_hasDeriv_right  # Fundamental theorem of calculus
+Q1227702 TauCetiProject/TauCeti NumberField.fg_units_integralClosure  # Dirichlet's unit theorem
+Q1227703 google-deepmind/formal-papers-2026 dirichlet_distInt_bound  # Dirichlet's approximation theorem
+Q1242398 formal-applied-math/mathfinlib doob_decomposition  # Doob decomposition theorem
+Q1243340 google-deepmind/formal-papers-2024 mem_doublyStochastic_iff_exists_convex_comb_permMatrix  # Birkhoff–Von Neumann theorem
+Q1276318 TauCetiProject/TauCeti existsUnique_schwartzKernel  # Schwartz kernel theorem
+Q1305766 TauCetiProject/TauCeti finsum_zeroSign_eq_eulerChar  # Poincaré–Hopf theorem
+Q1306095 google-deepmind/formal-papers-2025 weakWhitney_smoothEmbedding  # Whitney embedding theorem
+Q1307676 TauCetiProject/TauCeti twistedHomologyKunnethShortComplex_shortExact  # Künneth theorem
+Q1308502 google-deepmind/formal-papers-2026 isChurchRosser_betaStep  # Church–Rosser theorem
+Q1315949 TauCetiProject/TauCeti exists_meromorphic_prescribed_principal_parts  # Mittag-Leffler's theorem
+Q132427 google-deepmind/formal-papers ae_differentiableAt  # Rademacher's theorem
+Q132469 lsernau/abc-lean fermatLastTheoremFor_of_lt  # Fermat's Last Theorem
+Q1330788 google-deepmind/formal-papers exists_differentiable_divisor_eq_natCast  # Weierstrass factorization theorem
+Q1346677 google-deepmind/formal-papers-2021 tietze_extension_Icc  # Tietze extension theorem
+Q1347094 google-deepmind/formal-papers IsNeutralGeometry.areDisjointParallel_of_alternateInterior_eq  # Alternate Interior Angles Theorem
+Q1349282 TauCetiProject/TauCeti quasiIso_shufflePair_of_isIso  # Eilenberg–Zilber theorem
+Q1357684 TauCetiProject/TauCeti exists_unique_vectorMeasure_regular  # Riesz representation theorem
+Q1361393 matheconlib/matheconlib AnalyticSet.nullMeasurableSet  # Luzin's theorem
+Q1366581 TauCetiProject/TauCeti erdos_rado  # Erdős–Rado theorem
+Q1369453 TauCetiProject/TauCeti kroneckerWeber  # Kronecker–Weber theorem
+Q1420905 google-deepmind/formal-papers mem_range_artinSchreierHom_iff_frobeniusTrace_eq_zero  # Hilbert's theorem 90
+Q1424481 google-deepmind/formal-papers exists_finite_simpleGraph_aut_mulEquiv  # Frucht's theorem
+Q1425077 google-deepmind/formal-papers-2024 normal_matrix_spectral_theorem  # Spectral theorem
+Q1425529 TauCetiProject/TauCeti hasDirichletDensity_frobeniusPrimeSet  # Chebotarev's density theorem
+Q1426292 google-deepmind/formal-papers BarrelledSpace.isEquicontinuous_of_isVonNBounded_weakDual  # Banach–Steinhaus theorem
+Q1443036 google-deepmind/formal-papers-2023 parseval  # Parseval's theorem
+Q1457052 google-deepmind/formal-papers IsZFCModel.exists_ord_bijection  # Well-ordering theorem
+Q1471282 egor1729/lean-convex-geometry radon_partition_card_ge  # Radon's theorem
+Q1472120 google-deepmind/formal-papers-2023 isBoundedOnDomain_top  # Hellinger–Toeplitz theorem
+Q1477053 google-deepmind/formal-papers-2026 arzelaAscoli_of_locallyBounded_uniformlyEquicontinuous  # Arzelà–Ascoli theorem
+Q1505529 TauCetiProject/TauCeti isFilledIn_iff_forall_exists_differentiableOn_norm_inv_sub_lt  # Runge's theorem
+Q1506253 google-deepmind/formal-papers-2021 euclid_infinitely_many_primes  # Euclid's theorem
+Q15080987 google-deepmind/formal-papers exists_simplyConnected_lieGroup_of_lieAlgebra  # Lie's third theorem
+Q1529941 google-deepmind/formal-papers-2025 peterWeyl_part3_L2_block_hilbertSum  # Peter–Weyl theorem
+Q1530275 google-deepmind/formal-papers-2023 dunford_pettis  # Dunford–Pettis theorem
+Q1535225 google-deepmind/formal-papers UltCollapse.los  # Łoś' theorem
+Q1542114 google-deepmind/formal-papers projective_bezout_sum  # Bézout's theorem
+Q1555342 hilbert6/hilbert6 reeh_schlieder  # Reeh–Schlieder theorem
+Q1564541 google-deepmind/formal-papers-2026 perron_frobenius_weaklyIrreducible  # Perron–Frobenius theorem
+Q1566341 google-deepmind/formal-papers-2024 hindman_finite_range  # Hindman's theorem
+Q1568811 google-deepmind/formal-papers-2009 hahn_decomposition  # Hahn decomposition theorem
+Q1572474 google-deepmind/formal-papers IsSchanuelExp.algebraicIndependent_apply_of_isAlgebraic  # Lindemann–Weierstrass theorem
+Q1602819 google-deepmind/formal-papers lumer_phillips_locallyConvex_of_weakCompact  # Lumer–Phillips theorem
+Q1621180 google-deepmind/formal-papers IsSubseriesWeaklyConvergent.hasSum  # Orlicz–Pettis theorem
+Q1632301 karlesmarin/formalizations sturm  # Sturm's theorem
+Q1632433 google-deepmind/formal-papers-2022 helly_closed_convex_bounded  # Helly's theorem
+Q1637085 bjbraams/lean-plasma IsMaxwellEvolution.poynting  # Poynting's theorem
+Q16680059 google-deepmind/formal-papers-2021 strongPerfectGraph_characterisation  # Strong perfect graph theorem
+Q1687147 google-deepmind/formal-papers IsImpartial.equiv_nim_grundy  # Sprague–Grundy theorem
+Q1699024 google-deepmind/formal-papers exists_affineIsometryEquiv_maximal_john_ellipsoid  # John ellipsoid
+Q17001601 google-deepmind/formal-papers exists_isKFactor_two_of_isRegularOfDegree  # 2-factor theorem
+Q17005116 google-deepmind/formal-papers-2023 birkhoff_representation_injective  # Birkhoff's representation theorem
+Q17017973 TauCetiProject/TauCeti exists_int_linearScheme_apply_eq_of_isMonotonicityPreservingOn  # Godunov's theorem
+Q17029787 google-deepmind/formal-papers exists_fp_embedding_of_rePred_relators  # Higman's embedding theorem
+Q1704878 lsernau/grh-lean Uniformisation.appell_humbert  # Appell–Humbert theorem
+Q17080564 chrisflav/oka isPreconnected_closedFibre  # Zariski's connectedness theorem
+Q17081508 google-deepmind/formal-papers metrizableSpace_of_t3Space_isSigmaDiscrete_basis  # Bing metrization theorem
+Q17098298 google-deepmind/formal-papers exists_mulAlg_eq_of_linearIndependent  # Jacobson density theorem
+Q17104863 google-deepmind/formal-papers-2025 nielsen_ninomiya_3plus1d  # Nielsen–Ninomiya theorem
+Q1716166 TauCetiProject/TauCeti _root_.Matrix.PosSemidef.mercer_expansion  # Mercer's theorem
+Q1751823 google-deepmind/formal-papers-2023 no_cloning  # No-cloning theorem
+Q1752621 google-deepmind/formal-papers-2025 sylvester_law_of_inertia  # Sylvester's law of inertia
+Q1785872 roiorzach/lean_proofs BerryEsseen  # Berry–Esséen theorem
+Q1786419 LionSR/QICLean two_le_finrank_eigenspace_of_antisymmetric_unitary  # Kramers' theorem
+Q180345 yachi/lean-playground aeval_ne_zero_of_coeff  # Rational root theorem
+Q180345X google-deepmind/formal-papers-2025 exists_int_eq_of_isRoot_monic  # Integral root theorem
+Q18206032 google-deepmind/formal-papers IsFiniteDimRealLieGroup.isClosed_subgroup  # Closed subgroup theorem
+Q18206266 google-deepmind/formal-papers even_and_perfect_iff_exists_mersenne  # Euclid–Euler theorem
+Q182505 pwelliott/all-of-statistics-lean bayes_theorem  # Bayes' theorem
+Q184410 jepatti/four-color fourColorTheorem  # Four color theorem
+Q188295 Verified-zkEVM/evm-asm fermat_little  # Fermat's little theorem
+Q189136 google-deepmind/formal-papers-2017 exists_deformableDeriv_eq_slope_of_ne_zero  # Mean value theorem
+Q1893717 leanprover/cslib rice  # Rice's theorem
+Q1896455 google-deepmind/formal-papers-2025 isParallelogram_convexHull_edgeMidpoints  # Varignon's theorem
+Q190391 StatLean/Stat-Lean central_limit_theorem  # Central limit theorem
+Q190391X google-deepmind/formal-papers tendstoInDistribution_sum_of_lyapunov  # Lyapunov's central limit theorem
+Q190556 stormj-UH/spivak-lean de_moivre  # De Moivre's theorem
+Q192760 stormj-UH/spivak-lean fundamental_theorem_of_algebra  # Fundamental theorem of algebra
+Q1930577 TauCetiProject/TauCeti IsQF.isValid_exs_iff_exists_isValid_disjunction  # Herbrand's theorem
+Q1933521 jiamo/lambda-computability exists_recursion_with_parameters  # Kleene's recursion theorem
+Q1938251 google-deepmind/formal-papers hasseMinkowski_ternary_presentedForm  # Hasse–Minkowski theorem
+Q193878 google-deepmind/formal-papers-2026 chinese_remainder_theorem  # Chinese remainder theorem
+Q193882 TauCetiProject/TauCeti collinear_range_lineMap_iff_prod_eq_neg_prod_one_sub  # Menelaus's theorem
+Q195133 leanprover-community/physlib exists_eq_smul_cgProj  # Wigner–Eckart theorem
+Q1966978 google-deepmind/formal-papers-2022 levy_continuity_theorem  # Lévy continuity theorem
+Q2000090 Nicholas-Amirsoleimani/shermer-conjecture-orthogonal orthogonal_art_gallery_with_holes  # Art gallery theorem
+Q2027347 google-deepmind/formal-papers-2018 optional_stopping  # Optional stopping theorem
+Q2028341 TauCetiProject/TauCeti adoCharZero  # Ado's theorem
+Q2046647 google-deepmind/formal-papers-2025 kosambi_karhunen_loeve  # Karhunen–Loève theorem
+Q204884 google-deepmind/formal-papers lob_theorem  # Löb's theorem
+Q2068227 TauCetiProject/TauCeti finrank_eq_two_of_isAlgClosed_of_one_lt_finrank  # Artin–Schreier theorem
+Q2071632 google-deepmind/formal-papers-2024 exists_mulVec_eq_iff_rank_eq  # Rouché–Capelli theorem
+Q2093886 lsernau/abc-lean IntermediateField.exists_primitive_element_coeff_le_finrank  # Primitive element theorem
+Q2094241 TauCetiProject/TauCeti tfae_expDomain_eq_univ  # Hopf–Rinow theorem
+Q2096184 google-deepmind/formal-papers-2026 plancherel_1d  # Plancherel theorem
+Q20971632 shencebebetterme/CatLib exists_upperTriangular_basis  # Lie's theorem
+Q213603 google-deepmind/formal-papers-2024 ceva_theorem_affine  # Ceva's theorem
+Q2190744 google-deepmind/formal-papers-2016 feuerbach_dist_incenter_ninePointCircle  # Feuerbach's theorem
+Q220680 google-deepmind/formal-papers-2025 banach_fixed_point_of_weissinger  # Banach fixed-point theorem
+Q2226602 TauCetiProject/TauCeti exists_norm_sub_le_cond_mul_norm_of_mem_spectrum  # Bauer–Fike theorem
+Q2226640 TauCetiProject/TauCeti hasGaussianLaw_add_iff  # Cramér’s decomposition theorem
+Q2226650 google-deepmind/formal-papers-2023 isWeaklyCompact_iff_isWeaklySeqCompact  # Eberlein–Šmulian theorem
+Q2226677 google-deepmind/formal-papers ostrowski_archimedean_of_isAlgClosed  # Gelfand–Mazur theorem
+Q2226682 TauCetiProject/TauCeti exists_faithful_nondegenerate_representation  # Gelfand–Naimark theorem
+Q2226691 mo271/FormalBook matrix_tree_updateRow  # Kirchhoff's theorem
+Q2226698 TauCetiProject/TauCeti newtonSeq_kantorovich  # Kantorovich theorem
+Q2226709 TauCetiProject/TauCeti exists_equiv_linearEquiv_of_isLocalRing_end  # Krull–Schmidt theorem
+Q2226786 mo271/FormalBook sperner  # Sperner's theorem
+Q2226800 google-deepmind/formal-papers exists_isComplement'_and_conj_of_coprime  # Schur–Zassenhaus theorem
+Q2226803 google-deepmind/formal-papers-2023 theoremTwo  # Tennenbaum's theorem
+Q2253746 google-deepmind/formal-papers card_ballotSequences  # Bertrand's ballot theorem
+Q225973 TauCetiProject/TauCeti isHamiltonian_of_ore  # Ore's theorem
+Q226014 google-deepmind/formal-papers-2024 ae_isRecurrentFlowPt_of_measurePreserving_bounded  # Poincaré recurrence theorem
+Q2275191 TauCetiProject/TauCeti ae_tendsto_average_closedBall  # Lebesgue differentiation theorem
+Q2287393 google-deepmind/formal-papers exists_fixedPt_and_add_dist_le_of_dist_le_sub  # Caristi fixed-point theorem
+Q230848 karlesmarin/formalizations lame_fib_euclidSteps_le  # Lamé’s theorem
+Q2374733 lsernau/abc-lean skolem_mahler_lech  # Skolem–Mahler–Lech theorem
+Q2378270 lsernau/abc-lean thue  # Thue's theorem
+Q2394548 TauCetiProject/TauCeti bijective_hurewicz  # Hurewicz theorem
+Q240950 lsernau/abc-lean faltings  # Faltings's theorem
+Q242045 google-deepmind/formal-papers-2025 monotoneClass_of_isSetAlgebra  # Monotone class theorem
+Q2449984 google-deepmind/formal-papers miquel_theorem_planar  # Miquel's theorem
+Q245098 google-deepmind/formal-papers-2022 intermediateValueTheorem  # Intermediate value theorem
+Q245902 TauCetiProject/TauCeti norm_rieszThorin_apply_le  # Riesz–Thorin theorem
+Q2478371 LeanEconomics/DynamicProgramming fsm_envelope  # Envelope theorem
+Q2482753 google-deepmind/formal-papers le_familyDensity_schnirelmannFamily_addWithZero  # Mann's theorem
+Q2495664 TauCetiProject/TauCeti homologyUniversalCoefficientShortComplex_shortExact  # Universal coefficient theorem
+Q25099402 geoconuk/lean-misc-math kolmogorov_arnold  # Kolmogorov–Arnold representation theorem
+Q2525646 google-deepmind/formal-papers subgroup_jordan_holder  # Jordan–Hölder theorem
+Q25303622 google-deepmind/formal-papers exists_eq_of_isMonotone_of_isHemicontinuous  # Browder–Minty theorem
+Q253214 google-deepmind/formal-papers-2024 heine_borel_theorem  # Heine–Borel theorem
+Q2558669 TauCetiProject/TauCeti artin_zorn_of_noZeroDivisors  # Artin–Zorn theorem
+Q257387 TauCetiProject/TauCeti exists_subset_not_nullMeasurableSet  # Vitali theorem
+Q260928 google-deepmind/formal-papers jordan_curve_theorem  # Jordan curve theorem
+Q2621667 google-deepmind/formal-papers metrizableSpace_iff_t3Space_and_exists_isSigmaLocallyFiniteCollection_basis  # Nagata–Smirnov metrization theorem
+Q2631152 google-deepmind/formal-papers-2023 caratheodory_extension_unique  # Carathéodory's extension theorem
+Q2638931 google-deepmind/formal-papers fourierTransform_groupConv  # Convolution theorem
+Q26708 UOR-Foundation/uor-framework binomial  # Binomial theorem
+Q268031 google-deepmind/formal-papers-2020 abel_binomial_zpow  # Abel's binomial theorem
+Q2703389 goldbach-proofs-resources/goldbach-grh-circle-toolkit linnik_of_grh  # Linnik's theorem
+Q2734084 google-deepmind/formal-papers-2023 bohrMollerup_additive  # Bohr–Mollerup theorem
+Q276082 google-deepmind/formal-papers-2024 wilson_theorem  # Wilson's theorem
+Q282649 DavetheSlayer/3d-ising-formalization-evidence modTwoJacobi_eta_coeff  # Pentagonal number theorem
+Q284960 google-deepmind/formal-papers mordellWeil_fg  # Mordell–Weil theorem
+Q285719 google-deepmind/formal-papers-2021 thales_poincareSphere  # Thales's theorem
+Q288465 google-deepmind/formal-papers-2021 isFppfQuotient_fppfOrbit  # Orbit-stabilizer theorem
+Q2893695 google-deepmind/formal-papers isHeightUnmixed_ofList_of_le_height  # Unmixedness theorem
+Q2919401 google-deepmind/formal-papers-2021 ostrowski_rat  # Ostrowski's theorem
+Q2981012 google-deepmind/formal-papers-2021 monge_theorem_minkowskiPlane  # Monge's theorem
+Q2984415 google-deepmind/formal-papers hajnal_szemeredi  # Hajnal–Szemerédi theorem
+Q2995691 glaroton/lc-manifolds exists_holomorphic_chart  # Newlander–Nirenberg theorem
+Q3001796 TauCetiProject/TauCeti skolemNoether  # Skolem–Noether theorem
+Q3007384 google-deepmind/formal-papers isDecidable_of_isComplete_of_isRE  # Post's theorem
+Q303402 google-deepmind/formal-papers netLapRank_add_netLapNullity  # Rank–nullity theorem
+Q3075250 luyumath/high_dimensional_Strauss_conjecture eLpNorm_maximalFunction_le  # Hardy–Littlewood maximal theorem
+Q3088644 google-deepmind/formal-papers weakStarClosureBidual_closedBall  # Goldstine theorem
+Q3180727 johnjanik/M23 dedekindZeta_eq  # Perlis theorem
+Q31838822 google-deepmind/formal-papers kirchberger_disjoint_convexHull  # Kirchberger's theorem
+Q321237 TauCetiProject/TauCeti green_ac_jordan  # Green's theorem
+Q32182 google-deepmind/formal-papers IsConvexThreePolytope.isVertexConnected_three  # Balinski's theorem
+Q3229335 AxiomMath/erh-totally-real borel_caratheodory_norm_logDeriv_le  # Borel–Carathéodory theorem
+Q3229352 TauCetiProject/TauCeti volume_le_of_vitali_uIcc_cover  # Vitali covering theorem
+Q3345678 google-deepmind/formal-papers-2021 mooreAronszajn_exists_rkhs  # Moore–Aronszajn theorem
+Q33481 gametheoryinlean/EconCSLib arrow_impossibility  # Arrow's impossibility theorem
+Q338886 TauCetiProject/TauCeti integral_divergence_eq_zero  # Divergence theorem
+Q3443426 karlesmarin/formalizations bondy_exists_erase_injOn  # Bondy's theorem
+Q3505260 google-deepmind/formal-papers fanoLineCount_two_three  # Cayley–Salmon theorem
+Q3526996 google-deepmind/formal-papers-2023 kolmogorov_extension_complete_separable  # Kolmogorov extension theorem
+Q3527004 google-deepmind/formal-papers eulerianTourCountFrom_eq_spanningInArborescenceCount_mul_prod  # BEST theorem
+Q3527009 OurGoldbachProofs/Our-Proof-Nero baker  # Baker's theorem
+Q3527017 google-deepmind/formal-papers-2024 exists_isSInnerOp  # Beurling–Lax theorem
+Q3527064 google-deepmind/formal-papers-2025 tendstoInDistribution_unweightedUniformEmpiricalPath  # Donsker's theorem
+Q3527079 google-deepmind/formal-papers freiman_torsionFree  # Freiman's theorem
+Q3527095 rmorleysmith/morley-smith-formal phi_pow_four  # Jacobi's four-square theorem
+Q3527100 google-deepmind/formal-papers-2025 wellQuasiOrdered_labelCotree  # Kruskal's tree theorem
+Q3527102 b-mehta/combinatorics kruskal_katona  # Kruskal–Katona theorem
+Q3527113 TauCetiProject/TauCeti exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable  # Lie–Kolchin theorem
+Q3527118 TauCetiProject/TauCeti hasSum_mvMahler  # Mahler's theorem
+Q3527125 mo271/FormalBook monsky  # Monsky's theorem
+Q3527129 google-deepmind/formal-papers-2026 classical_muntz_szasz  # Müntz–Szász theorem
+Q3527132 TauCetiProject/TauCeti lutz_nagell_sharp  # Nagell–Lutz theorem
+Q3527162 golfbum71/RNS-Sieve-Network sophie_germain_theorem_step  # Sophie Germain's theorem
+Q3527196 TauCetiProject/TauCeti isPrincipal_map_hilbertClassField  # Principal ideal theorem
+Q3527209 lsernau/grh-lean hasse_norm  # Hasse norm theorem
+Q3527215 google-deepmind/formal-papers unpSet_eq_univ_of_isComplete_convex  # Hilbert projection theorem
+Q3527219 TauCetiProject/TauCeti existsUnique_weierstrassPreparation  # Weierstrass preparation theorem
+Q3527230 google-deepmind/formal-papers-2021 bernoulliLevel2_vonStaudt_clausen  # Von Staudt–Clausen theorem
+Q3527233 google-deepmind/formal-papers ae_exists_tendsto_sum_range_iff_indicator_threeSeries  # Kolmogorov's three-series theorem
+Q3527241 lsernau/abc-lean krull_principal_ideal  # Krull's principal ideal theorem
+Q3527245 google-deepmind/formal-papers sixExponentials  # Six exponentials theorem
+Q3527250 google-deepmind/formal-papers hadamard_three_lines_of_subexp  # Hadamard three-lines theorem
+Q3527263 google-deepmind/formal-papers exists_fixedPoint_of_le_of_isOmegaContinuous  # Kleene fixed-point theorem
+Q356895 google-deepmind/formal-papers-2025 discrete_adiabatic_bound  # Adiabatic theorem
+Q3613173 google-deepmind/formal-papers IsResiduallyFree.isMulCommutative_or_exists_injective_freeGroup_fin_two  # Tits alternative
+Q3661294 TauCetiProject/TauCeti curveIntegral_map_innerSL_eq  # Kelvin's circulation theorem
+Q3711848 google-deepmind/formal-papers-2026 sobolev_embedding_fourier_l1_normalized  # Sobolev embedding theorem
+Q372037 TauCetiProject/TauCeti isPushout_fundamentalGroup  # Seifert–van Kampen theorem
+Q3757563 google-deepmind/formal-papers intercept_theorem  # Intercept theorem
+Q376166 google-deepmind/formal-papers-2025 cut_elimination_ljPlusPeirce  # Cut-elimination theorem
+Q377276 google-deepmind/formal-papers-2026 sat_npComplete  # Cook's theorem
+Q379048 TauCetiProject/TauCeti isRiemannRochDivisor_of_isGreatest_mem_weilDifferentialFiltration  # Riemann–Roch theorem
+Q383238 google-deepmind/formal-papers exists_differentiableOn_hartogsAmbient_eqOn  # Hartogs's extension theorem
+Q386292 lsernau/grh-lean eventually_abs_primeRemainder_le  # Prime number theorem
+Q388525 google-deepmind/formal-papers-2026 fito_lhv_chsh_le  # Bell's theorem
+Q3983968 google-deepmind/formal-papers sturm_picone_comparison  # Sturm–Picone comparison theorem
+Q3983972 TauCetiProject/TauCeti eventually_exists_isSimplicialApproximation  # Simplicial approximation theorem
+Q3984017 artnoage/lean_for_optimal_transport helly_selection  # Helly's selection theorem
+Q3984053 google-deepmind/formal-papers fourier_inversion  # Fourier inversion theorem
+Q401319 TauCetiProject/TauCeti exists_isRoot_map_expand  # Puiseux's theorem
+Q401905 google-deepmind/formal-papers exists_skorokhod_representation  # Skorokhod's representation theorem
+Q4116459 google-deepmind/formal-papers IsRationalPiMultiple.cos_mem_of_exists_rat  # Niven's theorem
+Q422187 google-deepmind/formal-papers-2026 myhill_nerode_tree  # Myhill–Nerode theorem
+Q428134 TauCetiProject/TauCeti variance_inner_eq_variance_inner_starProjection_add  # Gauss–Markov theorem
+Q4378868 OurGoldbachProofs/anon-manuscript phragmen_lindelof_vertical_strip  # Phragmén–Lindelöf theorem
+Q4408070 TauCetiProject/TauCeti deFinetti  # De Finetti's theorem
+Q4454919 google-deepmind/formal-papers aumann_agreement  # Aumann's agreement theorem
+Q4454954 mengli11235/virtual-cell-theories kirszbraun_point  # Kirszbraun theorem
+Q4455016 TauCetiProject/TauCeti nonempty_homeomorph_sphere_of_two_criticalPoints  # Reeb sphere theorem
+Q4455031 google-deepmind/formal-papers-2024 fary_planar_straight_line  # Fáry's theorem
+Q4455033 TauCetiProject/TauCeti tendsto_nontangentialFilter_upperHalfPlanePoissonIntegralFun_of_tendsto  # Fatou's theorem
+Q4455037 ChironTheCentaur/rh-lab-skewes riemannZeta_zeros_on_critical_line_infinite  # Hardy's theorem
+Q4455046 TauCetiProject/TauCeti monodromy_theorem  # Monodromy theorem
+Q459547 google-deepmind/formal-papers-2023 ptolemy_theorem  # Ptolemy's theorem
+Q467756 google-deepmind/formal-papers-2024 stokes_for_simplex  # Stokes's theorem
+Q468391 stormj-UH/spivak-lean bolzano_weierstrass  # Bolzano–Weierstrass theorem
+Q4695203 b-vignali/entropic-time-lean four_functions_lintegral  # Four functions theorem
+Q470877 google-deepmind/formal-papers-2021 tendsto_Gamma_div_stirlingMainTerm_sector  # Stirling's theorem
+Q4724004B lsernau/abc-lean riemann_existence_one_variable  # Riemann's existence theorem
+Q4746948 google-deepmind/formal-papers standardIdentity_two_mul  # Amitsur–Levitzki theorem
+Q474881 google-deepmind/formal-papers-2025 cantor_not_surjective  # Cantor's theorem
+Q4751118 google-deepmind/formal-papers analytic_fredholm_dichotomy  # Analytic Fredholm theorem
+Q4756099 TauCetiProject/TauCeti isZero_singularHomology_of_isProperMap_holomorphic_immersion  # Andreotti–Frankel theorem
+Q4815899 TauCetiProject/TauCeti isUnit_mk_iff  # Atkinson's theorem
+Q4853767 google-deepmind/formal-papers existsUnique_banachStone  # Banach–Stone theorem
+Q487132 google-deepmind/formal-papers-2025 tendsto_lengthFreq_factor_one  # Infinite monkey theorem
+Q4877965 TauCetiProject/TauCeti bijective_compareLeft  # Beauville–Laszlo theorem
+Q4884950 TauCetiProject/TauCeti exists_polynomial_isAlgebraicBelyiPair  # Belyi's theorem
+Q48996535 google-deepmind/formal-papers soler_orthomodular_hilbert  # Solèr's theorem
+Q4941364 TauCetiProject/TauCeti core_nonempty_iff_forall_isBalanced  # Bondareva–Shapley theorem
+Q4942215 google-deepmind/formal-papers-2021 bonnet  # Bonnet theorem
+Q4944906 google-deepmind/formal-papers borel_determinacy  # Borel determinacy theorem
+Q4944908 TauCetiProject/TauCeti exists_projectiveOrbitMap_eq_identity_of_isClosed_of_isSolvable  # Borel fixed-point theorem
+Q4949984 google-deepmind/formal-papers-2023 bounded_inverse_theorem  # Bounded inverse theorem
+Q4958227 google-deepmind/formal-papers repTrace_eq_iff_jordanHolderMultiplicity_modEq  # Brauer–Nesbitt theorem
+Q4958230 google-deepmind/formal-papers brauerSiegel  # Brauer–Siegel theorem
+Q4998912 google-deepmind/formal-papers-2022 hasLaw_infLineCurrent_pi  # Burke's theorem
+Q5026435 TauCetiProject/TauCeti IsGaussianFieldLaw.exists_eq_withDensity_exp  # Cameron–Martin theorem
+Q5037752 TauCetiProject/TauCeti exists_continuousOn_forall_mem_Icc_eq_picard  # Carathéodory's existence theorem
+Q5042898 pusulurikrishna/AIAssistedLeanGourevitch periodic_carlson_strip  # Carlson's theorem
+Q5047048 TauCetiProject/TauCeti cartanHadamard_isCoveringMap  # Cartan–Hadamard theorem
+Q504843 TauCetiProject/TauCeti mycielski  # Mycielski's theorem
+Q5094305 google-deepmind/formal-papers-2024 chevalley_shephard_todd  # Chevalley–Shephard–Todd theorem
+Q510197 zbw123456/lean-math-papers tutte  # Tutte theorem
+Q5103861 leanprover-community/physlib choi_PSD_iff_CP_map  # Choi's theorem on completely positive maps
+Q5125859 Fisfzy/Perilean clapeyron  # Clapeyron's theorem
+Q512897 google-deepmind/formal-papers colorable_of_forall_degree_le_of_cliqueFree  # Brooks's theorem
+Q513028 lsernau/abc-lean Rat.exists_isIntegral_inv_den_sub_mul  # Bézout's identity
+Q5141331 google-deepmind/formal-papers-2025 cohen_structure_theorem  # Cohen structure theorem
+Q5165492 TauCetiProject/TauCeti TendstoInOuterDistribution.comp  # Continuous mapping theorem
+Q5171652 google-deepmind/formal-papers-2021 tripleHaarConv_zero_ge  # Corners theorem
+Q5172143 google-deepmind/formal-papers carleson_corona_ball  # Corona theorem
+Q5188510 google-deepmind/formal-papers-2025 crossbar_intersection  # Crossbar theorem
+Q5195996 google-deepmind/formal-papers-2023 continuous_and_shift_comm_iff_exists_z2Box_slidingBlockCode  # Curtis–Hedlund–Lyndon theorem
+Q5221089 google-deepmind/formal-papers-2023 danskin_compact_fenchelConjugate  # Danskin's theorem
+Q523832 TauCetiProject/TauCeti exists_darbouxChart_castLE_eq  # Carathéodory–Jacobi–Lie theorem
+Q5242704 TauCetiProject/TauCeti hasLDP_pi  # Dawson–Gärtner theorem
+Q5244285 mo271/FormalBook rectangle_tiling_integer_side_second_proof  # de Bruijn's theorem
+Q5251122 SamuelSchlesinger/complexitylib-v1 time_hierarchy_weak  # Time hierarchy theorem
+Q5278348 google-deepmind/formal-papers IsBipartite.isImproperChoosable_zero_lineGraph_maxDegree  # Galvin's theorem
+Q5282247 google-deepmind/formal-papers-2026 disintegration_condExp  # Disintegration theorem
+Q528955 google-deepmind/formal-papers-2026 not_hasKSProperty_euclideanSpace_real_four  # Kochen–Specker theorem
+Q530152 BennyAvelin/kinetic-geometric-EK-lean picardLindelof  # Picard–Lindelöf theorem
+Q535366 google-deepmind/formal-papers montel_tendstoLocallyUniformlyOn  # Montel's theorem
+Q536640 mo271/FormalBook hall_marriage_finite  # Hall's marriage theorem
+Q537618 TauCetiProject/TauCeti isCompact_polar_of_mem_nhds  # Banach–Alaoglu theorem
+Q5385323 google-deepmind/formal-papers isErdosGallai_iff_isGraphical  # Erdős–Gallai theorem
+Q5385326 google-deepmind/formal-papers erdos_stone_completeBipartiteGraph  # Erdős–Stone theorem
+Q544292 google-deepmind/formal-papers-2024 coeff_lagrangeSeries_of_pos  # Lagrange inversion theorem
+Q5443005 TauCetiProject/TauCeti fenchelConjugate_flip_fenchelConjugate_eq  # Fenchel–Moreau theorem
+Q544369 pwelliott/all-of-statistics-lean glivenko_cantelli  # Glivenko–Cantelli theorem
+Q5445112 google-deepmind/formal-papers exists_integrable_exp_sq_continuousMap  # Fernique's theorem
+Q5455495 google-deepmind/formal-papers Subgroup.isNilpotent_sup_of_normal  # Fitting's theorem
+Q5473576 TauCetiProject/TauCeti sum_cond_mul_effResistance  # Foster's theorem
+Q5498822 LeanEconomics/DynamicProgramming ae_tendsto_birkhoffAverage_of_ergodic  # Birkhoff's ergodic theorem
+Q550402 google-deepmind/formal-papers-2026 dirichlet_infinite_primes_modEq  # Dirichlet's theorem on arithmetic progressions
+Q5504427 TauCetiProject/TauCeti friendship_iff_windmill  # Friendship theorem
+Q552367 google-deepmind/formal-papers-2026 berge_theorem  # Berge's theorem
+Q5588002 google-deepmind/formal-papers-2024 gottesman_knill_elementary_circuit  # Gottesman–Knill theorem
+Q56291669 google-deepmind/formal-papers-2021 alspach_regular_isArcPancyclic  # Alspach's theorem
+Q5645731 StatLean/Stat-Lean hammersleyClifford  # Hammersley–Clifford theorem
+Q567843 google-deepmind/formal-papers exists_continuous_surjective_unitInterval  # Hahn–Mazurkiewicz theorem
+Q570779 TauCetiProject/TauCeti vieta_formula_quadratic_of_ne  # Vieta's formulas
+Q5709171 TauCetiProject/TauCeti tendsto_iff_forall_continuousAt_tendsto_cdf  # Helly–Bray theorem
+Q574902 google-deepmind/formal-papers tarski_undefinability  # Tarski's undefinability theorem
+Q5761142 lsernau/abc-lean IsTypical.hilbert_irreducibility  # Hilbert's irreducibility theorem
+Q578555 TauCetiProject/TauCeti hasDerivAt_noetherCharge  # Noether's theorem
+Q579515 TauCetiProject/TauCeti exists_rao_blackwell_estimator  # Rao–Blackwell theorem
+Q583147 TauCetiProject/TauCeti isNullSet_image_of_not_isRegularPoint_of_contMDiffAt  # Sard's theorem
+Q5876058 rmorleysmith/morley-smith-formal hodgeIndex_frobenius  # Hodge index theorem
+Q588218 google-deepmind/formal-papers quarter_le_norm_of_notMem_image  # Koebe 1/4 theorem
+Q595466 google-deepmind/formal-papers-2024 dini_theorem  # Dini's theorem
+Q5988409 TauCetiProject/TauCeti apply_eq_of_eventuallyConst  # Identity theorem for Riemann surfaces
+Q599876 google-deepmind/formal-papers map_sampleMean_sampleSumSqDev_pi_gaussianReal  # Cochran's theorem
+Q6059532 TauCetiProject/TauCeti exists_isClosed_ne_bot_ne_top_mem_invtSubmodule  # Aronszajn–Smith theorem
+Q608294 google-deepmind/formal-papers-2023 exists_maxFieldFlow_eq_minCut  # Max flow min cut theorem
+Q609612 google-deepmind/formal-papers-2025 knaster_tarski  # Knaster–Tarski theorem
+Q612021 gametheoryinlean/EconCSLib gibbard_satterthwaite  # Gibbard–Satterthwaite theorem
+Q619985 google-deepmind/formal-papers-2025 multinomialTheorem_factorial  # Multinomial theorem
+Q620602 TauCetiProject/TauCeti tendsto_average_kineticEnergy  # Virial theorem
+Q631561 TauCetiProject/TauCeti isClosed_range_adjoint_iff  # Closed range theorem
+Q632546 mo271/FormalBook exists_prime_lt_and_le_two_mul  # Bertrand's postulate
+Q6379715 google-deepmind/formal-papers-2025 kawasaki_iff  # Kawasaki's theorem
+Q6387087 TauCetiProject/TauCeti isClosed_orbit_expSubgroup_iff  # Kempf–Ness theorem
+Q6421981 google-deepmind/formal-papers-2026 kneser_mul_planar_bound  # Kneser's theorem
+Q642620 google-deepmind/formal-papers closure_convexHull_extremePoints_stateSpace  # Krein–Milman theorem
+Q643513 TauCetiProject/TauCeti exists_mFourierCoeff_eq_iff_summable_norm_sq  # Riesz–Fischer theorem
+Q643826 google-deepmind/formal-papers-2025 slutsky_add  # Slutsky's theorem
+Q6446396 TauCetiProject/TauCeti exists_bijective_coprod_lift_subgroupOf_conj  # Kurosh subgroup theorem
+Q6455211 google-deepmind/formal-papers-2026 exists_bochner_deriv_of_absolutelyContinuousOnInterval  # Kōmura's theorem
+Q646523 google-deepmind/formal-papers IsStrictlyPosConvex.pick_theorem  # Pick's theorem
+Q649977 google-deepmind/formal-papers shirshovCohn  # Shirshov–Cohn theorem
+Q6528747 chrisflav/oka H_restrictOpen_eq_zero_of_isCechAcyclic  # Leray's theorem
+Q6528751 TauCetiProject/TauCeti lerayHirsch_bijective_of_forall_fiberInclusion  # Leray–Hirsch theorem
+Q6535568 TauCetiProject/TauCeti exists_leviComplement  # Levi's theorem
+Q656176 TauCetiProject/TauCeti schauderFixedPoint_closedConvex_continuousOn  # Schauder fixed-point theorem
+Q656198 google-deepmind/formal-papers-2025 maschke_fdRep_biproduct_simples  # Maschke's theorem
+Q656645 google-deepmind/formal-papers-2026 noetherian_polynomial  # Hilbert's basis theorem
+Q656772 google-deepmind/formal-papers-2021 cayley_hamilton  # Cayley–Hamilton theorem
+Q657469 TauCetiProject/TauCeti lefschetzNumber_eq_zero_of_forall_apply_ne  # Lefschetz fixed-point theorem
+Q657469X TauCetiProject/TauCeti intCast_globalFixedPointIndex_eq_lefschetzNumber  # Lefschetz–Hopf theorem
+Q657903 google-deepmind/formal-papers hilbert_waring  # Hilbert–Waring theorem
+Q670235 google-deepmind/formal-papers-2026 fundamental_theorem_of_arithmetic  # Fundamental theorem of arithmetic
+Q6734194 google-deepmind/formal-papers mahler_compactness  # Mahler's compactness theorem
+Q6757284 google-deepmind/formal-papers marcinkiewicz_of_charFun_eq_exp_polynomial  # Marcinkiewicz theorem
+Q6771536 google-deepmind/formal-papers-2020 markus_yamabe_planar_zero_of_trace_neg_det_pos  # Markus−Yamabe theorem
+Q6777133 formal-applied-math/mathfinlib binomial_martingale_representation  # Martingale representation theorem
+Q6783821 TauCetiProject/TauCeti mason_stothers  # Mason–Stothers theorem
+Q6795637 StatLean/Stat-Lean maximal_ergodic  # Maximal ergodic theorem
+Q6795830 ogiekako/conn-lean triangles_disjoint_iff_separated  # Separating axis theorem
+Q6796056 google-deepmind/formal-papers eq_gaussianReal_of_forall_map_rotation_prod_eq  # Maxwell's theorem
+Q6813106 OurGoldbachProofs/anon-manuscript mellin_inversion_bridge  # Mellin inversion theorem
+Q681406 TauCetiProject/TauCeti exists_dotProduct_self_eq_one_mulVec_eq_self_of_mem_specialOrthogonalGroup  # Euler's rotation theorem
+Q6860180 TauCetiProject/TauCeti surjective_inclusionInDoubleDual_of_uniformConvexSpace  # Milman–Pettis theorem
+Q6867853 TauCetiProject/TauCeti IsPosDef.prod_successiveMinimum_mul_pi_pow_le  # Minkowski's second theorem
+Q6925496 google-deepmind/formal-papers HasMountainPassGeometry.exists_isCeramiSeqAt_fderiv  # Mountain pass theorem
+Q693083 google-deepmind/formal-papers HilbertProves.sound  # Soundness theorem
+Q7043732 gametheoryinlean/EconCSLib Kuhn_exists_SPE  # Kuhn's theorem
+Q7127466 google-deepmind/formal-papers isHadamard_paleyTypeIBorderMatrix  # Paley's theorem
+Q7160489 TauCetiProject/TauCeti exists_forall_mem_ball_apply_eq_zero  # Peetre theorem
+Q716171 google-deepmind/formal-papers gaoConstant_eq_two_mul_card_sub_one  # Erdős–Ginzburg–Ziv theorem
+Q718875 mo271/FormalBook erdos_ko_rado  # Erdős–Ko–Rado theorem
+Q719966 google-deepmind/formal-papers inPH_inPOracleClass_PP  # Toda's theorem
+Q7200963 RBarish-UTokyo/StrongClarFries-ConjugatedCircuits-WordRAM-Lean4 planar_separator  # Planar separator theorem
+Q7208500 google-deepmind/formal-papers-2022 tendstoInDistribution_cherry_forward  # Poisson limit theorem
+Q721695 google-deepmind/formal-papers setIncidences_le_szemerediTrotter_of_strictConvexOn  # Szemerédi–Trotter theorem
+Q7249519 google-deepmind/formal-papers-2026 prokhorov_isCompact_closure_iff_isTight  # Prokhorov's theorem
+Q7269437 google-deepmind/formal-papers isQuasianalyticCarleman_carlemanClass_iff  # Denjoy–Carleman theorem
+Q7296106 google-deepmind/formal-papers modelSine_mul_norm_le_norm_mfderiv_riemannianExp_smul_of_sectionalCurvature_le  # Rauch comparison theorem
+Q730222 TauCetiProject/TauCeti ham_sandwich  # Ham sandwich theorem
+Q7323144 jiamo/lambda-computability rice_shapiro  # Rice–Shapiro theorem
+Q7341043 TauCetiProject/TauCeti exists_stronglyConnected_orientation_iff  # Robbins theorem
+Q737892 google-deepmind/formal-papers bendixson_dulac_no_periodicOrbit_of_div_neg  # Bendixson–Dulac theorem
+Q739403 dwrensha/compfiles dist_sq_lineMap  # Stewart's theorem
+Q7396621 google-deepmind/formal-papers IsNeutralGeometry.triangleAngleSum_le_pi  # Saccheri–Legendre theorem
+Q740093 google-deepmind/formal-papers-2025 exists_solution_ivp_repaired  # Peano existence theorem
+Q742833 google-deepmind/formal-papers chernGaussBonnet_euclidean  # Gauss–Bonnet theorem
+Q7431298 google-deepmind/formal-papers-2025 hasLDP_rescaledBrownian_continuous  # Schilder's theorem
+Q7431925 google-deepmind/formal-papers-2018 schnyder_theorem  # Schnyder's theorem
+Q7433034 LionSR/LGTLean sum_mul_star_of_ne  # Great orthogonality theorem
+Q748233 mo271/FormalBook sylvester_gallai  # Sylvester–Gallai theorem
+Q7510574 OurGoldbachProofs/anon-manuscript siegelWalfisz  # Siegel–Walfisz theorem
+Q7516736 google-deepmind/formal-papers-2025 silverman_toeplitz_lower_triangular  # Silverman–Toeplitz theorem
+Q752375 google-deepmind/formal-papers-2022 extremeValueTheorem  # Extreme value theorem
+Q7525341 leanprover-community/physlib sion_minimax  # Sion's minimax theorem
+Q7525845 SamuelSchlesinger/complexitylib-v1 sipserLautemann_of_matrixInP  # Sipser–Lautemann theorem
+Q756946 google-deepmind/formal-papers-2021 exists_int_sum_four_squares  # Lagrange's four-square theorem
+Q7619449 TauCetiProject/TauCeti nonempty_equiv_schroedingerCompactlySupported  # Stone–von Neumann theorem
+Q7621715 google-deepmind/formal-papers-2026 encard_zeros_le_strassmannDeg  # Strassmann's theorem
+Q764287 google-deepmind/formal-papers exists_van_der_waerden  # Van der Waerden's theorem
+Q7660749 google-deepmind/formal-papers-2024 det_sub_smul_one_mul_comm  # Sylvester's determinant theorem
+Q776578 lsernau/grh-lean exists_wedderburn  # Wedderburn–Artin theorem
+Q7782345 Deicyde/hartshorne bertini_regular_hyperplane_section  # Bertini's theorem
+Q7782346 TauCetiProject/TauCeti eq_one_of_isPullback_of_slices  # Theorem of the cube
+Q779220 chrisflav/oka hasGlobalDimensionLE_mvPolynomial  # Hilbert's syzygy theorem
+Q7818977 hilbert6/hilbert6 tomita_theorem  # Tomita's theorem
+Q7824894 LeanEconomics/DynamicProgramming topkis_gmax  # Topkis's theorem
+Q784049 google-deepmind/formal-papers blaschke_selection  # Blaschke selection theorem
+Q7894110 google-deepmind/formal-papers-2026 universal_approximation_hilbert  # Universal approximation theorem
+Q790236 google-deepmind/formal-papers-2023 baranyai_partition_hammingWeightVec  # Baranyai's theorem
+Q791258 google-deepmind/formal-papers basu_indepFun_of_invariantCondExp  # Basu's theorem
+Q791663 google-deepmind/formal-papers-2020 beatty_partition_two  # Beatty's theorem
+Q7936914 google-deepmind/formal-papers vitali_hahn_saks  # Vitali–Hahn–Saks theorem
+Q7941491 TauCetiProject/TauCeti isSelfAdjoint_adjointComp  # Von Neumann's theorem
+Q7959587 troyjlee/monoid-product wagner_iff  # Wagner's theorem
+Q7999144 TauCetiProject/TauCeti wienerIkehara  # Wiener–Ikehara theorem
+Q8028529 lsernau/grh-lean witt  # Witt's theorem
+Q8066611 google-deepmind/formal-papers-2022 exists_kovari_sos_turan  # Kövari–Sós–Turán theorem
+Q8066795 lsernau/abc-lean subset_or_exists_isGauss  # Zariski's main theorem
+Q8074796 google-deepmind/formal-papers forall_not_isZsigmondyPrime_iff  # Zsigmondy's theorem
+Q828284 Fisfzy/Perilean secondMoment_parallelAxis  # Parallel axis theorem
+Q830124 TauCetiProject/TauCeti sub_mul_min_tilted_mul_eval  # Girsanov's theorem
+Q830513 TauCetiProject/TauCeti sum_residue_eq_zero_of_forall_notMem  # Residue theorem
+Q834025 google-deepmind/formal-papers intervalIntegral_mul_ofPlane_deriv_eq_zero_of_biholomorph_ball  # Cauchy integral theorem
+Q841893 google-deepmind/formal-papers desargues  # Desargues's theorem
+Q842953 google-deepmind/formal-papers ae_mem_densityPoints_of_mem  # Lebesgue's density theorem
+Q844612 TauCetiProject/TauCeti summable_one_div_prime_and_prime_add_two  # Brun's theorem
+Q845088 google-deepmind/formal-papers-2024 totalMass_solid_eq_intervalIntegral  # Pappus's centroid theorem
+Q848092 TauCetiProject/TauCeti borsuk_ulam  # Borsuk–Ulam theorem
+Q848375 lsernau/abc-lean _root_.AnalyticAt.exists_graph  # Implicit function theorem
+Q848810 google-deepmind/formal-papers IsKronecker.exists_pow_eq_one_of_aeval_eq_zero  # Kronecker's theorem
+Q850495 google-deepmind/formal-papers IsHermitianGaussianModes.integral_prod_eq_sum_isPairing  # Wick's theorem
+Q851166 karlesmarin/formalizations pappus_hexagon  # Pappus's hexagon theorem
+Q866116 kencyke/quantum-system exists_functional_norm_le  # Hahn–Banach theorem
+Q867839 typhdotcom/incomplete rosser_of_check  # Rosser's theorem
+Q869647 google-deepmind/formal-papers-2025 lang_nonempty  # Szpilrajn extension theorem
+Q872088 google-deepmind/formal-papers-1940s nonempty_clopen_of_ne_bot  # Boolean prime ideal theorem
+Q877489 project-numina/LeanGeo point_on_line_second_order_equation  # Apollonius's theorem
+Q899002 google-deepmind/formal-papers pascal_theorem  # Pascal's theorem
+Q902052 google-deepmind/formal-papers hilbertProves_iff_models  # Gödel's completeness theorem
+Q902618 TauCetiProject/TauCeti exists_hillFloquet_iff  # Floquet's theorem
+Q906809 google-deepmind/formal-papers hasDerivAt_simpleEigenvalue_hellmannFeynman  # Hellmann–Feynman theorem
+Q913447 google-deepmind/formal-papers-2018 morley_trisector_theorem  # Morley's trisector theorem
+Q913849 google-deepmind/formal-papers-2026 minimax_theorem_compact_convex  # Minimax theorem
+Q914517 google-deepmind/formal-papers-2021 odd_prime_isSumTwoSq_iff  # Fermat's theorem on sums of two squares
+Q918099 TauCetiProject/TauCeti exists_ramseyProp  # Ramsey's theorem
+Q922012 google-deepmind/formal-papers green_tao_theorem  # Green–Tao theorem
+Q925854 google-deepmind/formal-papers IsProtractorGeometry.existsUnique_mem_openMetricSegment_isAngleBisectorPoint  # Angle bisector theorem
+Q927051 TauCetiProject/TauCeti riemannMapping  # Riemann mapping theorem
+Q928813 google-deepmind/formal-papers-2023 exists_menger_paths  # Menger's theorem
+Q931001 lsernau/abc-lean HasLogDerivAt.nhds_le_map  # Inverse function theorem
+Q931001X TauCetiProject/TauCeti ContDiffOn.exists_openPartialHomeomorph_comp_eq_fderiv_comp  # Constant rank theorem
+Q939927 google-deepmind/formal-papers-2021 module_stoneWeierstrass_complex  # Stone–Weierstrass theorem
+Q943246 mo271/FormalBook wedderburn  # Wedderburn's little theorem
+Q953062 google-deepmind/formal-papers-2026 reynoldsTransport_deltaShock  # Reynolds transport theorem
+Q966837 google-deepmind/formal-papers-2024 cramerWold_gaussianMixture  # Cramér–Wold theorem
+Q974405 google-deepmind/formal-papers-2025 hille_yosida_contraction_iff  # Hille–Yosida theorem
+Q976033 google-deepmind/formal-papers-2021 gelfond_schneider  # Gelfond–Schneider theorem
+Q976607 google-deepmind/formal-papers-2024 erdos_szekeres  # Erdős–Szekeres theorem
+Q978688 google-deepmind/formal-papers-2022 gershgorin_circle  # Gershgorin circle theorem
+Q98831 TauCetiProject/TauCeti hasSum_tricomiIncompleteGamma_mul  # Multiplication theorem
+Q994401 kejace/cd4vt signedMengerProfile_dahlbergFourVertex_of_positiveRadiusProfile  # Four-vertex theorem
+Q9993851 alejandro-soto-franco/EllipticPDE lax_milgram  # Lax–Milgram theorem
+Q999783 google-deepmind/formal-papers-2026 buckingham_pi_theorem  # Buckingham π theorem
+Q137164 tamnd/math3-lean hmx_besicovitch  # Besicovitch covering theorem
+Q164262 DRMacIver/topology-by-example not_coveringDimLe_fin_unitInterval  # Lebesgue covering dimension
+Q172298 leanprover-community/mathlib4 isLasker  # Lasker–Noether theorem
+Q174955 cadamcat/catalan-lean4 mihailescu_odd_primes  # Mihăilescu's theorem
+Q180345X leanprover-community/mathlib4 isInteger_of_is_root_of_monic  # Integral root theorem
+Q188745 miolini/xerj-math-formalizations schlafli_classification  # Classification of Platonic solids
+Q191693 leanprover-community/mathlib4 singularPart_add_withDensity_rnDeriv_eq  # Lebesgue's decomposition theorem
+Q207014 miolini/xerj-math-formalizations parallel_postulate_independent  # Independence of the parallel postulate
+Q208416 DRMacIver/topology-by-example ch_independent_of_zfc  # Independence of the continuum hypothesis
+Q211981 miolini/xerj-math-formalizations hartman_grobman  # Hartman–Grobman theorem
+Q220680 primaryhosting/brockian-mathematics banach_fixed_point  # Banach fixed-point theorem
+Q241868 cslib-community/cslib-frontier exists_impedance_of_unique  # Thévenin's theorem
+Q242045 hilbert6/hilbert6 generateFrom_subset_of_isMonotoneClass  # Monotone class theorem
+Q255996 miolini/xerj-math-formalizations equipartition_1d  # Equipartition theorem
+Q268132 miolini/xerj-math-formalizations gauss_wantzel  # Gauss–Wantzel theorem
+Q273037 miolini/xerj-math-formalizations isHamiltonian_iff_of_bondyChvatal_reflTransGen  # Bondy–Chvátal theorem
+Q280116 miolini/xerj-math-formalizations odd_number_theorem  # Odd number theorem
+Q356895 primaryhosting/brockian-mathematics adiabatic_theorem  # Adiabatic theorem
+Q357192 miolini/xerj-math-formalizations holland_schema_multiplicative  # Holland's schema theorem
+Q376166 google-deepmind/formal-papers-2023 general_cut_elimination  # Cut-elimination theorem
+Q377047 miolini/xerj-math-formalizations butterfly_complex  # Butterfly theorem
+Q380576 xiaodaonaoyangyang-prog/epstein-vmo-formalization beltramiSolution_existsUnique  # Measurable Riemann mapping theorem
+Q420714 leanprover-community/mathlib4 isBigO_asympBound  # Akra–Bazzi theorem
+Q425432 miolini/xerj-math-formalizations laurent_expansion  # Laurent expansion theorem
+Q474881 leanprover-community/mathlib4 cantor  # Cantor's theorem
+Q487132 miolini/xerj-math-formalizations ae_infinite_occurrences  # Infinite monkey theorem
+Q488541 miolini/xerj-math-formalizations fisher_separation  # Fisher separation theorem
+Q495412 qinz1yang/differential-geometry jordan_schoenflies  # Jordan–Schönflies theorem
+Q528987 miolini/xerj-math-formalizations exists_mem_norm_sub_lt  # Von Neumann bicommutant theorem
+Q594571 miolini/xerj-math-formalizations van_aubel_complex_sign  # Van Aubel's theorem
+Q609612 google-deepmind/formal-papers-2026 exists_tarskiFixedPoint  # Knaster–Tarski theorem
+Q619985 google-deepmind/formal-papers-2026 multinomial_eq_simplexTuple  # Multinomial theorem
+Q637418 imran-tanrikolu/Napoleon-s-Theorem-in-Lean4 napoleon  # Napoleon's theorem
+Q643826 google-deepmind/formal-papers-2022 slutsky_add_mul  # Slutsky's theorem
+Q656198 tamnd/math3-lean msk_maschke  # Maschke's theorem
+Q657482 primaryhosting/brockian-mathematics abel_ruffini_deg5  # Abel–Ruffini theorem
+Q676413 jpbald93/dandelin dandelin_of_between  # Dandelin's theorem
+Q679800 miolini/xerj-math-formalizations sampling_series_L2  # Nyquist–Shannon sampling theorem
+Q685437 miolini/xerj-math-formalizations titchmarsh_theorem  # Titchmarsh theorem
+Q720469 tamnd/math3-lean lpos_chevalley_warning  # Chevalley–Warning theorem
+Q729359 miolini/xerj-math-formalizations hadamard_three_circle_rpow  # Hadamard three-circle theorem
+Q733081 miolini/xerj-math-formalizations not_isConstructible_cos_pi_div_nine  # Impossibility of angle trisection
+Q740093 miolini/xerj-math-formalizations peano_existence  # Peano existence theorem
+Q744440 primaryhosting/brockian-mathematics immerman_szelepcsenyi  # Immerman–Szelepcsényi theorem
+Q765987 primaryhosting/brockian-mathematics heine_cantor  # Heine–Cantor theorem
+Q776578 leanprover-community/riemann-hypothesis exists_wedderburn  # Wedderburn–Artin theorem
+Q834211 miolini/xerj-math-formalizations wallace_bolyai_gerwien  # Wallace–Bolyai–Gerwien theorem
+Q846840 HeRunming/erdos-kac-lean erdos_kac  # Erdős–Kac theorem
+Q852183 miolini/xerj-math-formalizations viviani  # Viviani's theorem
+Q852973 miolini/xerj-math-formalizations Map.IsPlanar.euler_formula  # Euler's polyhedron theorem
+Q856158 miolini/xerj-math-formalizations midy_of_dvd_add_one  # Midy's theorem
+Q859122 leanprover-community/mathlib4 radius_inv_eq_limsup  # Cauchy–Hadamard theorem
+Q869647 leanprover-community/mathlib4 extend_partialOrder  # Szpilrajn extension theorem
+Q890875 miolini/xerj-math-formalizations bohr_van_leeuwen  # Bohr–van Leeuwen theorem
+Q909517 yawara/odd-order feitThompson  # Feit–Thompson theorem
+Q925224 miolini/xerj-math-formalizations debreu_decomposition  # Sonnenschein–Mantel–Debreu Theorem
+Q931404 miolini/xerj-math-formalizations bertrand_diguet_puiseux  # Bertrand–Diquet–Puiseux theorem
+Q951327 miolini/xerj-math-formalizations pasch_theorem  # Pasch's theorem
+Q954210 primaryhosting/brockian-mathematics savitch  # Savitch's theorem
+Q965294 miolini/xerj-math-formalizations thabit_ibn_qurra  # Thabit ibn Qurra's theorem
+Q974405 miolini/xerj-math-formalizations hille_yosida_semigroup  # Hille–Yosida theorem
+Q977912 miolini/xerj-math-formalizations stolper_samuelson_magnification  # Stolper–Samuelson theorem
+Q995926 miolini/xerj-math-formalizations perpendicular_axis_discrete  # Perpendicular axis theorem
+Q1048874 miolini/xerj-math-formalizations theorema_egregium  # Gauss's Theorema Egregium
+Q1056283 cslib-community/cslib-frontier isAnonymous_and_isNeutral_and_isPositivelyResponsive_iff  # May's theorem
+Q1064471 miolini/xerj-math-formalizations earnshaw_hessian  # Earnshaw's theorem
+Q1103054 miolini/xerj-math-formalizations lions_lax_milgram  # Lions–Lax–Milgram theorem
+Q1125462 miolini/xerj-math-formalizations dinostratus_theorem  # Dinostratus' theorem
+Q1130846 primaryhosting/brockian-mathematics ladner  # Ladner's theorem
+Q1134296 google-deepmind/formal-papers-2021 exists_supporting_hyperplane  # Supporting hyperplane theorem
+Q1135706 SHW715/HardySpace_formalization exists_harmonicOnNhd_tendstoLocallyUniformlyOn_of_monotone  # Harnack's theorem
+Q1143540 miolini/xerj-math-formalizations heckscher_ohlin_theorem  # Heckscher–Ohlin theorem
+Q1146791 miolini/xerj-math-formalizations fermat_polygonal  # Fermat polygonal number theorem
+Q1148215 lankp/Formalization-Project exists_ring_moduleEmbedding  # Mitchell's embedding theorem
+Q1149185 FormalizedFormalLogic/goodstein-independence goodstein_terminates  # Goodstein's theorem
+Q1149522 miolini/xerj-math-formalizations lami_theorem  # Lami's theorem
+Q1152521 miolini/xerj-math-formalizations mohr_mascheroni  # Mohr–Mascheroni theorem
+Q1153441 primaryhosting/brockian-mathematics goldstone  # Goldstone's theorem
+Q1166774 pglutz/stone_representation_lean BooleanAlgebra.stone_representation_theorem  # Stone's representation theorem for Boolean algebras
+Q1186134 miolini/xerj-math-formalizations poncelet_steiner  # Poncelet–Steiner theorem
+Q1188048 miolini/xerj-math-formalizations barbier_theorem  # Barbier's theorem
+Q1188392 google-deepmind/formal-papers-2026 zeckendorf_unique  # Zeckendorf's theorem
+Q1188504 miolini/xerj-math-formalizations pitman_koopman_darmois  # Pitman–Koopman–Darmois theorem
+Q1191709 leanprover-community/mathlib4 tendstoUniformlyOn_of_ae_tendsto_of_measurable_edist  # Egorov's theorem
+Q1196729 AxiomMath/PrimeNumberTheoremAnd sum_Ioc_one_eq_sum_Ioc_zero  # Mertens's theorems
+Q1202608 miolini/xerj-math-formalizations de_gua_3d  # De Gua's theorem
+Q1259814 tamnd/math3-lean nielsen_schreier  # Nielsen–Schreier theorem
+Q1306095 google-deepmind/formal-papers exists_smoothEmbedding_euclidean_two_mul_add_one  # Whitney embedding theorem
+Q1317367 miolini/xerj-math-formalizations japanese_theorem  # Japanese theorem for concyclic polygons
+Q1322892 miolini/xerj-math-formalizations dirac_chordal_iff_peo  # Dirac's theorem on chordal graphs
+Q1348736 miolini/xerj-math-formalizations rybczynski_theorem  # Rybczynski theorem
+Q1370316 jpbald93/casey casey_of_le  # Casey's theorem
+Q1396592 miolini/xerj-math-formalizations franel_landau_iff  # Franel–Landau theorem
+Q1422083 miolini/xerj-math-formalizations ryll_nardzewski_fixed_point  # Ryll-Nardzewski fixed-point theorem
+Q1423818 miolini/xerj-math-formalizations dist_circumcenter_incenter_sq  # Euler's theorem in geometry
+Q1425308 miolini/xerj-math-formalizations brahmagupta  # Brahmagupta theorem
+Q1434158 primaryhosting/brockian-mathematics fluctuation_dissipation  # Fluctuation dissipation theorem
+Q1529941 miolini/xerj-math-formalizations peter_weyl_uniform_closure  # Peter–Weyl theorem
+Q1543149 miolini/xerj-math-formalizations sokhotski_plemelj_plus  # Sokhotski–Plemelj theorem
+Q1547975 primaryhosting/brockian-mathematics mermin_wagner  # Mermin–Wagner theorem
+Q1551745 leanprover-community/mathlib4 invOf_add_mul_mul'  # Binomial inverse theorem
+Q1568612 miolini/xerj-math-formalizations marden_midpoints_equidistant  # Marden's theorem
+Q1614464 miolini/xerj-math-formalizations cauchy_kowalevski  # Cauchy–Kowalevski theorem
+Q1631749 miolini/xerj-math-formalizations lester_theorem_unit  # Lester's theorem
+Q1631992 jpbald93/steinerlehmus steiner_lehmus  # Steiner–Lehmus theorem
+Q1683356 miolini/xerj-math-formalizations japanese_theorem_unit_circle  # Japanese theorem for concyclic quadrilaterals
+Q1720410 miolini/xerj-math-formalizations hjelmslev_isometric  # Hjelmslev's theorem
+Q1727461 leanprover-community/mathlib4 mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero  # Intersecting secants theorem
+Q1739994 yawara/odd-order brauerSuzuki_of_isCyclic_sylowTwo  # Brauer–Suzuki theorem
+Q1751105 primaryhosting/brockian-mathematics blum_speedup_of_measure  # Blum's speedup theorem
+Q1752516 miolini/xerj-math-formalizations exists_perm_tendsto  # Riemann series theorem
+Q1752621 leanprover-community/mathlib4 equivalent_sign_ne_zero_weighted_sum_squared  # Sylvester's law of inertia
+Q1756194 miolini/xerj-math-formalizations shannon_hartley_nats  # Shannon–Hartley theorem
+Q1785610 miolini/xerj-math-formalizations poncelet_quadrilateral  # Poncelet's closure theorem
+Q1789863 miolini/xerj-math-formalizations routh_theorem  # Routh's theorem
+Q1841237 miolini/xerj-math-formalizations fubini_differentiation  # Fubini's theorem on differentiation
+Q1888583 miolini/xerj-math-formalizations holditch_theorem  # Holditch's theorem
+Q1896455 leanprover-community/mathlib4 midpoint_midpoint_midpoint_rotate  # Varignon's theorem
+Q1974087 tamnd/math3-lean riemann_removable  # Riemann's theorem on removable singularities
+Q2013213 miolini/xerj-math-formalizations reuschle_sum_sq  # Reuschle's theorem
+Q2197859 miolini/xerj-math-formalizations sum_cubes_range_nat  # Nicomachus's theorem
+Q2226606 miolini/xerj-math-formalizations beckman_quarles  # Beckman–Quarles theorem
+Q2226624 miolini/xerj-math-formalizations bruck_chowla_ryser  # Bruck–Chowla–Ryser theorem
+Q2226625 originaloficialmario-cpu/vram-adaptive-lean4-prover point_vsub_centroid_eq_smul_vsub  # Commandino's theorem
+Q2226807 miolini/xerj-math-formalizations prime_iff_prod_two_pow_sub_one_intModEq  # Vantieghem's theorem
+Q2226855 miolini/xerj-math-formalizations sharkovskii  # Sharkovskii's theorem
+Q2266397 leanprover-community/mathlib4 mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi  # Intersecting chords theorem
+Q2267175 leanprover-community/mathlib4 dist_sq_eq_mul_dist_of_tangent_and_secant  # Tangent-secant theorem
+Q2269888 miolini/xerj-math-formalizations cohn_irreducible  # Cohn's irreducibility criterion
+Q2277040 miolini/xerj-math-formalizations shannon_expansion  # Shannon's expansion theorem
+Q2309760 miolini/xerj-math-formalizations looman_menchoff  # Looman–Menchoff theorem
+Q2310718 miolini/xerj-math-formalizations pitot_theorem  # Pitot theorem
+Q2360531 miolini/xerj-math-formalizations jordan_schur  # Jordan–Schur theorem
+Q2411312 miolini/xerj-math-formalizations shannon_source_coding_lower_bound  # Shannon's source coding theorem
+Q2473965 miolini/xerj-math-formalizations ugly_duckling_shared  # Ugly duckling theorem
+Q2533936 miolini/xerj-math-formalizations descartes_total_angular_defect  # Descartes's theorem on total angular defect
+Q2600653 miolini/xerj-math-formalizations taylor_proudman  # Taylor–Proudman theorem
+Q2607007 miolini/xerj-math-formalizations hinge_vector_lt  # Hinge theorem
+Q2635326 miolini/xerj-math-formalizations bohm_jacopini_theorem  # Structured program theorem
+Q2862403 miolini/xerj-math-formalizations schneider_lang  # Schneider–Lang theorem
+Q2916568 miolini/xerj-math-formalizations gomory_matching  # Gomory's theorem
+Q2993308 TuriMath/cameron-erdos-theorem main  # Cameron–Erdős theorem
+Q2993319 miolini/xerj-math-formalizations mirsky_newman_nat  # Mirsky–Newman theorem
+Q3077634 miolini/xerj-math-formalizations sahlqvist_correspondence  # Sahlqvist correspondence theorem
+Q3502015 miolini/xerj-math-formalizations hasse_bound  # Hasse's theorem on elliptic curves
+Q3526982 febergs/autonomous-lean-formalizations erdos_anning  # Erdős–Anning theorem
+Q3527008 miolini/xerj-math-formalizations balian_low_zak_continuous  # Balian–Low theorem
+Q3527040 cslib-community/cslib-frontier isContextFree_iff_exists_dyckLanguage_inf_isRegular  # Chomsky–Schützenberger representation theorem
+Q3527044 miolini/xerj-math-formalizations pappus_signed_area  # Pappus's area theorem
+Q3527064 pwelliott/all-of-statistics-lean empiricalBridgePath_tendstoInDistribution_brownianBridge  # Donsker's theorem
+Q3527067 miolini/xerj-math-formalizations absolutelyContinuous_haarAddCircle  # F. and M. Riesz theorem
+Q3527100 miolini/xerj-math-formalizations kruskal_tree_theorem  # Kruskal's tree theorem
+Q3527102 primaryhosting/brockian-mathematics kruskal_katona  # Kruskal–Katona theorem
+Q3527110 miolini/xerj-math-formalizations lax_wendroff_theorem  # Lax–Wendroff theorem
+Q3527171 miolini/xerj-math-formalizations synge_even_orientable  # Synge's theorem
+Q3527223 miolini/xerj-math-formalizations crystallographic_restriction_2d  # Crystallographic restriction theorem
+Q3527226 miolini/xerj-math-formalizations linear_speedup  # Linear speedup theorem
+Q3527247 miolini/xerj-math-formalizations six_circles_theorem  # Six circles theorem
+Q3527279 miolini/xerj-math-formalizations wiener_tauberian  # Wiener's tauberian theorem
+Q3771212 miolini/xerj-math-formalizations prime_of_proth  # Proth's theorem
+Q3915398 miolini/xerj-math-formalizations brunn_minkowski_compact_ennreal  # Brunn–Minkowski theorem
+Q3984020 miolini/xerj-math-formalizations holmstrom_differentiable  # Holmström's theorem
+Q3984056 primaryhosting/brockian-mathematics no_communication  # No-communication theorem
+Q4454910 miolini/xerj-math-formalizations ostrowski_hadamard_gap  # Ostrowski–Hadamard gap theorem
+Q4454925 xiyin137/OSreconstruction edge_of_the_wedge_1d  # Edge-of-the-wedge theorem
+Q4454989 miolini/xerj-math-formalizations meusnier_theorem  # Meusnier's theorem
+Q4455003 miolini/xerj-math-formalizations pomeranchuk_theorem  # Pomeranchuk's theorem
+Q4455043 miolini/xerj-math-formalizations cayley_bacharach_cubic  # Cayley–Bacharach theorem
+Q4677985 miolini/xerj-math-formalizations acyclic_models_existence  # Acyclic models theorem
+Q4713046 miolini/xerj-math-formalizations ces_relative_demand_increases  # Alchian–Allen theorem
+Q4736422 miolini/xerj-math-formalizations denjoy_luzin  # Denjoy–Luzin theorem
+Q4801563 miolini/xerj-math-formalizations artstein_theorem  # Artstein's theorem
+Q4826848 miolini/xerj-math-formalizations bounded_solution_converges  # Autonomous convergence theorem
+Q4827308 miolini/xerj-math-formalizations auxiliary_polynomial_exists  # Auxiliary polynomial theorem
+Q4830725 leanprover-community/mathlib4 ax_grothendieck_zeroLocus  # Ax–Grothendieck theorem
+Q4832965 miolini/xerj-math-formalizations aztec_diamond_theorem  # Aztec diamond theorem
+Q4838119 miolini/xerj-math-formalizations babuska_lax_milgram_hilbert  # Babuška–Lax–Milgram theorem
+Q4878586 tamnd/math3-lean isMonadicBook_iff_creates  # Beck's monadicity theorem
+Q4884789 miolini/xerj-math-formalizations beltrami_theorem  # Beltrami's theorem
+Q4891633 miolini/xerj-math-formalizations berger_kazdan_ineq  # Berger–Kazdan comparison theorem
+Q4916483 miolini/xerj-math-formalizations birkhoff_grothendieck_factorization  # Birkhoff–Grothendieck theorem
+Q4918128 miolini/xerj-math-formalizations bishop_cannings_payoff_nash  # Bishop–Cannings theorem
+Q4927458 miolini/xerj-math-formalizations blondel_theorem_all  # Blondel's theorem
+Q4950096 originaloficialmario-cpu/vram-adaptive-lean4-prover nonempty_fixedPoints_of_inflationary  # Bourbaki–Witt theorem
+Q4958218 miolini/xerj-math-formalizations brauer_induced_characters  # Brauer's theorem on induced characters
+Q4971339 leanprover-community/mathlib4 dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two  # British flag theorem
+Q4975963 miolini/xerj-math-formalizations brown_representability  # Brown's representability theorem
+Q5001327 TuriMath/busemann-theorem main  # Busemann's theorem
+Q5047046 miolini/xerj-math-formalizations brauer_cartan_hua  # Brauer–Cartan–Hua theorem
+Q5091194 miolini/xerj-math-formalizations cheng_eigenvalue_comparison  # Cheng's eigenvalue comparison theorem
+Q5127710 miolini/xerj-math-formalizations clark_ocone  # Clark–Ocone theorem
+Q5132840 miolini/xerj-math-formalizations clifford_inequality  # Clifford's theorem on special divisors
+Q5136698 miolini/xerj-math-formalizations cluster_decomposition_asymptotic  # Cluster decomposition theorem
+Q5139948 miolini/xerj-math-formalizations codd_ra_to_rc_eval  # Codd's theorem
+Q5141331 AxiomMath/Stacks IsLocalRing.exists_isCoefficientRing_and_exists_surjective_mvPowerSeries  # Cohen structure theorem
+Q5166389 miolini/xerj-math-formalizations van_vleck_continuity  # Van Vleck's theorem
+Q5178114 miolini/xerj-math-formalizations courcelle_theorem  # Courcelle's theorem
+Q5187911 primaryhosting/brockian-mathematics crooks_theorem  # Crooks fluctuation theorem
+Q5188510 google-deepmind/formal-papers IsPaschGeometry.existsUnique_inter_openMetricSegment_of_mem_angleInterior  # Crossbar theorem
+Q5337931 miolini/xerj-math-formalizations edgeworth_limit_theorem  # Edgeworth's limit theorem
+Q5362000 miolini/xerj-math-formalizations elitzur_zero_field  # Elitzur's theorem
+Q5384150 miolini/xerj-math-formalizations equal_incircles  # Equal incircles theorem
+Q5385324 miolini/xerj-math-formalizations erdos_nagy_of_step_bound  # Erdős–Nagy theorem
+Q5385325 jtraverso/erdos-posa-cycles erdos_posa_bound  # Erdős–Pósa theorem
+Q5421989 leanprover-community/mathlib4 exterior_angle_eq_angle_add_angle  # Exterior angle theorem
+Q5436274 miolini/xerj-math-formalizations farrell_markushevich_ball  # Farrell–Markushevich theorem
+Q5443003 miolini/xerj-math-formalizations fenchel_duality  # Fenchel's duality theorem
+Q5443004 miolini/xerj-math-formalizations fenchel_theorem  # Fenchel's theorem
+Q5454965 miolini/xerj-math-formalizations fisher_tippett_gnedenko  # Fisher–Tippett–Gnedenko theorem
+Q5456213 miolini/xerj-math-formalizations five_circles_param  # Five circles theorem
+Q5463860 originaloficialmario-cpu/vram-adaptive-lean4-prover commutator_inf_eq_focalSubgroup  # Focal subgroup theorem
+Q5494134 miolini/xerj-math-formalizations frankova_helly  # Fraňková–Helly selection theorem
+Q5499906 miolini/xerj-math-formalizations shirshov_witt  # Shirshov–Witt theorem
+Q5501344 miolini/xerj-math-formalizations freidlinWentzell_ldp_lower  # Freidlin–Wentzell theorem
+Q5505098 miolini/xerj-math-formalizations frobenius_determinant  # Frobenius determinant theorem
+Q5508180 miolini/xerj-math-formalizations full_employment_cost  # Full employment theorem
+Q5530454 miolini/xerj-math-formalizations gell_mann_low_theorem  # Gell-Mann and Low theorem
+Q5580171 miolini/xerj-math-formalizations essential_contains_regular  # Goldie's theorem
+Q5609384 miolini/xerj-math-formalizations grinberg_theorem  # Grinberg's theorem
+Q5610718 miolini/xerj-math-formalizations grothendieck_connectedness_ideals  # Grothendieck's connectedness theorem
+Q5612871 jtraverso/grotzsch-ore grotzsch_aux  # Grötzsch's theorem
+Q5638886 leanprover-community/mathlib4 hahnEmbedding_isOrderedAddMonoid  # Hahn embedding theorem
+Q5656673 miolini/xerj-math-formalizations hardy_littlewood_tauberian  # Hardy–Littlewood tauberian theorem
+Q5656674 miolini/xerj-math-formalizations hardy_ramanujan_normal_order  # Hardy–Ramanujan theorem
+Q5675112 miolini/xerj-math-formalizations hartogs_rosenthal  # Hartogs–Rosenthal theorem
+Q5874979 miolini/xerj-math-formalizations hobby_rice  # Hobby–Rice theorem
+Q6086104 miolini/xerj-math-formalizations exists_ringHom_extension_algClosed  # Isomorphism extension theorem
+Q6119825 miolini/xerj-math-formalizations jacobson_bourbaki_end_surjective  # Jacobson–Bourbaki theorem
+Q6344729 miolini/xerj-math-formalizations kachurovskii  # Kachurovskii's theorem
+Q6360586 miolini/xerj-math-formalizations kanamori_mcaloon  # Kanamori–McAloon theorem
+Q6373327 cslib-community/cslib-frontier PH_eq_SigmaP_two_of_SAT  # Karp–Lipton theorem
+Q6379715 miolini/xerj-math-formalizations kawasaki_altSum_iff  # Kawasaki's theorem
+Q6400676 miolini/xerj-math-formalizations kharitonov_theorem  # Kharitonov's theorem
+Q6481192 miolini/xerj-math-formalizations lambek_moser_nat  # Lambek–Moser theorem
+Q6501470 miolini/xerj-math-formalizations lauricellaFD_euler_integral  # Lauricella's theorem
+Q6513990 miolini/xerj-math-formalizations lee_hwa_chung  # Lee Hwa Chung theorem
+Q6516611 miolini/xerj-math-formalizations lee_yang_multivariate  # Lee–Yang theorem
+Q6528849 miolini/xerj-math-formalizations lerner_symmetry_iff  # Lerner symmetry theorem
+Q6535741 miolini/xerj-math-formalizations levitzky_theorem  # Levitzky's theorem
+Q6707093 miolini/xerj-math-formalizations lyapunov_malkin  # Lyapunov–Malkin theorem
+Q6711207 miolini/xerj-math-formalizations levy_modulus_of_continuity  # Lévy's modulus of continuity theorem
+Q6722024 miolini/xerj-math-formalizations macmahon_master  # MacMahon Master theorem
+Q6760432 miolini/xerj-math-formalizations marginal_value_theorem  # Marginal value theorem
+Q6859648 miolini/xerj-math-formalizations milliken_taylor  # Milliken–Taylor theorem
+Q6867867 miolini/xerj-math-formalizations minkowski_hlawka  # Minkowski–Hlawka theorem
+Q6927135 miolini/xerj-math-formalizations moving_equilibrium_inv  # Moving equilibrium theorem
+Q6935007 miolini/xerj-math-formalizations hecke_comm_iff_invariants_le_one  # Multiplicity-one theorem
+Q6957141 miolini/xerj-math-formalizations nachbin_theorem  # Nachbin's theorem
+Q7042768 miolini/xerj-math-formalizations no_broadcasting_theorem  # No-broadcasting theorem
+Q7045226 cslib-community/cslib-frontier no_free_lunch  # No free lunch theorem
+Q7137494 miolini/xerj-math-formalizations paris_harrington  # Paris–Harrington theorem
+Q7139570 miolini/xerj-math-formalizations parovicenko_theorem  # Parovicenko's theorem
+Q7190748 miolini/xerj-math-formalizations pickands_balkema_de_haan  # Pickands–Balkema–de Haan theorem
+Q7200963 RBarish-UTokyo/PlanarSeparator-NestedDissection-WordRAM-Lean4 planar_separator  # Planar separator theorem
+Q7245073 miolini/xerj-math-formalizations principal_axis_theorem  # Principal axis theorem
+Q7269076 primaryhosting/brockian-mathematics no_deleting_isometry  # No-deleting theorem
+Q7318284 miolini/xerj-math-formalizations rcat_balance_identity  # Reversed compound agent theorem
+Q7352955 miolini/xerj-math-formalizations robinson_joint_consistency  # Robinson's joint consistency theorem
+Q7430892 miolini/xerj-math-formalizations schaefer_dichotomy  # Schaefer's dichotomy theorem
+Q7431298 miolini/xerj-math-formalizations schilder_ldp_lower  # Schilder's theorem
+Q7432872 miolini/xerj-math-formalizations schreier_refinement  # Schreier refinement theorem
+Q7433182 prove2me/or-formalization-drive assignmentProbability_eval_zero_le  # Schwartz–Zippel theorem
+Q7512855 vincitamore/lean-formalizations hirzebruch_signature_theorem  # Hirzebruch signature theorem
+Q7516736 miolini/xerj-math-formalizations silverman_toeplitz  # Silverman–Toeplitz theorem
+Q7524563 miolini/xerj-math-formalizations sinkhorn  # Sinkhorn's theorem
+Q7536350 miolini/xerj-math-formalizations skorokhod_embedding_ssrw  # Skorokhod's embedding theorem
+Q7572588 vincitamore/lean-formalizations space_hierarchy_theorem  # Space hierarchy theorem
+Q7599389 miolini/xerj-math-formalizations stanley_reciprocity  # Stanley's reciprocity theorem
+Q7601243 primaryhosting/brockian-mathematics star_of_david  # Star of David theorem
+Q7661308 miolini/xerj-math-formalizations fracTransversalNumber_eq  # Symmetric hypergraph theorem
+Q7664013 miolini/xerj-math-formalizations sz_nagy_dilation  # Sz.-Nagy's dilation theorem
+Q7782348 miolini/xerj-math-formalizations three_moments_theorem  # Theorem of three moments
+Q7809920 miolini/xerj-math-formalizations titchmarsh_convolution  # Titchmarsh convolution theorem
+Q7849521 miolini/xerj-math-formalizations tsen_theorem_polynomial  # Tsen's theorem
+Q7853325 Tariolle/tunnell-criterion L_congruentCurve_one_eq_tunnellCoeff  # Tunnell's theorem
+Q7966545 AxiomMath/CFSG-applications walter_order_form  # Walter theorem
+Q7980241 miolini/xerj-math-formalizations weinberg_witten_vector  # Weinberg–Witten theorem
+Q7999797 miolini/xerj-math-formalizations beers_theorem_tfae  # Beer's theorem
+Q8081891 miolini/xerj-math-formalizations sleszynski_pringsheim  # Śleszyński–Pringsheim theorem
+Q11573495 miolini/xerj-math-formalizations spherical_plancherel_theorem  # Plancherel theorem for spherical functions
+Q11722674 Project-Navi/takens-formalization ae_isContMDiffEmbedding_delayEmbedding_perturb_of_periodic  # Takens's theorem
+Q11883897 AxiomMath/Stacks hasCompactification_of_isSeparated_of_isFiniteType  # Nagata's compactification theorem
+Q15813392 miolini/xerj-math-formalizations barban_davenport_halberstam_weighted  # Barban–Davenport–Halberstam theorem
+Q15844093 miolini/xerj-math-formalizations van_schooten_C  # Van Schooten's theorem
+Q15859323 miolini/xerj-math-formalizations anne_theorem  # Anne's theorem
+Q15895894 miolini/xerj-math-formalizations finsler_hadwiger_complex  # Finsler–Hadwiger theorem
+Q17002391 miolini/xerj-math-formalizations arrow_lind_theorem  # Arrow-Lind theorem
+Q17003552 DICTOR-Master/fair-dice-lean alexandrov_uniqueness  # Alexandrov's uniqueness theorem
+Q17018210 miolini/xerj-math-formalizations infinite_dimensional_of_le_zero  # Golod–Shafarevich theorem
+Q17104863 miolini/xerj-math-formalizations nielsen_ninomiya_1d  # Nielsen–Ninomiya theorem
+Q18205730 miolini/xerj-math-formalizations byers_yang_continuum  # Byers–Yang theorem
+Q18630480 leanprover-community/mathlib4 dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq  # Euler's quadrilateral theorem
+Q19323571 miolini/xerj-math-formalizations chomsky_schutzenberger_enum_system  # Chomsky–Schützenberger enumeration theorem
+Q19779530 miolini/xerj-math-formalizations thomsen_barycentric  # Thomsen's theorem
+Q25304301 miolini/xerj-math-formalizations bregman_minc_unconditional  # Bregman–Minc inequality
+Q26877569 miolini/xerj-math-formalizations furry_fermion_loop  # Furry's theorem
+Q28194853 miolini/xerj-math-formalizations lovelock  # Lovelock's theorem
+Q60681777 miolini/xerj-math-formalizations constant_chord_dist  # Constant chord theorem
+Q62051012 miolini/xerj-math-formalizations behrend_theorem  # Behrend's theorem
+Q96375449 miolini/xerj-math-formalizations conway_circle_theorem  # Conway circle theorem
+Q96377355 miolini/xerj-math-formalizations erdos_dushnik_miller  # Erdős–Dushnik–Miller theorem
+Q105222412 miolini/xerj-math-formalizations five_color_theorem  # Five color theorem
+Q107535899 miolini/xerj-math-formalizations bochner_tube_theorem  # Bochner's tube theorem
+Q107709489 miolini/xerj-math-formalizations buchi_elgot_trakhtenbrot  # Büchi-Elgot-Trakhtenbrot theorem
+Q112659261 miolini/xerj-math-formalizations gamas_theorem  # Gamas's Theorem

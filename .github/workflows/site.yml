@@ -5,9 +5,9 @@ on:
 permissions: { contents: read }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
-  build:
+  list:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,8 +15,33 @@ jobs:
       - run: python -m unittest tests/test_leanprior.py
       - run: python find_repos.py repos.json 14
         env: { GITHUB_TOKEN: "${{ github.token }}" }
-      - run: python build_index.py repos.json leanprior.db 3000 --named-only
-      - run: python build_site.py public leanprior.db
+      - uses: actions/upload-artifact@v4
+        with: { name: repos, path: repos.json, retention-days: 5 }
+  index:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy: { matrix: { part: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: repos }
+      - run: python build_index.py repos.json part${{ matrix.part }}.db 3600 --named-only --part=${{ matrix.part }}/4
+      - uses: actions/upload-artifact@v4
+        with: { name: "index-${{ matrix.part }}", path: "part${{ matrix.part }}.db", retention-days: 5 }
+  build:
+    needs: index
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "index-*", merge-multiple: true }
+      - run: python build_site.py public part0.db part1.db part2.db part3.db
       - run: curl -sSfL -o 1000.yaml https://raw.githubusercontent.com/leanprover-community/mathlib4/master/docs/1000.yaml
       - run: python build_pages.py public 1000.yaml
       - name: Stop if the site is too large for GitHub Pages
