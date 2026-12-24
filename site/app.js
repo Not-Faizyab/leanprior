@@ -28,7 +28,8 @@ function opensWith(title, doc) {
   if (/^(by|using|from|via|see|cf|in|of|for|and|with) /.test(head)) return 0;
   return (head + " ").startsWith(name + " ") || (head.replace(/^\S+ /, "") + " ").startsWith(name + " ") ? 1 : 0;
 }
-async function find(text) {
+const SHOWN = 30;
+async function find(text, early) {
   const meta = await get("meta.json"), want = tokens(text);
   if (!want.length) return { meta, total: 0, hits: [] };
   const idsOf = async t => {
@@ -43,12 +44,18 @@ async function find(text) {
   // Results that carry exactly this name come first, however many others mention its words.
   const first = titled.slice(0, 100), isFirst = new Set(first);
   ids = first.concat(ids.filter(i => !isFirst.has(i)));
-  const rows = await Promise.all(ids.slice(0, 200).map(async i =>
+  const load = part => Promise.all(part.map(async i =>
     (await get(`e/${Math.floor(i / meta.block)}.json`))[i % meta.block]));
   const score = r => opensWith(text, r[1]) * 6 + (r[5] === "m" ? 0 : 1) + (r[1].includes("**") ? 1 : 0)
     + (want.every(t => tokens(r[0]).includes(t)) ? 3 : 0) - (r[6] ? 20 : 0);
-  const hits = rows.map((r, k) => [score(r), k, r]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
-  return { meta, total: ids.length, hits: hits.slice(0, 30) };
+  const rank = rows => ({ meta, total: ids.length, hits: rows.map((r, k) => [score(r), k, r])
+    .sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, SHOWN).map(x => x[2]) });
+  // Same-name results sit in one or two files, so show them while the others load.
+  let rows = await load(first);
+  if (rows.length >= SHOWN || ids.length === first.length) return rank(rows);
+  if (rows.length) early(rank(rows));
+  rows = rows.concat(await load(ids.slice(first.length, first.length + 80)));
+  return rank(rows);
 }
 const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
 function show(meta, r) {
@@ -68,11 +75,13 @@ async function run(text) {
   if (!text.trim()) { $("status").textContent = ""; return; }
   $("status").textContent = "Searching…";
   try {
-    const { meta, total, hits } = await find(text);
-    if (mine !== turn) return;
-    $("status").textContent = total ? `${total.toLocaleString()} match${total === 1 ? "" : "es"}` + (total > hits.length ? `, showing ${hits.length}` : "")
-      : "No match in this index. Try fewer words, or another name for the theorem.";
-    $("hits").append(...hits.map(r => show(meta, r)));
+    const draw = ({ meta, total, hits }) => {
+      if (mine !== turn) return;
+      $("status").textContent = total ? `${total.toLocaleString()} match${total === 1 ? "" : "es"}` + (total > hits.length ? `, showing ${hits.length}` : "")
+        : "No match in this index. Try fewer words, or another name for the theorem.";
+      $("hits").replaceChildren(...hits.map(r => show(meta, r)));
+    };
+    draw(await find(text, draw));
   } catch (e) {
     if (mine === turn) $("status").textContent = "The search data could not be loaded. Check your connection and try again.";
   }

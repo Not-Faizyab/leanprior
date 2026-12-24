@@ -33,8 +33,12 @@ def main(dbfiles, out):
             if key not in seen:
                 seen.add(key)
                 rows.append([name, head, path, rid[repo], line, kind[0], bad])
-    # Best entries first: the page looks at only the first few hundred matches.
-    rows.sort(key=lambda r: (r[6], r[5] == "m", not r[1].startswith("**"), "**" not in r[1], -repos[r[3]][2]))
+    # Best entries first, because a search looks at only the first few hundred matches. Entries with the same
+    # name sit next to each other, so that a search for a theorem needs only one or two files.
+    def order(r):
+        bold = re.match(r"\W*\*\*(.+?)\*\*", r[1])
+        return (r[6], r[5] == "m", not bold, L.plain(L.title_of(r[1]) or (bold and bold[1]) or ""), -repos[r[3]][2])
+    rows.sort(key=order)
     if os.path.isdir(out):
         shutil.rmtree(out)
     shutil.copytree(os.path.join(HERE, "site"), out)

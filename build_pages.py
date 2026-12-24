@@ -24,8 +24,9 @@ PAGE = """<!DOCTYPE html>
 {body}
 <footer><p>Found automatically by name in the source text of public Lean 4 projects. Nothing is compiled,
 and a result can be a special case or a different theorem with the same name, so read the statement first.
-In a check of 50 random pages by description, 31 first results were the theorem itself, 12 a special case or
-part of it, 3 unclear and 4 a different result. <a href="https://github.com/Not-Faizyab/leanprior/issues">Report a wrong match</a>.
+On 25 December 2026 the first result was compared with the theorem by reading its description, with AI help, on every
+page without a Mathlib entry, and results about other theorems were removed. Later additions have not been checked.
+<a href="https://github.com/Not-Faizyab/leanprior/issues">Report a wrong match</a>.
 Theorem titles come from the <a href="https://1000-plus.github.io/">1000+ theorems project</a>.</p></footer>
 </main>
 </body>
@@ -57,16 +58,26 @@ def bare(title):
     return L.plain(re.sub(r"\s*\(.*?\)", "", title))
 
 
-def blocked(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "wrong_matches.txt")):
-    """Read the (theorem id, repository, declaration) triples that a person found to be a different result."""
+def choices(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "page_choices.txt")):
+    """Read page_choices.txt into {"only": {id: {(repo, name)}}, "not": {id: {(repo, name)}}, "none": {id}}."""
+    out = {"only": {}, "not": {}, "none": set()}
     with open(path, encoding="utf-8") as f:
-        return {tuple(l.split("#")[0].split()) for l in f if l.split("#")[0].strip()}
+        for line in f:
+            word = line.split("#")[0].split()
+            if len(word) == 4 and word[0] in ("only", "not"):
+                out[word[0]].setdefault(word[1], set()).add((word[2], word[3]))
+            elif len(word) == 2 and word[0] == "none":
+                out["none"].add(word[1])
+            elif word:
+                raise ValueError(f"cannot read this line of {path}: {line!r}")
+    return out
 
 
-def named(site, title, limit=20, skip=()):
+def named(site, title, limit=20, only=None, skip=()):
     """Results whose docstring opens with the title, plain statements first, at most four per project."""
     hits = [h for h in site.search(title, 200)
-            if h["kind"] != "module" and not h["sorry"] and L.states(title, h["doc"]) and (h["repo"], h["name"]) not in skip]
+            if h["kind"] != "module" and not h["sorry"] and L.states(title, h["doc"]) and (h["repo"], h["name"]) not in skip
+            and (only is None or (h["repo"], h["name"]) in only)]
     hits.sort(key=lambda h: not L.exact(title, h["doc"]))
     out, per = [], {}
     for h in hits:
@@ -81,12 +92,13 @@ def main(root, listing):
     site = L.Site("file://" + os.path.abspath(root))
     base, folder = L.SITE + "/theorems/", os.path.join(root, "theorems")
     os.makedirs(folder, exist_ok=True)
-    made, wrong, listed = [], blocked(), list(entries(listing))
+    made, chosen, listed = [], choices(), list(entries(listing))
     # A name used by two theorems on the list, or needing "(...)" to tell it apart, proves little by itself.
     names = collections.Counter(bare(t) for _, t, _ in listed)
     for qid, title, decls in listed:
-        shared = "(" in title or names[bare(title)] > 1
-        hits = [] if shared else named(site, title, skip={w[1:] for w in wrong if w[0] == qid})
+        shared = "(" in title or names[bare(title)] > 1 or qid in chosen["none"]
+        hits = [] if shared else named(site, title, only=chosen["only"].get(qid),
+                                           skip=chosen["not"].get(qid, ()))
         if not hits and not decls:
             continue
         file = slug(qid, title) + ".html"

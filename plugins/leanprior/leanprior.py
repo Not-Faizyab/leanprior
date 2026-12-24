@@ -78,7 +78,7 @@ def parse(text):
             if not between.strip():
                 doc = docs[prev[0]][:1000]
         tags = code[max(found[k - 1].end() if k else 0, m.start(1) - 300):m.start(1)].rpartition("\n\n")[2]
-        yield (m[1], m[2], line_of(m.start(2)), stmt, doc, bool(SORRY.search(body) or ASSUMED.search(tags)))
+        yield (m[1], m[2].rstrip("."), line_of(m.start(2)), stmt, doc, bool(SORRY.search(body) or ASSUMED.search(tags)))
 
 
 def connect(path):
@@ -219,7 +219,9 @@ class Site:
         meta = self.get("meta.json")
         ids_of = lambda t: list(accumulate(self.get(f"t/{shard(t, meta['shards'])}.json").get(t, [])))
         titled = ids_of("=" + plain(text))[:100]
-        ids = titled + sorted(set.intersection(*(set(ids_of(t)) for t in want)) - set(titled))[:200 - len(titled)]
+        ids = titled
+        if len(titled) < limit:
+            ids = titled + sorted(set.intersection(*(set(ids_of(t)) for t in want)) - set(titled))[:max(80, limit)]
         blocks = sorted({i // meta["block"] for i in ids})
         with ThreadPoolExecutor(8) as pool:
             got = dict(zip(blocks, pool.map(lambda b: self.get(f"e/{b}.json"), blocks)))

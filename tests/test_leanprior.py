@@ -84,7 +84,9 @@ class T(unittest.TestCase):
     def test_page_rules(self):
         self.assertTrue(L.exact("Frucht's theorem", "**Frucht's theorem.** Every group"))
         self.assertFalse(L.exact("Frucht's theorem", "**Frucht's theorem (cubic version).** Every"))
-        self.assertTrue(all(len(w) == 3 for w in build_pages.blocked()))
+        chosen = build_pages.choices()
+        self.assertFalse(chosen["none"] & set(chosen["only"]))
+        self.assertEqual([r[1] for r in L.parse("theorem foo.{u, v} (a : Type u) : a = a := rfl")], ["foo"])
 
     def test_private(self):
         self.assertTrue(L.is_private("private lemma x : True"))
