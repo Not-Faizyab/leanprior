@@ -1,5 +1,6 @@
 import io, json, os, pathlib, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import build_pages
 import build_site
 import leanprior as L
 
@@ -55,6 +56,16 @@ class T(unittest.TestCase):
                 f.write(SRC)
             con = L.connect(db); L.add_repo(con, "a/b", "main", 0, L.rows_of(("a/b", src))); con.commit(); con.close()
             build_site.main([db], out)
+            listing = os.path.join(d, "1000.yaml")
+            with open(listing, "w", encoding="utf-8") as f:
+                f.write("Q1:\n  title: Erdős–Example theorem\n\nQ2:\n  title: Absent <b> theorem\n\n"
+                        "Q3:\n  title: A & B theorem\n  decls:\n    - Foo.a\n    - Foo.b\n")
+            build_pages.main(out, listing)
+            pages = sorted(os.listdir(os.path.join(out, "theorems")))
+            self.assertEqual(pages, ["a-b-theorem-q3.html", "erdos-example-theorem-q1.html", "index.html"])
+            with open(os.path.join(out, "theorems", pages[0]), encoding="utf-8") as f:
+                body = f.read()
+            self.assertIn("A &amp; B theorem", body); self.assertIn("Foo.b", body)
             hits = L.Site(pathlib.Path(out).as_uri()).search("erdos example")
             self.assertEqual(hits[0]["name"], "erdos_example")
             self.assertEqual(L.Site(pathlib.Path(out).as_uri()).search("absent word"), [])

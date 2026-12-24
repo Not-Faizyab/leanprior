@@ -18,6 +18,8 @@ jobs:
         env: { GITHUB_TOKEN: "${{ github.token }}" }
       - run: python build_index.py repos.json leanprior.db 3600
       - run: python build_site.py public leanprior.db
+      - run: curl -sSfL -o 1000.yaml https://raw.githubusercontent.com/leanprover-community/mathlib4/master/docs/1000.yaml
+      - run: python build_pages.py public 1000.yaml
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
       - id: deploy

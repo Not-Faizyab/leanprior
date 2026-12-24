@@ -10,7 +10,12 @@ input,button{font:inherit;padding:.6rem .8rem;border:1px solid var(--line);borde
 input{flex:1;min-width:0}
 button{background:var(--fg);color:var(--bg);border-color:var(--fg);cursor:pointer}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-ol{list-style:none;margin:0;padding:0}
+ol,ul{list-style:none;margin:0;padding:0}
+h2{font-size:1.15rem;margin:1.8rem 0 .6rem}
+main>p a,footer a{color:var(--link)}
+.names{columns:15rem 2}
+.names li{padding:.2rem 0;border:0;break-inside:avoid}
+.names li a{font-family:inherit;font-size:1rem}
 li{padding:1rem 0;border-top:1px solid var(--line)}
 li a{color:var(--link);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;overflow-wrap:anywhere}
 li p{margin:.3rem 0;overflow-wrap:anywhere}

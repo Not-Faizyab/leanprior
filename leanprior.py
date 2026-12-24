@@ -164,17 +164,19 @@ def tokens(text):
 class Site:
     """Search the published site, so that no local index is needed."""
 
-    def __init__(self, url):
-        self.url, self.cache = url.rstrip("/"), {}
+    def __init__(self, url, keep=2000):
+        self.url, self.cache, self.keep = url.rstrip("/"), {}, keep
 
     def get(self, path):
-        if path not in self.cache:
-            if len(self.cache) > 2000:
-                self.cache.clear()
+        data = self.cache.get(path)  # threads share the cache, so never read back after storing
+        if data is None:
             req = urllib.request.Request(f"{self.url}/{path}", headers={"User-Agent": "leanprior"})
             with urllib.request.urlopen(req, timeout=30) as r:
-                self.cache[path] = json.load(r)
-        return self.cache[path]
+                data = json.load(r)
+            if len(self.cache) >= self.keep:
+                self.cache = {"meta.json": self.cache["meta.json"]} if "meta.json" in self.cache else {}
+            self.cache[path] = data
+        return data
 
     def search(self, text, limit=10):
         want = tokens(words(text))

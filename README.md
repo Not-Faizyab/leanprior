@@ -52,6 +52,7 @@ Identical files are indexed once. Downloaded code is read, never run.
 
 ```
 python3 build_site.py public leanprior.db
+python3 build_pages.py public 1000.yaml              # optional: a page per well-known theorem
 ```
 
 The result is plain files with no server and no third-party scripts, so any static host works.
