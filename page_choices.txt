@@ -34,6 +34,16 @@ only Q7632041 lsernau/abc-lean exists_hyperplane  # Subspace theorem
 only Q7632041 shencebebetterme/CatLib exists_finset_submodule_of_prod_mul_prod_padicNorm_le  # Subspace theorem
 only Q7632041 shencebebetterme/CatLib exists_finset_submodule_of_repetition  # Subspace theorem
 only Q7632041 shencebebetterme/CatLib exists_finset_submodule_of_prod_le  # Subspace theorem
+only Q2222575 TauCetiProject/TauCeti integral_newtonianKernel_sub_smul_sphere  # Shell theorem
+only Q2222575 google-deepmind/formal-papers-2026 integral_fundamentalSolution_sphere_eq  # Shell theorem
+only Q2222575 google-deepmind/formal-papers integral_uniformSphereMeasure_rpow_norm_sub_newtonian  # Shell theorem
+only Q2800071 google-deepmind/formal-papers-2022 isPerfectGraph_compl_iff  # Perfect graph theorem
+only Q2800071 TauCetiProject/TauCeti isPerfect_compl_iff  # Perfect graph theorem
+only Q2800071 SOL644/mathematics PerfectOn.compl  # Perfect graph theorem
+only Q5155090 kencyke/quantum-system tensorOne_boundedLinearOperators_commutant  # Commutation theorem
+only Q5155090 google-deepmind/formal-papers commutant_tensor_of_isSeparatingVector  # Commutation theorem
+only Q5155090 google-deepmind/formal-papers commutant_tensor_of_isCyclicVector  # Commutation theorem
+only Q5155090 google-deepmind/formal-papers commutant_tensor  # Commutation theorem
 
 none Q190026  # Ford's theorem
 none Q282331  # Addition theorem
@@ -84,6 +94,13 @@ none Q7825663  # Torelli theorem
 none Q7857350  # Tverberg's theorem
 none Q17101806  # Intersection theorem
 none Q97359729  # Stahl's theorem
+none Q283690  # Arrival theorem
+none Q617417  # Isoperimetric theorem
+none Q2309682  # Sphere theorem
+none Q6015420  # Increment theorem
+none Q7160302  # Peeling theorem
+none Q7239984  # Preimage theorem
+none Q7574438  # Specht's theorem
 
 not Q7322366 rmorleysmith/morley-smith-formal NewformRep.ribet_delta_classGroup  # class groups, not level lowering
 not Q1340623 TauCetiProject/TauCeti exists_mulEquiv_of_forall_finite_isSimpleGroup  # assumes the classification

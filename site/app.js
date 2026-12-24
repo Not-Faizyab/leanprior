@@ -53,7 +53,7 @@ async function find(text, early) {
   // Same-name results sit in one or two files, so show them while the others load.
   let rows = await load(first);
   if (rows.length >= SHOWN || ids.length === first.length) return rank(rows);
-  if (rows.length) early(rank(rows));
+  if (rows.length) early({ ...rank(rows), more: true });
   rows = rows.concat(await load(ids.slice(first.length, first.length + 80)));
   return rank(rows);
 }
@@ -75,9 +75,9 @@ async function run(text) {
   if (!text.trim()) { $("status").textContent = ""; return; }
   $("status").textContent = "Searching…";
   try {
-    const draw = ({ meta, total, hits }) => {
+    const draw = ({ meta, total, hits, more }) => {
       if (mine !== turn) return;
-      $("status").textContent = total ? `${total.toLocaleString()} match${total === 1 ? "" : "es"}` + (total > hits.length ? `, showing ${hits.length}` : "")
+      $("status").textContent = total ? `${total.toLocaleString()} match${total === 1 ? "" : "es"}` + (more ? ", loading more…" : total > hits.length ? `, showing ${hits.length}` : "")
         : "No match in this index. Try fewer words, or another name for the theorem.";
       $("hits").replaceChildren(...hits.map(r => show(meta, r)));
     };

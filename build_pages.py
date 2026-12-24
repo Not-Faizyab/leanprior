@@ -75,7 +75,7 @@ def choices(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "page_
 
 def named(site, title, limit=20, only=None, skip=()):
     """Results whose docstring opens with the title, plain statements first, at most four per project."""
-    hits = [h for h in site.search(title, 200)
+    hits = [h for h in site.search(title, 10**6, reach=10**6)
             if h["kind"] != "module" and not h["sorry"] and L.states(title, h["doc"]) and (h["repo"], h["name"]) not in skip
             and (only is None or (h["repo"], h["name"]) in only)]
     hits.sort(key=lambda h: not L.exact(title, h["doc"]))

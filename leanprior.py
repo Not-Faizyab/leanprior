@@ -212,7 +212,7 @@ class Site:
             self.cache[path] = data
         return data
 
-    def search(self, text, limit=10):
+    def search(self, text, limit=10, reach=80):
         want = tokens(words(text))
         if not want:
             return []
@@ -221,7 +221,7 @@ class Site:
         titled = ids_of("=" + plain(text))[:100]
         ids = titled
         if len(titled) < limit:
-            ids = titled + sorted(set.intersection(*(set(ids_of(t)) for t in want)) - set(titled))[:max(80, limit)]
+            ids = titled + sorted(set.intersection(*(set(ids_of(t)) for t in want)) - set(titled))[:max(reach, limit)]
         blocks = sorted({i // meta["block"] for i in ids})
         with ThreadPoolExecutor(8) as pool:
             got = dict(zip(blocks, pool.map(lambda b: self.get(f"e/{b}.json"), blocks)))
