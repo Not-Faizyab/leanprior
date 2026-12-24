@@ -8,7 +8,7 @@ import argparse, bisect, json, os, re, sqlite3, sys, tarfile, unicodedata, urlli
 from concurrent.futures import ThreadPoolExecutor
 from itertools import accumulate
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 SITE = "https://not-faizyab.github.io/leanprior"
 
 DECL = re.compile(
@@ -107,12 +107,17 @@ def files_of(src):
                     with open(full, encoding="utf-8", errors="replace") as fh:
                         yield os.path.relpath(full, src), fh.read()
         return
+    old = new = False
     with tarfile.open(src, "r|gz") as tar:
         for m in tar:
+            base = m.name.rpartition("/")[2]
+            old, new = old or base == "leanpkg.toml", new or base in ("lean-toolchain", "lakefile.lean", "lakefile.toml")
             rel = m.name.partition("/")[2]
             if m.isfile() and rel.endswith(".lean") and m.size < 4_000_000 \
                     and not re.search(r"(^|/)(\.lake|lake-packages)/", rel):
                 yield rel, tar.extractfile(m).read().decode("utf-8", "replace")
+    if old and not new:
+        raise ValueError("a Lean 3 project")
 
 
 def rows_of(job, named_only=False):

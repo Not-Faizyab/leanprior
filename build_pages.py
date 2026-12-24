@@ -7,6 +7,7 @@ The titles come from the 1000+ theorems project, as tracked in Mathlib's docs/10
 import collections, html, json, os, re, sys
 import leanprior as L
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,6 +35,31 @@ Theorem titles come from the <a href="https://1000-plus.github.io/">1000+ theore
 """
 
 
+GAP = """<p>These well-known theorems are on Mathlib's list without a Lean proof, and leanprior finds no result that
+mentions them by name in {repos:,} public projects. They may be good candidates to formalise.</p>
+<p><strong>This is not proof that nobody has done them.</strong> A proof can be private, very new, or written without the
+theorem's name. Ask on the <a href="https://leanprover.zulipchat.com/">Lean Zulip chat</a> before you start. Some are
+physics or economics results that would first need precise definitions.</p>
+"""
+
+
+def names_only(title):
+    """The people in a title: "Kutta–Joukowski theorem" gives "Kutta Joukowski"."""
+    found = [w for w in re.findall(r"[^\s–—-]+", title) if w[:1].isupper() and w.lower() not in ("theorem", "decomposition")]
+    return " ".join(re.sub(r"['’]s?$", "", w) for w in found)
+
+
+def gaps(site, listed):
+    """Titles from no_result.txt that still have no Mathlib entry and no result mentioning the names."""
+    with open(os.path.join(HERE, "no_result.txt"), encoding="utf-8") as f:
+        checked = {line.split()[0] for line in f if line.strip() and not line.startswith("#")}
+    for qid, title, decls in listed:
+        if qid in checked and not decls:
+            hits = site.search(names_only(title), 1)
+            if not hits or site.note:  # a corrected spelling is a different name
+                yield title
+
+
 def entries(path):
     """Yield (id, title, Mathlib declarations) for each theorem in 1000.yaml."""
     with open(path, encoding="utf-8") as f:
@@ -58,7 +84,7 @@ def bare(title):
     return L.plain(re.sub(r"\s*\(.*?\)", "", title))
 
 
-def choices(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "page_choices.txt")):
+def choices(path=os.path.join(HERE, "page_choices.txt")):
     """Read page_choices.txt into {"only": {id: {(repo, name)}}, "not": {id: {(repo, name)}}, "none": {id}}."""
     out = {"only": {}, "not": {}, "none": set()}
     with open(path, encoding="utf-8") as f:
@@ -124,14 +150,20 @@ def main(root, listing):
                                 url=base + file, head=esc(f"{title} in Lean"), body=body))
         made.append((title, file))
     made.sort(key=lambda m: L.fold(m[0]))
-    listing_html = "<ul class=\"names\">" + "".join(f'<li><a href="{f}">{esc(t)}</a></li>' for t, f in made) + "</ul>"
+    missing = sorted(gaps(site, listed), key=L.fold)
+    with open(os.path.join(folder, "not-found.html"), "w", encoding="utf-8") as f:
+        f.write(PAGE.format(
+            title="Theorems with no Lean 4 proof found | leanprior", url=base + "not-found.html", head="Well-known theorems not found in Lean",
+            about=f"{len(missing)} well-known theorems for which leanprior finds no Lean 4 proof in public projects.",
+            body=GAP.format(repos=len(site.get("meta.json")["repos"])) + "<ul class=\"names\">" + "".join(f"<li>{esc(t)}</li>" for t in missing) + "</ul>"))
+    listing_html = "<p><a href=\"not-found.html\">Well-known theorems with no Lean proof found</a></p>\n<ul class=\"names\">" + "".join(f'<li><a href="{f}">{esc(t)}</a></li>' for t, f in made) + "</ul>"
     with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
         f.write(PAGE.format(title="Well-known theorems in Lean 4 | leanprior", url=base, head="Well-known theorems in Lean",
                             about=f"Where {len(made)} well-known theorems appear in public Lean 4 projects.", body=listing_html))
     with open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                + "".join(f"<url><loc>{u}</loc></url>" for u in [L.SITE + "/", base] + [base + f for _, f in made]) + "</urlset>\n")
-    print(len(made), "theorem pages")
+                + "".join(f"<url><loc>{u}</loc></url>" for u in [L.SITE + "/", base, base + "not-found.html"] + [base + f for _, f in made]) + "</urlset>\n")
+    print(len(made), "theorem pages,", len(missing), "theorems not found")
 
 
 if __name__ == "__main__":

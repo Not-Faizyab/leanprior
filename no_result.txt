@@ -1,0 +1,66 @@
+# Theorem ids whose names were searched for by hand on 2026-12-25 without finding a Lean proof: on this site, in the
+# text of Mathlib and Tau Ceti, and among GitHub repositories. The page drops each one as soon as a result appears.
+Q586051  # Haag–Łopuszański–Sohnius theorem
+Q671663  # Coleman–Mandula theorem
+Q834211  # Wallace–Bolyai–Gerwien theorem
+Q890875  # Bohr–van Leeuwen theorem
+Q931404  # Bertrand–Diquet–Puiseux theorem
+Q1125462  # Dinostratus' theorem
+Q1152521  # Mohr–Mascheroni theorem
+Q1186134  # Poncelet–Steiner theorem
+Q1631749  # Lester's theorem
+Q1752988  # Kutta–Joukowski theorem
+Q1888583  # Holditch's theorem
+Q1899432  # Grothendieck–Hirzebruch–Riemann–Roch theorem
+Q1914905  # Ramanujan–Skolem's theorem
+Q2013213  # Reuschle's theorem
+Q2226750  # Malgrange–Ehrenpreis theorem
+Q2600653  # Taylor–Proudman theorem
+Q3984011  # Duggan–Schwartz theorem
+Q4455003  # Pomeranchuk's theorem
+Q4455023  # Sazonov's theorem
+Q4713046  # Alchian–Allen theorem
+Q4734002  # Gromov–Ruh theorem
+Q4734844  # Alperin–Brauer–Gorenstein theorem
+Q4736422  # Denjoy–Luzin theorem
+Q4880958  # Behnke–Stein theorem
+Q4937691  # Bogoliubov–Parasyuk theorem
+Q4991415  # Chowla–Mordell theorem
+Q5041175  # Carleson–Jacobs theorem
+Q5047051  # Cartan–Kuranishi prolongation theorem
+Q5049717  # Castelnuovo–de Franchis theorem
+Q5244361  # De Franchis theorem
+Q5362000  # Elitzur's theorem
+Q5385324  # Erdős–Nagy theorem
+Q5436274  # Farrell–Markushevich theorem
+Q5438320  # Faustman–Ohlin theorem
+Q5494134  # Fraňková–Helly selection theorem
+Q5503689  # Bombieri–Friedlander–Iwaniec theorem
+Q5508482  # Fulton–Hansen connectedness theorem
+Q5530454  # Gell-Mann and Low theorem
+Q5576268  # Goddard–Thorn theorem
+Q5579030  # Goldberg–Sachs theorem
+Q5643485  # Halpern–Läuchli theorem
+Q5697916A  # Reidemeister–Singer Theorem
+Q6360586  # Kanamori–McAloon theorem
+Q6373327  # Karp–Lipton theorem
+Q6400676  # Kharitonov's theorem
+Q6414200  # Kinoshita–Lee–Nauenberg theorem
+Q6513990  # Lee Hwa Chung theorem
+Q7139570  # Parovicenko's theorem
+Q7310041  # Reider's theorem
+Q7536097  # Skoda–El Mir theorem
+Q7597317  # Stallings–Zeeman theorem
+Q7606940  # Stein–Strömberg theorem
+Q7845353  # Trombi–Varadarajan theorem
+Q7980241  # Weinberg–Witten theorem
+Q8081891  # Śleszyński–Pringsheim theorem
+Q10859514  # Vafa–Witten theorem
+Q15895894  # Finsler–Hadwiger theorem
+Q16978447  # Grauert–Riemenschneider vanishing theorem
+Q17002391  # Arrow-Lind theorem
+Q17125544  # Lickorish–Wallace theorem
+Q18205730  # Byers–Yang theorem
+Q25345219  # Decomposition theorem of Beilinson, Bernstein and Deligne
+Q107547910  # Malgrange–Zerner theorem
+Q112659261  # Gamas's Theorem

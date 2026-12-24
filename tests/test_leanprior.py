@@ -1,4 +1,4 @@
-import io, json, os, pathlib, sys, tempfile, unittest
+import io, json, os, pathlib, sys, tarfile, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import build_pages
 import build_site
@@ -69,6 +69,23 @@ class T(unittest.TestCase):
         got = L.entry_tokens("main", "Main theorem", "arxiv/2404.08843/Papers/arxiv_2404_08843/Main.lean")
         self.assertLessEqual(L.tokens("2404.08843"), got)
 
+    def test_lean_3_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            for marker, ok in (("leanpkg.toml", False), ("lean-toolchain", True)):
+                path = os.path.join(d, marker + ".tar.gz")
+                with tarfile.open(path, "w:gz") as tar:
+                    for name, body in (("x/A.lean", b"theorem a : True := trivial"), ("x/" + marker, b"v")):
+                        info = tarfile.TarInfo(name); info.size = len(body)
+                        tar.addfile(info, io.BytesIO(body))
+                if ok:
+                    self.assertEqual(len(L.rows_of(("a/b", path))), 1)
+                else:
+                    self.assertRaises(ValueError, L.rows_of, ("a/b", path))
+
+    def test_names_only(self):
+        self.assertEqual([build_pages.names_only(x) for x in ("Kutta–Joukowski theorem", "Lester's theorem", "Lee Hwa Chung theorem")],
+                         ["Kutta Joukowski", "Lester", "Lee Hwa Chung"])
+
     def test_inner_capitals(self):
         code = ("/-- **Kraft–McMillan theorem.** Codes. -/\ntheorem kraft : True := trivial\n"
                 "/-- **Unit theorem.** Text. -/\ntheorem exists_mulEquiv : True := trivial\n")
@@ -129,7 +146,7 @@ class T(unittest.TestCase):
                         "Q3:\n  title: A & B theorem\n  decls:\n    - Foo.a\n    - Foo.b\n")
             build_pages.main(out, listing)
             pages = sorted(os.listdir(os.path.join(out, "theorems")))
-            self.assertEqual(pages, ["a-b-theorem-q3.html", "erdos-example-theorem-q1.html", "index.html"])
+            self.assertEqual(pages, ["a-b-theorem-q3.html", "erdos-example-theorem-q1.html", "index.html", "not-found.html"])
             with open(os.path.join(out, "theorems", pages[0]), encoding="utf-8") as f:
                 body = f.read()
             self.assertIn("A &amp; B theorem", body); self.assertIn("Foo.b", body)
