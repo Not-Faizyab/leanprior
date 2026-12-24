@@ -4,8 +4,8 @@ import json, os, signal, sys, tempfile, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import leanprior as L
 
-LIMIT = 80_000_000  # compressed bytes per repository
-SECONDS = 300       # download and parsing time per repository
+LIMIT = 600_000_000  # compressed bytes per repository
+SECONDS = 1200      # download and parsing time per repository
 
 
 def too_slow(*_):
@@ -17,6 +17,8 @@ def fetch(repo):
     signal.alarm(SECONDS)
     try:
         return download(repo)
+    except Exception as e:  # some errors cannot be passed between processes
+        raise RuntimeError(f"{type(e).__name__}: {e}") from None
     finally:
         signal.alarm(0)
 
@@ -56,7 +58,13 @@ def main(listing, out, seconds):
             if time.time() - start > seconds:
                 pool.shutdown(wait=False, cancel_futures=True); break
     db.commit()
-    print("indexed", ok, "failed", len(bad), bad[:12])
+    print("indexed", ok, "failed", len(bad))
+    for name, why in bad:
+        print("  failed:", name, why)
+    have = {r[0] for r in db.execute("SELECT name FROM repo")}
+    lost = [r["name"] for r in repos if r.get("required") and r["name"] not in have]
+    if lost:
+        sys.exit("required repositories are missing from the index: " + ", ".join(lost))
 
 
 if __name__ == "__main__":

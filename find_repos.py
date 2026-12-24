@@ -40,6 +40,9 @@ def main(out, days=14):
         for r in ask(query, page):
             if r["full_name"].lower() not in skip:
                 found[r["full_name"]] = {"name": r["full_name"], "branch": r["default_branch"], "stars": r["stargazers_count"]}
+    for k in keep:
+        if k in found:
+            found[k]["required"] = True
     with open(out, "w") as f:
         json.dump(list(found.values()), f, indent=0)
     print(len(found), "repositories")
