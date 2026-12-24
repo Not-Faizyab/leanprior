@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Download repositories as source archives and index them. Nothing downloaded is executed."""
+"""Download repositories as source archives and index them. Nothing downloaded is executed.
+
+Usage: build_index.py REPOS.json INDEX.db [SECONDS] [--named-only]
+--named-only keeps just what the search site shows, which needs far less memory and disk.
+"""
 import json, os, signal, sys, tempfile, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import leanprior as L
 
-LIMIT = 600_000_000  # compressed bytes per repository
+LIMIT = 300_000_000  # compressed bytes per repository
 SECONDS = 500       # download and parsing time per repository
 
 
@@ -12,18 +16,18 @@ def too_slow(*_):
     raise TimeoutError(f"took longer than {SECONDS} s")
 
 
-def fetch(repo):
+def fetch(repo, named_only=False):
     signal.signal(signal.SIGALRM, too_slow)
     signal.alarm(SECONDS)
     try:
-        return download(repo)
+        return download(repo, named_only)
     except Exception as e:  # some errors cannot be passed between processes
         raise RuntimeError(f"{type(e).__name__}: {e}") from None
     finally:
         signal.alarm(0)
 
 
-def download(repo):
+def download(repo, named_only):
     name, branch = repo["name"], repo["branch"]
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "src.tar.gz")
@@ -36,17 +40,17 @@ def download(repo):
                 if size > LIMIT:
                     raise ValueError("archive too large")
                 f.write(chunk)
-        return L.rows_of((name, path))
+        return L.rows_of((name, path), named_only)
 
 
-def main(listing, out, seconds):
+def main(listing, out, seconds, named_only=False):
     repos = json.load(open(listing))
     db = L.connect(out)
     done = {r[0] for r in db.execute("SELECT name FROM repo")}
     todo = sorted((r for r in repos if r["name"] not in done), key=lambda r: not r.get("required"))
     start, ok, bad = time.time(), 0, []
     with ProcessPoolExecutor(os.cpu_count()) as pool:
-        jobs = {pool.submit(fetch, r): r for r in todo}
+        jobs = {pool.submit(fetch, r, named_only): r for r in todo}
         for j in as_completed(jobs):
             r = jobs[j]
             try:
@@ -68,4 +72,5 @@ def main(listing, out, seconds):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 1e9)
+    args = [a for a in sys.argv[1:] if a != "--named-only"]
+    main(args[0], args[1], float(args[2]) if len(args) > 2 else 1e9, len(args) < len(sys.argv) - 1)

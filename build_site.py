@@ -9,18 +9,8 @@ Usage: build_site.py OUTPUT_DIR INDEX.db [MORE.db ...]
 import datetime, json, os, re, shutil, sys
 import leanprior as L
 
-SHARDS, BLOCK, HEAD = 4096, 128, 220
+SHARDS, BLOCK, HEAD = 4096, 128, L.HEAD
 HERE = os.path.dirname(os.path.abspath(__file__))
-
-
-NAMED = re.compile(r"\b[A-ZÀ-ŽŁŚŠ][\w'’–-]+(?:\s[\w'’–-]+){0,3}\s"
-                   r"(?:[Tt]heorem|[Ll]emma|[Ii]nequality|[Cc]onjecture|[Ff]ormula|[Ii]dentity|[Cc]riterion|[Pp]rinciple|[Pp]roblem)\b")
-
-
-def wanted(kind, doc, stmt):
-    if kind == "module":
-        return doc.startswith("# ")
-    return not L.is_private(stmt) and ("**" in doc[:HEAD] or NAMED.search(doc[:HEAD]) is not None)
 
 
 def main(dbfiles, out):
@@ -35,7 +25,7 @@ def main(dbfiles, out):
         for name, doc, path, repo, line, kind, bad, stmt in db.execute(
                 "SELECT name, doc, path, repo, line, kind, sorry, stmt FROM decl "
                 "WHERE kind IN ('theorem','lemma','module') AND doc != ''"):
-            if not wanted(kind, doc, stmt):
+            if not L.wanted(kind, doc, stmt):
                 continue
             head = doc if len(doc) <= HEAD else doc[:HEAD].rsplit(" ", 1)[0] + " …"
             key = hash((name, head, os.path.basename(path)))

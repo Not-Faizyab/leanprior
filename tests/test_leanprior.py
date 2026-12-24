@@ -66,6 +66,8 @@ class T(unittest.TestCase):
             with open(os.path.join(out, "theorems", pages[0]), encoding="utf-8") as f:
                 body = f.read()
             self.assertIn("A &amp; B theorem", body); self.assertIn("Foo.b", body)
+            slim = [r[1] for _, _, rows in L.rows_of(("a/b", src), True) for r in rows]
+            self.assertEqual(slim, ["", "erdos_example"])
             hits = L.Site(pathlib.Path(out).as_uri()).search("erdos example")
             self.assertEqual(hits[0]["name"], "erdos_example")
             self.assertEqual(L.Site(pathlib.Path(out).as_uri()).search("absent word"), [])

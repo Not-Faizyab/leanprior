@@ -108,13 +108,18 @@ def files_of(src):
                 yield rel, tar.extractfile(m).read().decode("utf-8", "replace")
 
 
-def rows_of(job):
+def rows_of(job, named_only=False):
+    """Parse one source. With named_only, keep just the entries that the search site shows."""
     import hashlib
     name, src = job
     out = []
     for path, text in files_of(src):
         digest = hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()[:24]
-        out.append((digest, path, list(parse(text))))
+        rows = parse(text)
+        if named_only:
+            rows = [(k, n, line, "", d[:HEAD + 80], bad) for k, n, line, stmt, d, bad in rows
+                    if d and k in ("theorem", "lemma", "module") and wanted(k, d, stmt)]
+        out.append((digest, path, list(rows)))
     return out
 
 
@@ -159,6 +164,17 @@ def shard(word, count):
 
 def tokens(text):
     return {t for t in fold(text).replace("_", " ").split() if t not in STOP and (len(t) > 1 or not t.isascii())}
+
+
+HEAD = 220  # characters of a docstring shown on the site
+NAMED = re.compile(r"\b[A-ZÀ-ŽŁŚŠ][\w'’–-]+(?:\s[\w'’–-]+){0,3}\s"
+                   r"(?:[Tt]heorem|[Ll]emma|[Ii]nequality|[Cc]onjecture|[Ff]ormula|[Ii]dentity|[Cc]riterion|[Pp]rinciple|[Pp]roblem)\b")
+
+
+def wanted(kind, doc, stmt):
+    if kind == "module":
+        return doc.startswith("# ")
+    return not is_private(stmt) and ("**" in doc[:HEAD] or NAMED.search(doc[:HEAD]) is not None)
 
 
 class Site:
