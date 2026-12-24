@@ -2,13 +2,12 @@ name: Rebuild search site
 on:
   schedule: [{ cron: "17 3 * * *" }]
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
+permissions: { contents: read }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 100
-    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,10 +19,31 @@ jobs:
       - run: python build_site.py public leanprior.db
       - run: curl -sSfL -o 1000.yaml https://raw.githubusercontent.com/leanprover-community/mathlib4/master/docs/1000.yaml
       - run: python build_pages.py public 1000.yaml
+      - name: Stop if the site is too large for GitHub Pages
+        run: test "$(du -sm --apparent-size public | cut -f1)" -lt 950
       - run: python notify_search.py collect public/sitemap.xml new-urls.json
+      - uses: actions/upload-artifact@v4
+        with: { name: new-urls, path: new-urls.json }
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }
-      - id: deploy
+  deploy:
+    # A separate job, so that a failed deployment can be run again without rebuilding the index.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: "https://not-faizyab.github.io/leanprior/" }
+    steps:
+      - id: first
         uses: actions/deploy-pages@v4
-      - run: python notify_search.py send new-urls.json
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 90
+      - if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+      - run: python3 check_live.py
+      - uses: actions/download-artifact@v4
+        with: { name: new-urls }
+      - run: python3 notify_search.py send new-urls.json
         continue-on-error: true
