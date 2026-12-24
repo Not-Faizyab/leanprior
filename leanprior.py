@@ -4,7 +4,12 @@
 Reads source text only: it never builds or runs the projects it indexes, so a hit is a
 lead to open and check, not a guarantee that the proof compiles.
 """
-import argparse, bisect, json, os, re, sqlite3, sys, tarfile, unicodedata
+import argparse, bisect, json, os, re, sqlite3, sys, tarfile, unicodedata, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from itertools import accumulate
+
+VERSION = "0.1.0"
+SITE = "https://not-faizyab.github.io/leanprior"
 
 DECL = re.compile(
     r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*(?:(?:public|private|protected|noncomputable|nonrec|unsafe|partial)[ \t]+)*"
@@ -144,6 +149,57 @@ def states(title, doc):
     return bool(name) and re.match(rf"(the |a |an )?(\w+ )?{re.escape(name)}\b", head) is not None
 
 
+def shard(word, count):
+    """FNV-1a over UTF-8, reproduced in site/app.js."""
+    h = 0x811C9DC5
+    for b in word.encode():
+        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
+    return h % count
+
+
+def tokens(text):
+    return {t for t in fold(text).replace("_", " ").split() if t not in STOP and (len(t) > 1 or not t.isascii())}
+
+
+class Site:
+    """Search the published site, so that no local index is needed."""
+
+    def __init__(self, url):
+        self.url, self.cache = url.rstrip("/"), {}
+
+    def get(self, path):
+        if path not in self.cache:
+            if len(self.cache) > 2000:
+                self.cache.clear()
+            req = urllib.request.Request(f"{self.url}/{path}", headers={"User-Agent": "leanprior"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                self.cache[path] = json.load(r)
+        return self.cache[path]
+
+    def search(self, text, limit=10):
+        want = tokens(words(text))
+        if not want:
+            return []
+        meta = self.get("meta.json")
+        lists = [set(accumulate(self.get(f"t/{shard(t, meta['shards'])}.json").get(t, []))) for t in want]
+        ids = sorted(set.intersection(*lists))[:200]
+        blocks = sorted({i // meta["block"] for i in ids})
+        with ThreadPoolExecutor(8) as pool:
+            got = dict(zip(blocks, pool.map(lambda b: self.get(f"e/{b}.json"), blocks)))
+        rows = [got[i // meta["block"]][i % meta["block"]] for i in ids]
+        rows.sort(key=lambda r: (r[6], not states(text, r[1]), r[5] == "m", not want <= tokens(words(r[0]))))
+        kinds, hits = {"t": "theorem", "l": "lemma", "m": "module"}, []
+        for name, doc, path, repo, line, kind, bad in rows[:limit]:
+            repo, ref, _ = meta["repos"][repo]
+            hits.append({"name": name, "doc": doc, "path": path, "repo": repo, "line": line, "kind": kinds[kind],
+                         "sorry": bool(bad), "url": link(repo, ref, path, line)})
+        return hits
+
+
+def link(repo, ref, path, line):
+    return f"https://github.com/{repo}/blob/{ref}/{urllib.parse.quote(path)}#L{line}"
+
+
 def is_private(stmt):
     return re.match(r"(@\[[^\]]*\] ?|\w+ )*?private\b", stmt.split(":")[0]) is not None
 
@@ -163,41 +219,124 @@ def search(db, text, limit=10):
     hits = hits[:limit]
     for h in hits:
         h["sorry"] = bool(h["sorry"])
-        h["url"] = f"https://github.com/{h['repo']}/blob/{h.pop('ref')}/{h['path']}#L{h['line']}"
+        h["url"] = link(h["repo"], h.pop("ref"), h["path"], h["line"])
     return hits
+
+
+TOOL = {
+    "name": "find_formalization",
+    "title": "Find an existing Lean formalisation",
+    "description": (
+        "Check whether a named theorem has already been formalised in a public Lean 4 project, including "
+        "projects outside Mathlib. Use this before starting to formalise a known result. Search by the "
+        "theorem's usual name, such as 'Menger theorem' or 'Skolem Noether'. Every word must match, so try "
+        "fewer words or another name if nothing is found. Results come from source text and are not compiled: "
+        "open the link and read the statement before relying on one. No result does not prove absence."),
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "query": {"type": "string", "description": "Theorem name or keywords, not a Lean type or a sentence"},
+            "limit": {"type": "integer", "minimum": 1, "maximum": 30, "default": 8}},
+        "required": ["query"]},
+    "annotations": {"readOnlyHint": True, "openWorldHint": True},
+}
+
+
+def report(hits):
+    if not hits:
+        return "No match in this index. That is not proof that nobody has done it."
+    out = []
+    for h in hits:
+        out.append(f"{h['repo']}: {h['kind']} {h['name']}".rstrip() + ("  [contains sorry]" if h["sorry"] else ""))
+        if h["doc"]:
+            out.append("    " + h["doc"][:220])
+        out.append("    " + h["url"])
+    return "\n".join(out)
+
+
+def answer(msg, find):
+    """Reply to one Model Context Protocol message, or return None for a notification."""
+    if not isinstance(msg, dict) or "id" not in msg:
+        return None
+    reply = {"jsonrpc": "2.0", "id": msg["id"]}
+    method, params = msg.get("method"), msg.get("params") or {}
+    if method == "initialize":
+        known = ("2024-11-05", "2025-03-26", "2025-06-18")
+        asked = params.get("protocolVersion")
+        reply["result"] = {"protocolVersion": asked if asked in known else known[-1],
+                           "capabilities": {"tools": {}}, "serverInfo": {"name": "leanprior", "version": VERSION}}
+    elif method == "ping":
+        reply["result"] = {}
+    elif method == "tools/list":
+        reply["result"] = {"tools": [TOOL]}
+    elif method == "tools/call" and params.get("name") == TOOL["name"]:
+        args = params.get("arguments") or {}
+        try:
+            text, bad = args["query"], False
+            if not isinstance(text, str) or not tokens(words(text)):
+                raise ValueError("query needs at least one distinctive word")
+            text = report(find(text, max(1, min(30, int(args.get("limit", 8))))))
+        except Exception as e:
+            text, bad = f"Search failed: {e or type(e).__name__}", True
+        reply["result"] = {"content": [{"type": "text", "text": text}], "isError": bad}
+    else:
+        reply["error"] = {"code": -32602 if method == "tools/call" else -32601, "message": "Unknown tool or method"}
+    return reply
+
+
+def serve(find, lines, out):
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            reply = answer(json.loads(line), find)
+        except ValueError:
+            reply = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
+        if reply:
+            out.write(json.dumps(reply) + "\n")
+            out.flush()
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="leanprior", description=__doc__)
-    ap.add_argument("--db", default=os.environ.get("LEANPRIOR_DB", "leanprior.db"))
+    ap.add_argument("--db", default=os.environ.get("LEANPRIOR_DB"),
+                    help="use this local index instead of the published site")
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("search", help="look for an existing formalisation")
     s.add_argument("text", nargs="+"); s.add_argument("-n", type=int, default=10)
     s.add_argument("--json", action="store_true")
-    a = sub.add_parser("add", help="index a local directory or .tar.gz")
+    sub.add_parser("mcp", help="serve the search to AI agents over the Model Context Protocol")
+    a = sub.add_parser("add", help="add a local directory or .tar.gz to a local index")
     a.add_argument("repo", help="owner/name"); a.add_argument("source"); a.add_argument("--ref", default="HEAD")
-    sub.add_parser("stats")
+    sub.add_parser("stats", help="describe a local index")
     o = ap.parse_args(argv)
-    if o.cmd == "search" and not os.path.exists(o.db):
-        ap.error(f"no index at {o.db}")
-    db = connect(o.db)
-    if o.cmd == "add":
-        print(add_repo(db, o.repo, o.ref, 0, rows_of((o.repo, o.source))), "entries added"); db.commit()
-    elif o.cmd == "stats":
-        for t in ("repo", "seen", "decl"):
-            print({"repo": "repositories", "seen": "distinct files", "decl": "entries"}[t],
-                  db.execute(f"SELECT count(*) FROM {t}").fetchone()[0])
-    else:
-        hits = search(db, " ".join(o.text), o.n)
-        if o.json:
-            print(json.dumps(hits, ensure_ascii=False, indent=1))
-        elif not hits:
-            print("No match in this index. That is not proof that nobody has done it.")
+    if o.cmd in ("add", "stats"):
+        if not o.db:
+            ap.error(f"{o.cmd} needs --db FILE")
+        db = connect(o.db)
+        if o.cmd == "add":
+            print(add_repo(db, o.repo, o.ref, 0, rows_of((o.repo, o.source))), "entries added")
+            db.commit()
         else:
-            for h in hits:
-                print(f"{h['repo']}: {h['kind']} {h['name']}" + ("  [contains sorry]" if h["sorry"] else ""))
-                if h["doc"]: print("   ", h["doc"][:160])
-                print("   ", h["url"])
+            for t, label in (("repo", "repositories"), ("seen", "distinct files"), ("decl", "entries")):
+                print(label, db.execute(f"SELECT count(*) FROM {t}").fetchone()[0])
+        return 0
+    if o.db:
+        if not os.path.exists(o.db):
+            ap.error(f"no index at {o.db}")
+        db = connect(o.db)
+        find = lambda text, n: search(db, text, n)
+    else:
+        find = Site(os.environ.get("LEANPRIOR_SITE", SITE)).search
+    if o.cmd == "mcp":
+        serve(find, sys.stdin, sys.stdout)
+        return 0
+    try:
+        hits = find(" ".join(o.text), o.n)
+    except OSError as e:
+        print(f"leanprior: could not reach the search site ({e})", file=sys.stderr)
+        return 2
+    print(json.dumps(hits, ensure_ascii=False, indent=1) if o.json else report(hits))
     return 0
 
 

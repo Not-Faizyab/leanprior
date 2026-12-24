@@ -2,3 +2,6 @@
 *.db-*
 __pycache__/
 repos.json
+build/
+*.egg-info/
+public/

@@ -1,5 +1,6 @@
-import os, sys, tempfile, unittest
+import io, json, os, pathlib, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import build_site
 import leanprior as L
 
 SRC = '''/-! # The Erdős–Example theorem -/
@@ -46,4 +47,34 @@ class T(unittest.TestCase):
         self.assertTrue(L.is_private("private lemma x : True"))
         self.assertTrue(L.is_private("@[simp] public private theorem x : True"))
         self.assertFalse(L.is_private("theorem x (private_key : Nat) : True"))
+    def test_site_client(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, db, out = os.path.join(d, "src"), os.path.join(d, "i.db"), os.path.join(d, "out")
+            os.mkdir(src)
+            with open(os.path.join(src, "A.lean"), "w", encoding="utf-8") as f:
+                f.write(SRC)
+            con = L.connect(db); L.add_repo(con, "a/b", "main", 0, L.rows_of(("a/b", src))); con.commit(); con.close()
+            build_site.main([db], out)
+            hits = L.Site(pathlib.Path(out).as_uri()).search("erdos example")
+            self.assertEqual(hits[0]["name"], "erdos_example")
+            self.assertEqual(L.Site(pathlib.Path(out).as_uri()).search("absent word"), [])
+
+    def test_mcp(self):
+        def find(text, n):
+            if text == "boom": raise OSError("offline")
+            return []
+        ask = [{"id": 1, "method": "initialize", "params": {"protocolVersion": "2025-03-26"}},
+               {"method": "notifications/initialized"}, {"id": 2, "method": "tools/list"},
+               {"id": 3, "method": "tools/call", "params": {"name": "find_formalization", "arguments": {"query": "Menger"}}},
+               {"id": 4, "method": "tools/call", "params": {"name": "find_formalization", "arguments": {"query": "boom"}}},
+               {"id": 5, "method": "tools/call", "params": {"name": "find_formalization", "arguments": {}}},
+               {"id": 6, "method": "nope"}]
+        out = io.StringIO()
+        L.serve(find, [json.dumps(a) + "\n" for a in ask] + ["not json\n"], out)
+        got = {r["id"]: r for r in map(json.loads, out.getvalue().splitlines())}
+        self.assertEqual(set(got), {1, 2, 3, 4, 5, 6, None})
+        self.assertEqual(got[1]["result"]["protocolVersion"], "2025-03-26")
+        self.assertFalse(got[3]["result"]["isError"]); self.assertTrue(got[4]["result"]["isError"])
+        self.assertTrue(got[5]["result"]["isError"]); self.assertEqual(got[6]["error"]["code"], -32601)
+
 if __name__ == "__main__": unittest.main()

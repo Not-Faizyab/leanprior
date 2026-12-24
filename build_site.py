@@ -13,18 +13,6 @@ SHARDS, BLOCK, HEAD = 4096, 128, 220
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def shard(word):
-    """FNV-1a over UTF-8, reproduced in site/app.js."""
-    h = 0x811C9DC5
-    for b in word.encode():
-        h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF
-    return h % SHARDS
-
-
-def tokens(text):
-    return {t for t in L.fold(text).replace("_", " ").split() if t not in L.STOP and (len(t) > 1 or not t.isascii())}
-
-
 NAMED = re.compile(r"\b[A-ZÀ-ŽŁŚŠ][\w'’–-]+(?:\s[\w'’–-]+){0,3}\s"
                    r"(?:[Tt]heorem|[Ll]emma|[Ii]nequality|[Cc]onjecture|[Ff]ormula|[Ii]dentity|[Cc]riterion|[Pp]rinciple|[Pp]roblem)\b")
 
@@ -62,8 +50,8 @@ def main(dbfiles, out):
     os.makedirs(f"{out}/t"); os.makedirs(f"{out}/e")
     index = [{} for _ in range(SHARDS)]
     for n, r in enumerate(rows):
-        for t in tokens(r[1]) | tokens(L.words(r[0])):
-            index[shard(t)].setdefault(t, []).append(n)
+        for t in L.tokens(r[1]) | L.tokens(L.words(r[0])):
+            index[L.shard(t, SHARDS)].setdefault(t, []).append(n)
     for i in range(0, len(rows), BLOCK):
         write(f"{out}/e/{i // BLOCK}.json", rows[i:i + BLOCK])
     for i, words in enumerate(index):

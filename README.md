@@ -6,13 +6,28 @@
 
 **Search online: https://not-faizyab.github.io/leanprior/**
 
+## Use it from an AI agent
+
+`leanprior` is a Model Context Protocol server, so an agent can check for existing work before it
+starts a proof. With [uv](https://docs.astral.sh/uv/) installed, add it to Claude Code:
+
 ```
-$ python3 leanprior.py search "Amitsur-Levitzki theorem"
+claude mcp add leanprior -- uvx --from git+https://github.com/Not-Faizyab/leanprior leanprior mcp
+```
+
+For other clients, use the command `uvx` with the arguments
+`--from git+https://github.com/Not-Faizyab/leanprior leanprior mcp`.
+
+## Use it from the command line
+
+```
+$ uvx --from git+https://github.com/Not-Faizyab/leanprior leanprior search "Amitsur-Levitzki theorem"
 TauCetiProject/TauCeti: theorem genericMatrices_standardPolynomial
     **The generic Amitsur–Levitzki theorem.** The standard polynomial `S_{2n}` vanishes on ...
 ```
 
-Python 3.9+, no dependencies. Add `--json` for scripts and AI agents.
+Python 3.9+, no dependencies. Searches use the published site unless you pass `--db` with a local
+index. Add `--json` for scripts.
 
 ## What a result means
 
@@ -21,13 +36,13 @@ cannot tell you that a proof compiles or that the statement is the one you want.
 declarations that contain `sorry` themselves, but not ones that rely on an unfinished lemma.
 No hit means only that nothing in the index matched.
 
-## Build an index
+## Build a local index
 
 ```
 python3 find_repos.py repos.json                     # find public Lean repositories
 python3 build_index.py repos.json leanprior.db       # download and index them
-python3 leanprior.py add owner/name path/to/project  # add a local project
-python3 leanprior.py stats
+python3 leanprior.py --db leanprior.db add owner/name path/to/project  # add a local project
+python3 leanprior.py --db leanprior.db stats
 ```
 
 To have a project indexed, add it to `include.txt`; to have yours left out, add it to `exclude.txt`.
