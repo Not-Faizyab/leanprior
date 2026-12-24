@@ -69,6 +69,22 @@ class T(unittest.TestCase):
         got = L.entry_tokens("main", "Main theorem", "arxiv/2404.08843/Papers/arxiv_2404_08843/Main.lean")
         self.assertLessEqual(L.tokens("2404.08843"), got)
 
+    def test_inner_capitals(self):
+        code = ("/-- **Kraft–McMillan theorem.** Codes. -/\ntheorem kraft : True := trivial\n"
+                "/-- **Unit theorem.** Text. -/\ntheorem exists_mulEquiv : True := trivial\n")
+        with tempfile.TemporaryDirectory() as d:
+            src, db, out = os.path.join(d, "src"), os.path.join(d, "i.db"), os.path.join(d, "out")
+            os.mkdir(src)
+            with open(os.path.join(src, "A.lean"), "w", encoding="utf-8") as f:
+                f.write(code)
+            con = L.connect(db); L.add_repo(con, "a/b", "main", 0, L.rows_of(("a/b", src))); con.commit()
+            build_site.main([db], out)
+            for find in (L.Site(pathlib.Path(out).as_uri()).search, lambda q: L.search(con, q)):
+                for typed, name in (("Kraft-McMillan", "kraft"), ("McMillan theorem", "kraft"), ("mcmillan", "kraft"),
+                                    ("mulEquiv", "exists_mulEquiv"), ("exists_mulEquiv", "exists_mulEquiv")):
+                    self.assertEqual([h["name"] for h in find(typed)], [name], typed)
+            con.close()
+
     def test_exact_names_come_first(self):
         noise = "".join(f"/-- **Euler identity number {i}.** Text. -/\ntheorem noise{i} : True := trivial\n" for i in range(300))
         with tempfile.TemporaryDirectory() as d:

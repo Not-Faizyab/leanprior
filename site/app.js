@@ -11,7 +11,7 @@ const get = url => {
 };
 const fold = s => (s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().match(/[\p{L}\p{N}_]+/gu) || []).join(" ");
 const split = s => s.replace(/([a-z0-9])([A-Z])/g, "$1 $2");
-const tokens = s => [...new Set(fold(split(s)).replace(/_/g, " ").split(" "))]
+const tokens = s => [...new Set(fold(s).replace(/_/g, " ").split(" "))]
   .filter(t => t && !STOP.has(t) && (t.length > 1 || t > "\x7f"));
 const shard = (word, n) => {
   let h = 0x811c9dc5;
@@ -76,6 +76,10 @@ async function find(text, early) {
     return { first, ids: first.concat(ids.filter(i => !isFirst.has(i))) };
   };
   let { first, ids } = await match(text, want);
+  if (!ids.length && split(text) !== text) {  // a Lean name such as mulEquiv, rather than a person's such as McMillan
+    text = split(text); want = tokens(text);
+    ({ first, ids } = await match(text, want));
+  }
   if (!ids.length) {
     // Gentlest repair first: a missing apostrophe ("mengers"), then words that match nothing, then unknown names.
     const names = await get("names.json"), empty = async t => !(await idsOf(t)).length;
@@ -87,7 +91,7 @@ async function find(text, early) {
       const fixed = new Map();
       for (const t of want) { const fix = await repair(t); if (fix) fixed.set(t, fix); }
       if (!fixed.size) continue;
-      const other = fold(split(text)).split(" ").map(t => fixed.get(t) || t).join(" ");
+      const other = fold(text).split(" ").map(t => fixed.get(t) || t).join(" ");
       const found = await match(other, tokens(other));
       if (found.ids.length) {
         text = other; want = tokens(other); ({ first, ids } = found);
@@ -99,7 +103,7 @@ async function find(text, early) {
   const load = part => Promise.all(part.map(async i =>
     (await get(`e/${Math.floor(i / meta.block)}.json`))[i % meta.block]));
   const score = r => opensWith(text, r[1]) * 6 + (r[5] === "m" ? 0 : 1) + (r[1].includes("**") ? 1 : 0)
-    + (want.every(t => tokens(r[0]).includes(t)) ? 3 : 0) - (r[6] ? 20 : 0);
+    + (want.every(t => tokens(split(r[0])).includes(t)) ? 3 : 0) - (r[6] ? 20 : 0);
   const rank = rows => ({ meta, note, total: ids.length, hits: rows.map((r, k) => [score(r), k, r])
     .sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, SHOWN).map(x => x[2]) });
   // Same-name results sit in one or two files, so show them while the others load.

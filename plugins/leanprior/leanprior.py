@@ -144,8 +144,9 @@ def add_repo(db, name, ref, stars, parsed):
 
 
 def query(text):
-    toks = [t for t in re.findall(r"\w+", words(text)) if t.lower() not in STOP]
-    return " AND ".join(f'"{t}"' for t in toks)
+    """Full-text query for all the words of text, taken whole ("McMillan") or split ("mulEquiv" as "mul Equiv")."""
+    ways = [[t for t in re.findall(r"\w+", w) if t.lower() not in STOP] for w in dict.fromkeys((text, words(text)))]
+    return " OR ".join("(" + " AND ".join(f'"{t}"' for t in way) + ")" for way in ways if way)
 
 
 def fold(text):
@@ -252,19 +253,22 @@ class Site:
         return titled, titled + sorted(set.intersection(*(set(ids_of(t)) for t in want)) - set(titled))[:max(reach, limit)]
 
     def search(self, text, limit=10, reach=80):
-        self.note, want = "", tokens(words(text))
+        self.note, want = "", tokens(text)
         if not want:
             return []
         meta = self.get("meta.json")
         ids_of = lambda t: list(accumulate(self.get(f"t/{shard(t, meta['shards'])}.json").get(t, [])))
         titled, ids = self.match(text, want, ids_of, limit, reach)
+        if not ids and tokens(words(text)) != want:  # a Lean name such as mulEquiv, rather than a person's such as McMillan
+            text, want = words(text), tokens(words(text))
+            titled, ids = self.match(text, want, ids_of, limit, reach)
         if not ids:
             # Gentlest repair first: a missing apostrophe ("mengers"), then words that match nothing, then unknown names.
             trim = lambda t: t[:-1] if t.endswith("s") and ids_of(t[:-1]) else None
             for repair in (trim, lambda t: None if ids_of(t) else trim(t) or correct(t, self.names()),
                            lambda t: None if t in self.names() else trim(t) or correct(t, self.names())):
                 fixed = {t: fix for t in want if (fix := repair(t))}
-                other = " ".join(fixed.get(t, t) for t in fold(words(text)).split())
+                other = " ".join(fixed.get(t, t) for t in fold(text).split())
                 titled, ids = self.match(other, tokens(other), ids_of, limit, reach) if fixed else ([], [])
                 if ids:
                     text, want = other, tokens(other)
