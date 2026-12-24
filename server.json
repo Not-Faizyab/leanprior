@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Not-Faizyab/leanprior",
+  "title": "leanprior",
+  "description": "Check whether a theorem has already been formalised in a public Lean 4 project",
+  "version": "0.1.0",
+  "websiteUrl": "https://not-faizyab.github.io/leanprior/",
+  "repository": { "url": "https://github.com/Not-Faizyab/leanprior", "source": "github" },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "leanprior",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }]
+    }
+  ]
+}

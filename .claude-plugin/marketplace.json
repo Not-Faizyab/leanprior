@@ -1,0 +1,12 @@
+{
+  "name": "leanprior",
+  "description": "Find out whether a theorem has already been formalised in Lean",
+  "owner": { "name": "Not-Faizyab" },
+  "plugins": [
+    {
+      "name": "leanprior",
+      "source": "./plugins/leanprior",
+      "description": "Search public Lean 4 projects for existing formalisations before starting a proof"
+    }
+  ]
+}

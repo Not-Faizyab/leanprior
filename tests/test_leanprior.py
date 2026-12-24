@@ -88,4 +88,12 @@ class T(unittest.TestCase):
         self.assertFalse(got[3]["result"]["isError"]); self.assertTrue(got[4]["result"]["isError"])
         self.assertTrue(got[5]["result"]["isError"]); self.assertEqual(got[6]["error"]["code"], -32601)
 
+    def test_versions_agree(self):
+        root = pathlib.Path(__file__).resolve().parent.parent
+        server = json.loads((root / "server.json").read_text())
+        plugin = json.loads((root / "plugins/leanprior/.claude-plugin/plugin.json").read_text())
+        self.assertIn(f'version = "{L.VERSION}"', (root / "pyproject.toml").read_text())
+        self.assertEqual({server["version"], server["packages"][0]["version"], plugin["version"]}, {L.VERSION})
+        self.assertIn(f"<!-- mcp-name: {server['name']} -->", (root / "README.md").read_text())
+
 if __name__ == "__main__": unittest.main()
