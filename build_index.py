@@ -5,7 +5,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import leanprior as L
 
 LIMIT = 600_000_000  # compressed bytes per repository
-SECONDS = 1200      # download and parsing time per repository
+SECONDS = 500       # download and parsing time per repository
 
 
 def too_slow(*_):
@@ -43,9 +43,9 @@ def main(listing, out, seconds):
     repos = json.load(open(listing))
     db = L.connect(out)
     done = {r[0] for r in db.execute("SELECT name FROM repo")}
-    todo = [r for r in repos if r["name"] not in done]
+    todo = sorted((r for r in repos if r["name"] not in done), key=lambda r: not r.get("required"))
     start, ok, bad = time.time(), 0, []
-    with ProcessPoolExecutor(3) as pool:
+    with ProcessPoolExecutor(os.cpu_count()) as pool:
         jobs = {pool.submit(fetch, r): r for r in todo}
         for j in as_completed(jobs):
             r = jobs[j]
