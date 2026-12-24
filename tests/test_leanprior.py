@@ -81,6 +81,13 @@ class T(unittest.TestCase):
             for q in ("Euler theorem", "Euler's theorem", "the euler theorem"):
                 self.assertEqual(L.Site(pathlib.Path(out).as_uri()).search(q)[0]["name"], "wanted", q)
 
+    def test_spelling(self):
+        self.assertEqual([L.near(*p, 2) for p in (("abc", "abc"), ("abc", "acb"), ("shroder", "schroder"), ("a", "bcde"))], [0, 1, 1, 3])
+        names = {"schroder": 5, "baranyai": 2, "menger": 9, "hand": 99, "hahn": 7}
+        self.assertEqual(L.correct("hanh", names), "hahn")
+        self.assertEqual([L.correct(w, names) for w in ("shroeder", "baranyay", "mengre", "xyzzyx", "men")],
+                         ["schroder", "baranyai", "menger", None, None])
+
     def test_page_rules(self):
         self.assertTrue(L.exact("Frucht's theorem", "**Frucht's theorem.** Every group"))
         self.assertFalse(L.exact("Frucht's theorem", "**Frucht's theorem (cubic version).** Every"))
@@ -114,7 +121,14 @@ class T(unittest.TestCase):
             self.assertEqual(slim, ["", "erdos_example"])
             hits = L.Site(pathlib.Path(out).as_uri()).search("erdos example")
             self.assertEqual(hits[0]["name"], "erdos_example")
-            self.assertEqual(L.Site(pathlib.Path(out).as_uri()).search("absent word"), [])
+            site = L.Site(pathlib.Path(out).as_uri())
+            self.assertEqual(site.search("absent word"), [])
+            for typed in ("Erdoss example", "erdoses example", "Examples theorem", "exmaple"):
+                with open(os.path.join(out, "names.json"), "w") as f:
+                    json.dump({"erdos": 3, "example": 2}, f)
+                site = L.Site(pathlib.Path(out).as_uri())
+                self.assertEqual([h["name"] for h in site.search(typed) if h["name"]][:1], ["erdos_example"] if typed != "erdoses example" else [], typed)
+            self.assertIn("example", site.note)
 
     def test_mcp(self):
         def find(text, n):

@@ -6,7 +6,7 @@ Only named results and module introductions are included, which keeps the site s
 
 Usage: build_site.py OUTPUT_DIR INDEX.db [MORE.db ...]
 """
-import datetime, json, os, re, shutil, sys
+import collections, datetime, json, os, re, shutil, sys
 import leanprior as L
 
 SHARDS, BLOCK, HEAD = 4096, 128, L.HEAD
@@ -47,6 +47,9 @@ def main(dbfiles, out):
     for n, r in enumerate(rows):
         for t in L.entry_tokens(r[0], r[1], r[2]) | (L.title_keys(r[1]) if r[5] != "m" else set()):
             index[L.shard(t, SHARDS)].setdefault(t, []).append(n)
+    # Names seen in theorem titles, with counts, for correcting misspelled searches.
+    names = collections.Counter(t for r in rows if r[5] != "m" for t in L.tokens(L.title_of(r[1]) or "") if len(t) > 3)
+    write(f"{out}/names.json", {w: n for w, n in names.most_common(20000) if n > 1 and w.isalpha()})
     for i in range(0, len(rows), BLOCK):
         write(f"{out}/e/{i // BLOCK}.json", rows[i:i + BLOCK])
     for i, words in enumerate(index):

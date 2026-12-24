@@ -8,7 +8,7 @@ import argparse, bisect, json, os, re, sqlite3, sys, tarfile, unicodedata, urlli
 from concurrent.futures import ThreadPoolExecutor
 from itertools import accumulate
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 SITE = "https://not-faizyab.github.io/leanprior"
 
 DECL = re.compile(
@@ -190,9 +190,34 @@ NAMED = re.compile(r"\b[A-ZÀ-ŽŁŚŠ][\w'’–-]+(?:\s[\w'’–-]+){0,3}\s"
 
 
 def wanted(kind, doc, stmt):
-    if kind == "module":
-        return doc.startswith("# ")
+    if kind == "module":  # a file introduction is worth showing only when its title names a result
+        return doc.startswith("# ") and NAMED.search(doc[:120]) is not None
     return not is_private(stmt) and ("**" in doc[:HEAD] or NAMED.search(doc[:HEAD]) is not None)
+
+
+def near(a, b, most):
+    """Edit distance between two words, counting a swap of neighbours as one step, or most + 1 if larger."""
+    if abs(len(a) - len(b)) > most:
+        return most + 1
+    old, row = None, list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        old2, old, row = old, row, [i]
+        for j, y in enumerate(b, 1):
+            best = min(old[j] + 1, row[j - 1] + 1, old[j - 1] + (x != y))
+            if old2 and j > 1 and x == b[j - 2] and a[i - 2] == y:
+                best = min(best, old2[j - 2] + 1)
+            row.append(best)
+        if min(row) > most:
+            return most + 1
+    return row[-1]
+
+
+def correct(word, vocabulary):
+    """The commonest name that is closest to a misspelled word, or None. vocabulary maps names to counts."""
+    most = 0 if len(word) < 4 else 1 if len(word) < 8 else 2
+    # On a tie, swapped letters ("hanh" for "hahn") are likelier than a wrong one, then the commoner name wins.
+    found = [(d, sorted(w) != sorted(word), -n, w) for w, n in vocabulary.items() if (d := near(word, w, most)) <= most]
+    return min(found)[3] if found else None
 
 
 class Site:
@@ -200,6 +225,7 @@ class Site:
 
     def __init__(self, url, keep=2000):
         self.url, self.cache, self.keep = url.rstrip("/"), {}, keep
+        self.note = ""  # set when a search corrected a word
 
     def get(self, path):
         data = self.cache.get(path)  # threads share the cache, so never read back after storing
@@ -212,16 +238,38 @@ class Site:
             self.cache[path] = data
         return data
 
+    def names(self):
+        try:
+            return self.get("names.json")
+        except OSError:
+            return {}  # a site built before this file existed
+
+    def match(self, text, want, ids_of, limit, reach):
+        """Entry numbers for a query: those with exactly this name, then those with all of its words."""
+        titled = ids_of("=" + plain(text))[:100]
+        if len(titled) >= limit:
+            return titled, titled
+        return titled, titled + sorted(set.intersection(*(set(ids_of(t)) for t in want)) - set(titled))[:max(reach, limit)]
+
     def search(self, text, limit=10, reach=80):
-        want = tokens(words(text))
+        self.note, want = "", tokens(words(text))
         if not want:
             return []
         meta = self.get("meta.json")
         ids_of = lambda t: list(accumulate(self.get(f"t/{shard(t, meta['shards'])}.json").get(t, [])))
-        titled = ids_of("=" + plain(text))[:100]
-        ids = titled
-        if len(titled) < limit:
-            ids = titled + sorted(set.intersection(*(set(ids_of(t)) for t in want)) - set(titled))[:max(reach, limit)]
+        titled, ids = self.match(text, want, ids_of, limit, reach)
+        if not ids:
+            # Gentlest repair first: a missing apostrophe ("mengers"), then words that match nothing, then unknown names.
+            trim = lambda t: t[:-1] if t.endswith("s") and ids_of(t[:-1]) else None
+            for repair in (trim, lambda t: None if ids_of(t) else trim(t) or correct(t, self.names()),
+                           lambda t: None if t in self.names() else trim(t) or correct(t, self.names())):
+                fixed = {t: fix for t in want if (fix := repair(t))}
+                other = " ".join(fixed.get(t, t) for t in fold(words(text)).split())
+                titled, ids = self.match(other, tokens(other), ids_of, limit, reach) if fixed else ([], [])
+                if ids:
+                    text, want = other, tokens(other)
+                    self.note = f"Showing results for: {text}"
+                    break
         blocks = sorted({i // meta["block"] for i in ids})
         with ThreadPoolExecutor(8) as pool:
             got = dict(zip(blocks, pool.map(lambda b: self.get(f"e/{b}.json"), blocks)))
@@ -299,16 +347,20 @@ TOOL = {
 }
 
 
-def report(hits):
+def report(hits, note=""):
     if not hits:
         return "No match in this index. That is not proof that nobody has done it."
-    out = []
+    out = [note] if note else []
     for h in hits:
         out.append(f"{h['repo']}: {h['kind']} {h['name']}".rstrip() + ("  [not proved here: uses sorry or an assumed axiom]" if h["sorry"] else ""))
         if h["doc"]:
             out.append("    " + h["doc"][:220])
         out.append("    " + h["url"])
     return "\n".join(out)
+
+
+def note_of(find):
+    return getattr(getattr(find, "__self__", None), "note", "")
 
 
 def answer(msg, find):
@@ -332,7 +384,8 @@ def answer(msg, find):
             text, bad = args["query"], False
             if not isinstance(text, str) or not tokens(words(text)):
                 raise ValueError("query needs at least one distinctive word")
-            text = report(find(text, max(1, min(30, int(args.get("limit", 8))))))
+            hits = find(text, max(1, min(30, int(args.get("limit", 8)))))
+            text = report(hits, note_of(find))
         except Exception as e:
             text, bad = f"Search failed: {e or type(e).__name__}", True
         reply["result"] = {"content": [{"type": "text", "text": text}], "isError": bad}
@@ -429,7 +482,7 @@ def main(argv=None):
     except OSError as e:
         print(f"leanprior: could not reach the search site ({e})", file=sys.stderr)
         return 2
-    print(json.dumps(hits, ensure_ascii=False, indent=1) if o.json else report(hits))
+    print(json.dumps(hits, ensure_ascii=False, indent=1) if o.json else report(hits, note_of(find)))
     return 0
 
 
