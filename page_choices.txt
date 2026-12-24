@@ -44,6 +44,33 @@ only Q5155090 kencyke/quantum-system tensorOne_boundedLinearOperators_commutant 
 only Q5155090 google-deepmind/formal-papers commutant_tensor_of_isSeparatingVector  # Commutation theorem
 only Q5155090 google-deepmind/formal-papers commutant_tensor_of_isCyclicVector  # Commutation theorem
 only Q5155090 google-deepmind/formal-papers commutant_tensor  # Commutation theorem
+only Q179208 google-deepmind/formal-papers-2021 cayley_theorem_magma  # Cayley's theorem
+only Q179208 google-deepmind/formal-papers-2021 cayley_theorem_group  # Cayley's theorem
+only Q179208 google-deepmind/formal-papers-2023 thm_cayley_group  # Cayley's theorem
+only Q179208 google-deepmind/formal-papers exists_injective_alternatingGroup_fin  # Cayley's theorem
+only Q193286 stormj-UH/spivak-lean p19_rolle  # Rolle's theorem
+only Q193286 exaspec/leanexe rolle_between  # Rolle's theorem
+only Q193286 siqiliu-tsinghua/tautology rolle_theorem  # Rolle's theorem
+only Q193286 siqiliu-tsinghua/tautology function_rolle_theorem  # Rolle's theorem
+only Q193286 frenzymath/Archon-FirstProof-Results poly_rolle  # Rolle's theorem
+only Q193286 google-deepmind/formal-papers-2025 rolle_of_mean_value  # Rolle's theorem
+only Q1065257 google-deepmind/formal-papers-2025 hasDerivWithinAt_Ici_of_squeeze  # Squeeze theorem
+only Q1065257 siqiliu-tsinghua/tautology tendstoWithin_of_squeeze  # Squeeze theorem
+only Q1065257 siqiliu-tsinghua/tautology seqTendsto_of_squeeze  # Squeeze theorem
+only Q1065257 google-deepmind/formal-papers-2024 HasEpsDeltaLimit.squeeze  # Squeeze theorem
+only Q1065257 google-deepmind/formal-papers-2024 AsympLe.tendsto_zero  # Squeeze theorem
+only Q1097021 google-deepmind/formal-papers-2025 minkowski_lattice  # Minkowski's theorem
+only Q1816952 google-deepmind/formal-papers Group.IsIrreducibleGModule.bijective_of_ne_zero  # Schur's lemma
+only Q1816952 leanprover-community/physlib eq_zero_of_ne  # Schur's lemma
+only Q1816952 leanprover-community/physlib eq_smul_id  # Schur's lemma
+only Q1816952 TauCetiProject/TauCeti IsIrreducible.exists_eq_smul_one  # Schur's lemma
+only Q1816952 TauCetiProject/TauCeti IsPositive.exists_eq_smul_one_of_commute  # Schur's lemma
+only Q1816952 TauCetiProject/TauCeti exists_eq_smul_one  # Schur's lemma
+only Q1816952 hilbert6/hilbert6 UnitaryEquiv.of_intertwines_of_isIrreducible  # Schur's lemma
+only Q1816952 LionSR/LGTLean mem_range_scalar_of_isIrreducible  # Schur's lemma
+only Q5566491 google-deepmind/formal-papers-2024 regularCount_eq_card_countRestricted  # Glaisher's theorem
+only Q5566491 google-deepmind/formal-papers-2023 bRegular_eq_card_countRestricted  # Glaisher's theorem
+only Q5566491 google-deepmind/formal-papers-2025 regularPartitionCount_eq_card_countRestricted  # Glaisher's theorem
 
 none Q190026  # Ford's theorem
 none Q282331  # Addition theorem
@@ -101,6 +128,13 @@ none Q6015420  # Increment theorem
 none Q7160302  # Peeling theorem
 none Q7239984  # Preimage theorem
 none Q7574438  # Specht's theorem
+none Q179467  # Fourier theorem
+none Q318767  # Abel's theorem
+none Q1065966  # Isomorphism theorem
+none Q1149458  # Compactness theorem
+none Q2226868  # Geometric mean theorem
+none Q3527166  # Steinhaus theorem
+none Q3527189  # Lattice theorem
 
 not Q7322366 rmorleysmith/morley-smith-formal NewformRep.ribet_delta_classGroup  # class groups, not level lowering
 not Q1340623 TauCetiProject/TauCeti exists_mulEquiv_of_forall_finite_isSimpleGroup  # assumes the classification

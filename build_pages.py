@@ -24,8 +24,8 @@ PAGE = """<!DOCTYPE html>
 {body}
 <footer><p>Found automatically by name in the source text of public Lean 4 projects. Nothing is compiled,
 and a result can be a special case or a different theorem with the same name, so read the statement first.
-On 25 December 2026 the first result was compared with the theorem by reading its description, with AI help, on every
-page without a Mathlib entry, and results about other theorems were removed. Later additions have not been checked.
+On 25 December 2026 the first result from public projects on every page was compared with the theorem by reading its
+description, with AI help, and results about other theorems were removed. Later additions have not been checked.
 <a href="https://github.com/Not-Faizyab/leanprior/issues">Report a wrong match</a>.
 Theorem titles come from the <a href="https://1000-plus.github.io/">1000+ theorems project</a>.</p></footer>
 </main>
