@@ -87,6 +87,11 @@ def named(site, title, limit=20, only=None, skip=()):
     return out[:limit]
 
 
+def readable(doc):
+    """Drop the Markdown marks that would show up as noise."""
+    return re.sub(r"(^|\s)#+\s", r"\1", doc.replace("**", ""))
+
+
 def main(root, listing):
     esc = html.escape
     site = L.Site("file://" + os.path.abspath(root))
@@ -110,7 +115,7 @@ def main(root, listing):
                 for d in decls) + "</ul>\n"
         if hits:
             body += "<h2>Results with this name in public projects</h2>\n<ul>" + "".join(
-                f'<li><a href="{esc(h["url"])}">{esc(h["name"])}</a><p>{esc(re.sub(r"(^|\s)#+\s", r"\1", h["doc"].replace("**", "")))}</p>'
+                f'<li><a href="{esc(h["url"])}">{esc(h["name"])}</a><p>{esc(readable(h["doc"]))}</p>'
                 f'<div class="where">{esc(h["repo"])}</div></li>' for h in hits) + "</ul>\n"
         about = (f"{title} in Lean 4: " + (f"listed in Mathlib as {decls[0]}. " if decls else "")
                  + (f"{len(hits)} named result{'s' if len(hits) > 1 else ''} found in {', '.join(repos[:3])}." if hits else ""))
