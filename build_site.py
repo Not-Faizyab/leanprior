@@ -27,7 +27,8 @@ def main(dbfiles, out):
                 "WHERE kind IN ('theorem','lemma','module') AND doc != ''"):
             if not L.wanted(kind, doc, stmt):
                 continue
-            head = doc if len(doc) <= HEAD else doc[:HEAD].rsplit(" ", 1)[0] + " …"
+            size = 120 if kind == "module" else HEAD  # file introductions need only their title
+            head = doc if len(doc) <= size else doc[:size].rsplit(" ", 1)[0] + " …"
             key = hash((name, head, os.path.basename(path)))
             if key not in seen:
                 seen.add(key)
@@ -40,7 +41,7 @@ def main(dbfiles, out):
     os.makedirs(f"{out}/t"); os.makedirs(f"{out}/e")
     index = [{} for _ in range(SHARDS)]
     for n, r in enumerate(rows):
-        for t in L.entry_tokens(r[0], r[1], r[2]):
+        for t in L.entry_tokens(r[0], r[1], r[2]) | (L.title_keys(r[1]) if r[5] != "m" else set()):
             index[L.shard(t, SHARDS)].setdefault(t, []).append(n)
     for i in range(0, len(rows), BLOCK):
         write(f"{out}/e/{i // BLOCK}.json", rows[i:i + BLOCK])

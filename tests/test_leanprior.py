@@ -69,6 +69,18 @@ class T(unittest.TestCase):
         got = L.entry_tokens("main", "Main theorem", "arxiv/2404.08843/Papers/arxiv_2404_08843/Main.lean")
         self.assertLessEqual(L.tokens("2404.08843"), got)
 
+    def test_exact_names_come_first(self):
+        noise = "".join(f"/-- **Euler identity number {i}.** Text. -/\ntheorem noise{i} : True := trivial\n" for i in range(300))
+        with tempfile.TemporaryDirectory() as d:
+            src, db, out = os.path.join(d, "src"), os.path.join(d, "i.db"), os.path.join(d, "out")
+            os.mkdir(src)
+            with open(os.path.join(src, "A.lean"), "w", encoding="utf-8") as f:
+                f.write(noise + "/-- **Euler's theorem** for graphs. -/\ntheorem wanted : True := trivial\n")
+            con = L.connect(db); L.add_repo(con, "a/b", "main", 0, L.rows_of(("a/b", src))); con.commit(); con.close()
+            build_site.main([db], out)
+            for q in ("Euler theorem", "Euler's theorem", "the euler theorem"):
+                self.assertEqual(L.Site(pathlib.Path(out).as_uri()).search(q)[0]["name"], "wanted", q)
+
     def test_page_rules(self):
         self.assertTrue(L.exact("Frucht's theorem", "**Frucht's theorem.** Every group"))
         self.assertFalse(L.exact("Frucht's theorem", "**Frucht's theorem (cubic version).** Every"))

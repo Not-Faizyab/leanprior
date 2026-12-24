@@ -31,14 +31,18 @@ function opensWith(title, doc) {
 async function find(text) {
   const meta = await get("meta.json"), want = tokens(text);
   if (!want.length) return { meta, total: 0, hits: [] };
-  const lists = await Promise.all(want.map(async t => {
+  const idsOf = async t => {
     const packed = (await get(`t/${shard(t, meta.shards)}.json`))[t] || [];
     let at = 0;
     return packed.map(d => (at += d));
-  }));
+  };
+  const [titled, ...lists] = await Promise.all([idsOf("=" + plain(text)), ...want.map(idsOf)]);
   lists.sort((a, b) => a.length - b.length);
   let ids = lists[0];
   for (const l of lists.slice(1)) { const s = new Set(l); ids = ids.filter(i => s.has(i)); }
+  // Results that carry exactly this name come first, however many others mention its words.
+  const first = titled.slice(0, 100), isFirst = new Set(first);
+  ids = first.concat(ids.filter(i => !isFirst.has(i)));
   const rows = await Promise.all(ids.slice(0, 200).map(async i =>
     (await get(`e/${Math.floor(i / meta.block)}.json`))[i % meta.block]));
   const score = r => opensWith(text, r[1]) * 6 + (r[5] === "m" ? 0 : 1) + (r[1].includes("**") ? 1 : 0)

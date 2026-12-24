@@ -184,7 +184,7 @@ def tokens(text):
     return {t for t in fold(text).replace("_", " ").split() if t not in STOP and (len(t) > 1 or not t.isascii())}
 
 
-HEAD = 220  # characters of a docstring shown on the site
+HEAD = 170  # characters of a docstring shown on the site
 NAMED = re.compile(r"\b[A-ZÀ-ŽŁŚŠ][\w'’–-]+(?:\s[\w'’–-]+){0,3}\s"
                    r"(?:[Tt]heorem|[Ll]emma|[Ii]nequality|[Cc]onjecture|[Ff]ormula|[Ii]dentity|[Cc]riterion|[Pp]rinciple|[Pp]roblem)\b")
 
@@ -217,8 +217,9 @@ class Site:
         if not want:
             return []
         meta = self.get("meta.json")
-        lists = [set(accumulate(self.get(f"t/{shard(t, meta['shards'])}.json").get(t, []))) for t in want]
-        ids = sorted(set.intersection(*lists))[:200]
+        ids_of = lambda t: list(accumulate(self.get(f"t/{shard(t, meta['shards'])}.json").get(t, [])))
+        titled = ids_of("=" + plain(text))[:100]
+        ids = titled + sorted(set.intersection(*(set(ids_of(t)) for t in want)) - set(titled))[:200 - len(titled)]
         blocks = sorted({i // meta["block"] for i in ids})
         with ThreadPoolExecutor(8) as pool:
             got = dict(zip(blocks, pool.map(lambda b: self.get(f"e/{b}.json"), blocks)))
@@ -235,6 +236,12 @@ class Site:
 def entry_tokens(name, doc, path):
     """The words an entry can be found by: its name, its docstring and any arXiv number in its path."""
     return tokens(doc) | tokens(words(name)) | {t for n in ARXIV.findall(path) for t in tokens(n)}
+
+
+def title_keys(doc):
+    """Index keys for the name a docstring opens with: its whole bold heading, and any well-known name in it."""
+    bold = re.match(r"\W*\*\*(.+?)\*\*", doc)
+    return {"=" + plain(t) for t in (bold and bold[1], title_of(doc)) if t and 0 < len(plain(t).split()) <= 7}
 
 
 def link(repo, ref, path, line):
