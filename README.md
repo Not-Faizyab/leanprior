@@ -9,16 +9,16 @@
 ## Use it from an AI agent
 
 `leanprior` is a Model Context Protocol server, so an agent can check for existing work before it
-starts a proof. You need [uv](https://docs.astral.sh/uv/).
+starts a proof.
 
-In Claude Code, install the plugin, which includes the search and a skill that says when to use it:
+In Claude Code, install the plugin, which includes the search and a skill that says when to use it. It needs only Python 3.9+:
 
 ```
 claude plugin marketplace add Not-Faizyab/leanprior
 claude plugin install leanprior@leanprior
 ```
 
-Or add only the server:
+Or add only the server, using [uv](https://docs.astral.sh/uv/):
 
 ```
 claude mcp add leanprior -- uvx --from git+https://github.com/Not-Faizyab/leanprior leanprior mcp
@@ -80,6 +80,10 @@ It holds named results and module introductions only; the local index holds ever
 ```
 python3 -m unittest tests/test_leanprior.py
 ```
+
+## Privacy
+
+Your search text is not sent anywhere: searches download public index files from GitHub Pages. See [PRIVACY.md](PRIVACY.md).
 
 ## Licence
 

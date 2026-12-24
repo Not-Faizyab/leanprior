@@ -8,7 +8,7 @@ import argparse, bisect, json, os, re, sqlite3, sys, tarfile, unicodedata, urlli
 from concurrent.futures import ThreadPoolExecutor
 from itertools import accumulate
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 SITE = "https://not-faizyab.github.io/leanprior"
 
 DECL = re.compile(
@@ -292,7 +292,8 @@ TOOL = {
             "query": {"type": "string", "description": "Theorem name or keywords, not a Lean type or a sentence"},
             "limit": {"type": "integer", "minimum": 1, "maximum": 30, "default": 8}},
         "required": ["query"]},
-    "annotations": {"readOnlyHint": True, "openWorldHint": True},
+    "annotations": {"title": "Find an existing Lean formalisation", "readOnlyHint": True,
+                    "destructiveHint": False, "idempotentHint": True, "openWorldHint": True},
 }
 
 

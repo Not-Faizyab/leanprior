@@ -132,6 +132,11 @@ class T(unittest.TestCase):
         self.assertFalse(got[3]["result"]["isError"]); self.assertTrue(got[4]["result"]["isError"])
         self.assertTrue(got[5]["result"]["isError"]); self.assertEqual(got[6]["error"]["code"], -32601)
 
+    def test_plugin_copy_is_current(self):
+        root = pathlib.Path(__file__).resolve().parent.parent
+        for f in ("leanprior.py", "LICENSE"):
+            self.assertEqual((root / f).read_text(), (root / "plugins/leanprior" / f).read_text(), f"copy {f} into the plugin")
+
     def test_versions_agree(self):
         root = pathlib.Path(__file__).resolve().parent.parent
         server = json.loads((root / "server.json").read_text())

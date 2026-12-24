@@ -1,16 +1,26 @@
 {
   "name": "leanprior",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Search public Lean 4 projects for existing formalisations before starting a proof",
-  "author": { "name": "Not-Faizyab" },
+  "author": {
+    "name": "Not-Faizyab"
+  },
   "homepage": "https://not-faizyab.github.io/leanprior/",
   "repository": "https://github.com/Not-Faizyab/leanprior",
   "license": "MIT",
-  "keywords": ["lean", "lean4", "mathlib", "theorem-proving"],
+  "keywords": [
+    "lean",
+    "lean4",
+    "mathlib",
+    "theorem-proving"
+  ],
   "mcpServers": {
     "leanprior": {
-      "command": "uvx",
-      "args": ["--from", "git+https://github.com/Not-Faizyab/leanprior", "leanprior", "mcp"]
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/leanprior.py",
+        "mcp"
+      ]
     }
   }
 }
