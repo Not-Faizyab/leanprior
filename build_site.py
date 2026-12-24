@@ -40,7 +40,7 @@ def main(dbfiles, out):
     os.makedirs(f"{out}/t"); os.makedirs(f"{out}/e")
     index = [{} for _ in range(SHARDS)]
     for n, r in enumerate(rows):
-        for t in L.tokens(r[1]) | L.tokens(L.words(r[0])):
+        for t in L.entry_tokens(r[0], r[1], r[2]):
             index[L.shard(t, SHARDS)].setdefault(t, []).append(n)
     for i in range(0, len(rows), BLOCK):
         write(f"{out}/e/{i // BLOCK}.json", rows[i:i + BLOCK])

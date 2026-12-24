@@ -35,6 +35,7 @@ def main(out, days=14):
     today, found = datetime.date.today(), {}
     jobs = [("size:<200000", p) for p in range(1, 9)]
     jobs += [(f"stars:<6 size:200..20000 pushed:{today - datetime.timedelta(d)}", 1) for d in range(1, days + 1)]
+    jobs += [("user:google-deepmind formal-papers in:name", 1)]  # research papers, filed by arXiv number
     jobs += [(f"repo:{k}", 1) for k in keep]
     for query, page in jobs:
         for r in ask(query, page):

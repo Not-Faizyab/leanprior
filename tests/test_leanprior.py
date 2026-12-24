@@ -42,8 +42,36 @@ class T(unittest.TestCase):
     def test_states(self):
         self.assertTrue(L.states("Erdos–Example theorem", "**Erdős–Example theorem.** All n."))
         self.assertTrue(L.states("Menger's theorem", "**Menger's theorem for paths.** x"))
+        self.assertFalse(L.states("Chow's theorem", "By Chow's theorem, the two subspaces agree."))
+        self.assertTrue(L.states("Kantorovich theorem", "**Newton Kantorovich theorem** (1)."))
         self.assertFalse(L.states("Darboux's theorem", "`f` decreases: by Darboux's theorem it has a sign"))
         self.assertFalse(L.states("Zariski's main theorem", "**Quasi-affine schemes**, from Zariski's main theorem."))
+    def test_assumed_axioms(self):
+        src = ("/-- **Big theorem.** -/\n@[megatheorem \"ref\"]\npublic theorem big : P :=\n  big_axiom\n\n"
+               "@[megatheorem_corollary] theorem cor : Q := big.q\n\n@[simp] theorem fine : R := rfl\n"
+               "/-- Cites the megatheorem `big`. -/\ntheorem alsoFine : S := rfl\n")
+        self.assertEqual({r[1]: r[5] for r in L.parse(src)}, {"big": True, "cor": True, "fine": False, "alsoFine": False})
+
+    def test_check(self):
+        self.assertEqual(L.title_of("**The Menger theorem.** x"), "Menger theorem")
+        self.assertIsNone(L.title_of("**Main theorem.** x")); self.assertIsNone(L.title_of("Auxiliary lemma. x"))
+        self.assertIsNone(L.title_of("A step towards Menger's theorem."))
+        hit = {"repo": "c/d", "name": "x", "kind": "theorem", "sorry": False, "doc": "**Erdős–Example theorem.**", "url": "u"}
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "A.lean"), "w", encoding="utf-8") as f:
+                f.write(SRC)
+            found = list(L.check(d, lambda q, n: [hit, dict(hit, repo="A/B")], "a/b"))
+        self.assertEqual([(f[2], f[3], len(f[4])) for f in found], [("erdos_example", "Erdős–Example theorem", 1)])
+
+    def test_arxiv_number(self):
+        got = L.entry_tokens("main", "Main theorem", "arxiv/2404.08843/Papers/arxiv_2404_08843/Main.lean")
+        self.assertLessEqual(L.tokens("2404.08843"), got)
+
+    def test_page_rules(self):
+        self.assertTrue(build_pages.exact("Frucht's theorem", "**Frucht's theorem.** Every group"))
+        self.assertFalse(build_pages.exact("Frucht's theorem", "**Frucht's theorem (cubic version).** Every"))
+        self.assertTrue(all(len(w) == 3 for w in build_pages.blocked()))
+
     def test_private(self):
         self.assertTrue(L.is_private("private lemma x : True"))
         self.assertTrue(L.is_private("@[simp] public private theorem x : True"))

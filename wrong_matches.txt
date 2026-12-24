@@ -1,0 +1,9 @@
+# Matches that a person or a careful read found to be a different result from the theorem named.
+# One per line: theorem id, repository, declaration. Text after a hash is a note.
+Q4272645 QudeLeap/Lean-QuantumAlg run_final                                       # about a division circuit
+Q7322366 rmorleysmith/morley-smith-formal NewformRep.ribet_delta_classGroup       # class groups, not level lowering
+Q4724004A ArinUmut/galois-groups-polytime-lean chow_aut_grass                     # automorphisms of Grassmann graphs
+Q4724004A TauCetiProject/TauCeti eq_of_walshCoeff_eq                              # Boolean threshold functions
+Q4724004A TauCetiProject/TauCeti eq_neuronSign_of_walshCoeff_eq                   # Boolean threshold functions
+Q1340623 TauCetiProject/TauCeti exists_mulEquiv_of_forall_finite_isSimpleGroup    # assumes the classification
+Q646523 TauCetiProject/TauCeti exists_isSchurFunction_interpolating_iff           # interpolation, not lattice polygons

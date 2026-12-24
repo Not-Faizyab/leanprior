@@ -8,8 +8,8 @@ import json, os, signal, sys, tempfile, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import leanprior as L
 
-LIMIT = 300_000_000  # compressed bytes per repository
-SECONDS = 500       # download and parsing time per repository
+LIMIT = 700_000_000  # compressed bytes per repository
+SECONDS = 900       # download and parsing time per repository
 
 
 def too_slow(*_):

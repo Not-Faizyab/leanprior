@@ -35,6 +35,12 @@ TauCetiProject/TauCeti: theorem genericMatrices_standardPolynomial
     **The generic Amitsur–Levitzki theorem.** The standard polynomial `S_{2n}` vanishes on ...
 ```
 
+To check a whole project, point it at the folder. It lists the well-known results stated there that also exist elsewhere:
+
+```
+$ uvx --from git+https://github.com/Not-Faizyab/leanprior leanprior check path/to/project --repo owner/name
+```
+
 Python 3.9+, no dependencies. Searches use the published site unless you pass `--db` with a local
 index. Add `--json` for scripts.
 
@@ -42,7 +48,9 @@ index. Add `--json` for scripts.
 
 A hit is a lead to open and read. `leanprior` reads source text and never builds a project, so it
 cannot tell you that a proof compiles or that the statement is the one you want. It marks
-declarations that contain `sorry` themselves, but not ones that rely on an unfinished lemma.
+declarations that contain `sorry` themselves or carry the `megatheorem` tag, which
+[formal-papers](https://github.com/google-deepmind/formal-papers) uses for results that rest on an assumed axiom.
+It cannot see when a result relies on an unfinished lemma or an axiom elsewhere.
 No hit means only that nothing in the index matched.
 
 ## Build a local index

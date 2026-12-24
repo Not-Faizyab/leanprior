@@ -15,6 +15,9 @@ DECL = re.compile(
     r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*(?:(?:public|private|protected|noncomputable|nonrec|unsafe|partial)[ \t]+)*"
     r"(theorem|lemma|def|abbrev|structure|class|inductive)[ \t]+([^\s:({\[⦃]+)", re.M)
 SORRY = re.compile(r"\b(?:sorry|admit)\b")
+# Tag used by google-deepmind/formal-papers for results that rest on an assumed axiom.
+ASSUMED = re.compile(r"@\[[^\]]*\bmegatheorem\w*")
+ARXIV = re.compile(r"(?<![\d.])(\d{4}\.\d{4,5})(?![\d.]\d)")
 STOP = {"the", "a", "an", "of", "and", "for", "on", "in", "s", "theorem", "theorems", "lemma"}
 
 
@@ -48,7 +51,10 @@ def clean(comment):
 
 
 def parse(text):
-    """Yield (kind, name, line, statement, doc, has_sorry) for each declaration and module doc."""
+    """Yield (kind, name, line, statement, doc, unproved) for each declaration and module doc.
+
+    A result counts as unproved when it contains sorry itself or is tagged as resting on an axiom.
+    """
     code, notes = mask(text)
     breaks = [m.start() for m in re.finditer("\n", text)]
     line_of = lambda pos: bisect.bisect_left(breaks, pos) + 1
@@ -71,7 +77,8 @@ def parse(text):
             between = re.sub(r"@\[[^\]]*\]|\b(?:omit|open|set_option|variable)\b[^\n]*", "", code[prev[0]:m.start()])
             if not between.strip():
                 doc = docs[prev[0]][:1000]
-        yield (m[1], m[2], line_of(m.start(2)), stmt, doc, bool(SORRY.search(body)))
+        tags = code[max(found[k - 1].end() if k else 0, m.start(1) - 300):m.start(1)].rpartition("\n\n")[2]
+        yield (m[1], m[2], line_of(m.start(2)), stmt, doc, bool(SORRY.search(body) or ASSUMED.search(tags)))
 
 
 def connect(path):
@@ -151,7 +158,7 @@ def states(title, doc):
     bold = re.match(r"\W*\*\*(.+?)\*\*", doc)
     head = fold(bold[1] if bold else re.split(r"[.:]\s", doc)[0][:80])
     name = re.sub(r"^the ", "", fold(title))
-    return bool(name) and re.match(rf"(the |a |an )?(\w+ )?{re.escape(name)}\b", head) is not None
+    return bool(name) and re.match(rf"(the |a |an )?((?!(?:by|using|from|via|see|cf|in|of|for|and|with) )\w+ )?{re.escape(name)}\b", head) is not None
 
 
 def shard(word, count):
@@ -214,6 +221,11 @@ class Site:
         return hits
 
 
+def entry_tokens(name, doc, path):
+    """The words an entry can be found by: its name, its docstring and any arXiv number in its path."""
+    return tokens(doc) | tokens(words(name)) | {t for n in ARXIV.findall(path) for t in tokens(n)}
+
+
 def link(repo, ref, path, line):
     return f"https://github.com/{repo}/blob/{ref}/{urllib.parse.quote(path)}#L{line}"
 
@@ -241,6 +253,12 @@ def search(db, text, limit=10):
     return hits
 
 
+GENERIC = {"main", "key", "first", "second", "third", "general", "auxiliary", "helper", "basic", "fundamental",
+           "strong", "weak", "local", "global", "final", "technical", "inequality", "identity", "formula", "criterion",
+           "principle", "problem", "conjecture", "this", "corollary", "existence", "uniqueness", "product", "sum",
+           "trace", "energy", "counting", "bridge", "uniform", "rank", "size", "upper", "lower", "bound", "exact",
+           "scaling", "reduction", "recursion", "duality", "transfer", "stability", "convergence", "comparison"}
+
 TOOL = {
     "name": "find_formalization",
     "title": "Find an existing Lean formalisation",
@@ -265,7 +283,7 @@ def report(hits):
         return "No match in this index. That is not proof that nobody has done it."
     out = []
     for h in hits:
-        out.append(f"{h['repo']}: {h['kind']} {h['name']}".rstrip() + ("  [contains sorry]" if h["sorry"] else ""))
+        out.append(f"{h['repo']}: {h['kind']} {h['name']}".rstrip() + ("  [not proved here: uses sorry or an assumed axiom]" if h["sorry"] else ""))
         if h["doc"]:
             out.append("    " + h["doc"][:220])
         out.append("    " + h["url"])
@@ -302,6 +320,29 @@ def answer(msg, find):
     return reply
 
 
+def title_of(doc):
+    """The well-known name a docstring opens with, such as "Menger's theorem", or None."""
+    bold = re.match(r"\W*\*\*(.+?)\*\*", doc)
+    head = bold[1] if bold else re.split(r"[.:]\s", doc)[0][:80]
+    m = NAMED.search(re.sub(r"^(?:The|A|An)\s+", "", head))
+    return m[0] if m and m.start() == 0 and len(tokens(m[0]) - GENERIC) > 0 else None
+
+
+def check(path, find, own=""):
+    """Yield (file, line, name, title, hits elsewhere) for each well-known result a project states."""
+    seen = set()
+    for file, text in files_of(path):
+        for kind, name, line, stmt, doc, bad in parse(text):
+            title = title_of(doc) if kind in ("theorem", "lemma") else None
+            if not title or fold(title) in seen:
+                continue
+            seen.add(fold(title))
+            hits = [h for h in find(title, 30) if h["repo"].lower() != own.lower() and not h["sorry"]
+                    and h["kind"] != "module" and states(title, h["doc"])]
+            if hits:
+                yield file, line, name, title, hits
+
+
 def serve(find, lines, out):
     for line in lines:
         if not line.strip():
@@ -323,6 +364,8 @@ def main(argv=None):
     s = sub.add_parser("search", help="look for an existing formalisation")
     s.add_argument("text", nargs="+"); s.add_argument("-n", type=int, default=10)
     s.add_argument("--json", action="store_true")
+    c = sub.add_parser("check", help="list well-known results in a Lean project that also exist elsewhere")
+    c.add_argument("path"); c.add_argument("--repo", default="", help="its owner/name, to leave out of the results")
     sub.add_parser("mcp", help="serve the search to AI agents over the Model Context Protocol")
     a = sub.add_parser("add", help="add a local directory or .tar.gz to a local index")
     a.add_argument("repo", help="owner/name"); a.add_argument("source"); a.add_argument("--ref", default="HEAD")
@@ -350,6 +393,17 @@ def main(argv=None):
         serve(find, sys.stdin, sys.stdout)
         return 0
     try:
+        if o.cmd == "check":
+            if not os.path.exists(o.path):
+                ap.error(f"no such path: {o.path}")
+            count = 0
+            for file, line, name, title, hits in check(o.path, find, o.repo):
+                count += 1
+                print(f"{file}:{line}  {title} ({name})")
+                for h in hits[:3]:
+                    print(f"    {h['repo']}: {h['name']}  {h['url']}")
+            print(f"{count} well-known results also have a match elsewhere. Read each statement: names can mislead.")
+            return 0
         hits = find(" ".join(o.text), o.n)
     except OSError as e:
         print(f"leanprior: could not reach the search site ({e})", file=sys.stderr)

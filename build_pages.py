@@ -4,7 +4,7 @@
 Usage: build_pages.py SITE_DIR 1000.yaml
 The titles come from the 1000+ theorems project, as tracked in Mathlib's docs/1000.yaml.
 """
-import html, json, os, re, sys
+import collections, html, json, os, re, sys
 import leanprior as L
 
 PAGE = """<!DOCTYPE html>
@@ -24,6 +24,8 @@ PAGE = """<!DOCTYPE html>
 {body}
 <footer><p>Found automatically by name in the source text of public Lean 4 projects. Nothing is compiled,
 and a result can be a special case or a different theorem with the same name, so read the statement first.
+In a check of 50 random pages by description, 31 first results were the theorem itself, 12 a special case or
+part of it, 3 unclear and 4 a different result. <a href="https://github.com/Not-Faizyab/leanprior/issues">Report a wrong match</a>.
 Theorem titles come from the <a href="https://1000-plus.github.io/">1000+ theorems project</a>.</p></footer>
 </main>
 </body>
@@ -51,16 +53,32 @@ def slug(qid, title):
     return "-".join(re.findall(r"[a-z0-9]+", plain.replace(" s ", "s "))[:9] + [qid.lower()])
 
 
-def named(site, title, limit=20):
-    """Results whose docstring opens with the title, at most four from any one project."""
-    if "(" in title:  # "Hurwitz's theorem (number theory)": the name alone fits several theorems
-        return []
+def bare(title):
+    return re.sub(r"^the ", "", L.fold(re.sub(r"\s*\(.*?\)", "", title)))
+
+
+def exact(title, doc):
+    """True when the docstring's heading is the theorem's name and nothing more."""
+    bold = re.match(r"\W*\*\*(.+?)\*\*", doc)
+    return bool(bold) and re.sub(r"^the ", "", L.fold(bold[1])) == bare(title)
+
+
+def blocked(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "wrong_matches.txt")):
+    """Read the (theorem id, repository, declaration) triples that a person found to be a different result."""
+    with open(path, encoding="utf-8") as f:
+        return {tuple(l.split("#")[0].split()) for l in f if l.split("#")[0].strip()}
+
+
+def named(site, title, limit=20, skip=()):
+    """Results whose docstring opens with the title, plain statements first, at most four per project."""
+    hits = [h for h in site.search(title, 200)
+            if h["kind"] != "module" and not h["sorry"] and L.states(title, h["doc"]) and (h["repo"], h["name"]) not in skip]
+    hits.sort(key=lambda h: not exact(title, h["doc"]))
     out, per = [], {}
-    for h in site.search(title, 200):
-        if h["kind"] != "module" and not h["sorry"] and L.states(title, h["doc"]):
-            per[h["repo"]] = per.get(h["repo"], 0) + 1
-            if per[h["repo"]] <= 4:
-                out.append(h)
+    for h in hits:
+        per[h["repo"]] = per.get(h["repo"], 0) + 1
+        if per[h["repo"]] <= 4:
+            out.append(h)
     return out[:limit]
 
 
@@ -69,9 +87,12 @@ def main(root, listing):
     site = L.Site("file://" + os.path.abspath(root))
     base, folder = L.SITE + "/theorems/", os.path.join(root, "theorems")
     os.makedirs(folder, exist_ok=True)
-    made = []
-    for qid, title, decls in entries(listing):
-        hits = named(site, title)
+    made, wrong, listed = [], blocked(), list(entries(listing))
+    # A name used by two theorems on the list, or needing "(...)" to tell it apart, proves little by itself.
+    names = collections.Counter(bare(t) for _, t, _ in listed)
+    for qid, title, decls in listed:
+        shared = "(" in title or names[bare(title)] > 1
+        hits = [] if shared else named(site, title, skip={w[1:] for w in wrong if w[0] == qid})
         if not hits and not decls:
             continue
         file = slug(qid, title) + ".html"

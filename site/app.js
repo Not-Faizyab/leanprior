@@ -23,6 +23,7 @@ function opensWith(title, doc) {
   const head = fold(bold ? bold[1] : doc.split(/[.:]\s/)[0].slice(0, 80)).replace(/^(the|a|an) /, "");
   const name = fold(title).replace(/^the /, "");
   if (!name) return false;
+  if (/^(by|using|from|via|see|cf|in|of|for|and|with) /.test(head)) return false;
   return (head + " ").startsWith(name + " ") || (head.replace(/^\S+ /, "") + " ").startsWith(name + " ");
 }
 async function find(text) {
@@ -50,7 +51,7 @@ function show(meta, r) {
   a.href = `https://github.com/${repo}/blob/${ref}/${r[2].split("/").map(encodeURIComponent).join("/")}#L${r[4]}`;
   li.append(a, el("p", r[1].replace(/\*\*/g, "").replace(/(^|\s)#+\s/g, "$1")));
   const where = el("div", repo + (r[5] === "m" ? ", file introduction" : ""), "where");
-  if (r[6]) where.append(el("span", " (unfinished: contains sorry)", "sorry"));
+  if (r[6]) where.append(el("span", " (not proved here: uses sorry or an assumed axiom)", "sorry"));
   li.append(where);
   return li;
 }
