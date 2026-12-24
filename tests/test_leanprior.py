@@ -42,6 +42,8 @@ class T(unittest.TestCase):
     def test_states(self):
         self.assertTrue(L.states("Erdos–Example theorem", "**Erdős–Example theorem.** All n."))
         self.assertTrue(L.states("Menger's theorem", "**Menger's theorem for paths.** x"))
+        self.assertTrue(L.states("Menger theorem", "**The Menger's theorem for paths.** x"))
+        self.assertTrue(L.exact("menger theorem", "**Menger's theorem.** x"))
         self.assertFalse(L.states("Chow's theorem", "By Chow's theorem, the two subspaces agree."))
         self.assertTrue(L.states("Kantorovich theorem", "**Newton Kantorovich theorem** (1)."))
         self.assertFalse(L.states("Darboux's theorem", "`f` decreases: by Darboux's theorem it has a sign"))
@@ -68,8 +70,8 @@ class T(unittest.TestCase):
         self.assertLessEqual(L.tokens("2404.08843"), got)
 
     def test_page_rules(self):
-        self.assertTrue(build_pages.exact("Frucht's theorem", "**Frucht's theorem.** Every group"))
-        self.assertFalse(build_pages.exact("Frucht's theorem", "**Frucht's theorem (cubic version).** Every"))
+        self.assertTrue(L.exact("Frucht's theorem", "**Frucht's theorem.** Every group"))
+        self.assertFalse(L.exact("Frucht's theorem", "**Frucht's theorem (cubic version).** Every"))
         self.assertTrue(all(len(w) == 3 for w in build_pages.blocked()))
 
     def test_private(self):

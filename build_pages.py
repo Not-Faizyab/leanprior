@@ -54,13 +54,7 @@ def slug(qid, title):
 
 
 def bare(title):
-    return re.sub(r"^the ", "", L.fold(re.sub(r"\s*\(.*?\)", "", title)))
-
-
-def exact(title, doc):
-    """True when the docstring's heading is the theorem's name and nothing more."""
-    bold = re.match(r"\W*\*\*(.+?)\*\*", doc)
-    return bool(bold) and re.sub(r"^the ", "", L.fold(bold[1])) == bare(title)
+    return L.plain(re.sub(r"\s*\(.*?\)", "", title))
 
 
 def blocked(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "wrong_matches.txt")):
@@ -73,7 +67,7 @@ def named(site, title, limit=20, skip=()):
     """Results whose docstring opens with the title, plain statements first, at most four per project."""
     hits = [h for h in site.search(title, 200)
             if h["kind"] != "module" and not h["sorry"] and L.states(title, h["doc"]) and (h["repo"], h["name"]) not in skip]
-    hits.sort(key=lambda h: not exact(title, h["doc"]))
+    hits.sort(key=lambda h: not L.exact(title, h["doc"]))
     out, per = [], {}
     for h in hits:
         per[h["repo"]] = per.get(h["repo"], 0) + 1

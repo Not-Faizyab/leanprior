@@ -18,13 +18,15 @@ const shard = (word, n) => {
   for (const b of new TextEncoder().encode(word)) h = Math.imul(h ^ b, 0x01000193) >>> 0;
   return h % n;
 };
+const plain = s => fold(s).replace(/\bs (?=\S)/g, "").replace(/^the /, "");
+// 2 when the bold heading is exactly the name, 1 when the docstring opens with it, else 0.
 function opensWith(title, doc) {
-  const bold = doc.match(/^[^\p{L}\p{N}]*\*\*(.+?)\*\*/u);
-  const head = fold(bold ? bold[1] : doc.split(/[.:]\s/)[0].slice(0, 80)).replace(/^(the|a|an) /, "");
-  const name = fold(title).replace(/^the /, "");
-  if (!name) return false;
-  if (/^(by|using|from|via|see|cf|in|of|for|and|with) /.test(head)) return false;
-  return (head + " ").startsWith(name + " ") || (head.replace(/^\S+ /, "") + " ").startsWith(name + " ");
+  const bold = doc.match(/^[^\p{L}\p{N}]*\*\*(.+?)\*\*/u), name = plain(title);
+  if (!name) return 0;
+  if (bold && plain(bold[1]) === name) return 2;
+  const head = plain(bold ? bold[1] : doc.split(/[.:]\s/)[0].slice(0, 80)).replace(/^(a|an) /, "");
+  if (/^(by|using|from|via|see|cf|in|of|for|and|with) /.test(head)) return 0;
+  return (head + " ").startsWith(name + " ") || (head.replace(/^\S+ /, "") + " ").startsWith(name + " ") ? 1 : 0;
 }
 async function find(text) {
   const meta = await get("meta.json"), want = tokens(text);
@@ -37,10 +39,10 @@ async function find(text) {
   lists.sort((a, b) => a.length - b.length);
   let ids = lists[0];
   for (const l of lists.slice(1)) { const s = new Set(l); ids = ids.filter(i => s.has(i)); }
-  const rows = await Promise.all(ids.slice(0, 400).map(async i =>
+  const rows = await Promise.all(ids.slice(0, 200).map(async i =>
     (await get(`e/${Math.floor(i / meta.block)}.json`))[i % meta.block]));
-  const score = r => (opensWith(text, r[1]) ? 8 : 0) + (r[5] === "m" ? 0 : 1) + (r[1].includes("**") ? 1 : 0)
-    + (want.every(t => tokens(r[0]).includes(t)) ? 3 : 0) - (r[6] ? 6 : 0);
+  const score = r => opensWith(text, r[1]) * 6 + (r[5] === "m" ? 0 : 1) + (r[1].includes("**") ? 1 : 0)
+    + (want.every(t => tokens(r[0]).includes(t)) ? 3 : 0) - (r[6] ? 20 : 0);
   const hits = rows.map((r, k) => [score(r), k, r]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
   return { meta, total: ids.length, hits: hits.slice(0, 30) };
 }

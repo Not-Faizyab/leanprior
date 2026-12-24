@@ -153,11 +153,22 @@ def fold(text):
     return " ".join(re.findall(r"\w+", "".join(c for c in flat if not unicodedata.combining(c)).lower()))
 
 
+def plain(name):
+    """Fold a theorem's name so that "Menger theorem" and "The Menger's theorem" agree."""
+    return re.sub(r"^the ", "", re.sub(r"\bs (?=\w)", "", fold(name)))
+
+
+def exact(title, doc):
+    """True when a docstring's bold heading is the theorem's name and nothing more."""
+    bold = re.match(r"\W*\*\*(.+?)\*\*", doc)
+    return bool(bold) and plain(bold[1]) == plain(title)
+
+
 def states(title, doc):
     """True when a docstring opens by naming the result, as in "**Frucht's theorem.** Every ..."."""
     bold = re.match(r"\W*\*\*(.+?)\*\*", doc)
-    head = fold(bold[1] if bold else re.split(r"[.:]\s", doc)[0][:80])
-    name = re.sub(r"^the ", "", fold(title))
+    head = plain(bold[1] if bold else re.split(r"[.:]\s", doc)[0][:80])
+    name = plain(title)
     return bool(name) and re.match(rf"(the |a |an )?((?!(?:by|using|from|via|see|cf|in|of|for|and|with) )\w+ )?{re.escape(name)}\b", head) is not None
 
 
@@ -212,7 +223,7 @@ class Site:
         with ThreadPoolExecutor(8) as pool:
             got = dict(zip(blocks, pool.map(lambda b: self.get(f"e/{b}.json"), blocks)))
         rows = [got[i // meta["block"]][i % meta["block"]] for i in ids]
-        rows.sort(key=lambda r: (r[6], not states(text, r[1]), r[5] == "m", not want <= tokens(words(r[0]))))
+        rows.sort(key=lambda r: (r[6], not exact(text, r[1]), not states(text, r[1]), r[5] == "m", not want <= tokens(words(r[0]))))
         kinds, hits = {"t": "theorem", "l": "lemma", "m": "module"}, []
         for name, doc, path, repo, line, kind, bad in rows[:limit]:
             repo, ref, _ = meta["repos"][repo]
@@ -245,7 +256,7 @@ def search(db, text, limit=10):
           + d.sorry * 4 LIMIT ?""", (q, max(200, limit)))
     keys = [c[0] for c in cur.description]
     hits = [dict(zip(keys, r)) for r in cur]
-    hits.sort(key=lambda h: (h["sorry"], is_private(h["stmt"]), h["kind"] not in ("theorem", "lemma") or not states(text, h["doc"])))
+    hits.sort(key=lambda h: (h["sorry"], is_private(h["stmt"]), not exact(text, h["doc"]), h["kind"] not in ("theorem", "lemma") or not states(text, h["doc"])))
     hits = hits[:limit]
     for h in hits:
         h["sorry"] = bool(h["sorry"])
