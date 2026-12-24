@@ -1,0 +1,3 @@
+# Repositories to always index, one owner/name per line. Open a pull request to add yours.
+TauCetiProject/TauCeti
+jpbald93/baranyai

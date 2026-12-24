@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Download repositories as source archives and index them. Nothing downloaded is executed."""
+import json, os, signal, sys, tempfile, time, urllib.request
+from concurrent.futures import ProcessPoolExecutor, as_completed
+import leanprior as L
+
+LIMIT = 80_000_000  # compressed bytes per repository
+SECONDS = 300       # download and parsing time per repository
+
+
+def too_slow(*_):
+    raise TimeoutError(f"took longer than {SECONDS} s")
+
+
+def fetch(repo):
+    signal.signal(signal.SIGALRM, too_slow)
+    signal.alarm(SECONDS)
+    try:
+        return download(repo)
+    finally:
+        signal.alarm(0)
+
+
+def download(repo):
+    name, branch = repo["name"], repo["branch"]
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "src.tar.gz")
+        req = urllib.request.Request(f"https://codeload.github.com/{name}/tar.gz/refs/heads/{branch}",
+                                     headers={"User-Agent": "lean-index"})
+        with urllib.request.urlopen(req, timeout=40) as r, open(path, "wb") as f:
+            size = 0
+            while chunk := r.read(1 << 18):
+                size += len(chunk)
+                if size > LIMIT:
+                    raise ValueError("archive too large")
+                f.write(chunk)
+        return L.rows_of((name, path))
+
+
+def main(listing, out, seconds):
+    repos = json.load(open(listing))
+    db = L.connect(out)
+    done = {r[0] for r in db.execute("SELECT name FROM repo")}
+    todo = [r for r in repos if r["name"] not in done]
+    start, ok, bad = time.time(), 0, []
+    with ProcessPoolExecutor(3) as pool:
+        jobs = {pool.submit(fetch, r): r for r in todo}
+        for j in as_completed(jobs):
+            r = jobs[j]
+            try:
+                L.add_repo(db, r["name"], r["branch"], r["stars"], j.result()); ok += 1
+            except Exception as e:
+                bad.append((r["name"], repr(e)[:90]))
+            if ok % 20 == 0:
+                db.commit(); print(ok, len(bad), int(time.time() - start), flush=True)
+            if time.time() - start > seconds:
+                pool.shutdown(wait=False, cancel_futures=True); break
+    db.commit()
+    print("indexed", ok, "failed", len(bad), bad[:12])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 1e9)

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leanprior: has this theorem been formalised?</title>
+<meta name="description" content="Search public Lean 4 projects, not only Mathlib, for theorems that have already been formalised.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Has this theorem been formalised in Lean?</h1>
+<form id="form" role="search">
+<label for="q">Theorem name or keywords</label>
+<div class="row"><input id="q" name="q" type="search" autocomplete="off" autofocus placeholder="Menger's theorem"><button>Search</button></div>
+</form>
+<p id="status" role="status"></p>
+<ol id="hits"></ol>
+<footer>
+<p>Results come from the source text of public Lean 4 projects. Nothing is compiled, so open the
+link and read the statement before relying on it. No result does not mean nobody has done it.</p>
+<p id="about"></p>
+</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
