@@ -1,11 +1,27 @@
 name: Rebuild search site
 on:
-  schedule: [{ cron: "17 3 * * *" }]
+  schedule:
+    - cron: "17 3 * * *"
+    - cron: "41 13 * * *"  # GitHub sometimes skips a scheduled run; this one rebuilds only if the first did not
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { build: "${{ steps.check.outputs.build }}" }
+    steps:
+      - id: check
+        env: { EVENT: "${{ github.event_name }}" }
+        run: |
+          built=$(curl -sSfL --retry 3 https://not-faizyab.github.io/leanprior/meta.json | jq -r .built || echo unknown)
+          if [ "$EVENT" = schedule ] && [ "$built" = "$(date -u +%F)" ]; then build=no; else build=yes; fi
+          echo "live site built $built, event $EVENT, build $build"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
   list:
+    needs: due
+    if: needs.due.outputs.build == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
