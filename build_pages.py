@@ -16,6 +16,17 @@ PAGE = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{about}">
 <link rel="canonical" href="{url}">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="leanprior">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{about}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://not-faizyab.github.io/leanprior/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A search box asking whether a theorem has been formalised in Lean">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>

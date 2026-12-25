@@ -178,6 +178,9 @@ class T(unittest.TestCase):
             with open(os.path.join(out, "theorems", pages[0]), encoding="utf-8") as f:
                 body = f.read()
             self.assertIn("A &amp; B theorem", body); self.assertIn("Foo.b", body)
+            self.assertIn('<meta property="og:title" content="A &amp; B theorem in Lean 4 | leanprior">', body)
+            for f in ("card.png", "icon.svg"):  # named in every page's sharing preview
+                self.assertTrue(os.path.exists(os.path.join(out, f)))
             slim = [r[1] for _, _, rows in L.rows_of(("a/b", src), True) for r in rows]
             self.assertEqual(slim, ["", "erdos_example"])
             hits = L.Site(pathlib.Path(out).as_uri()).search("erdos example")
