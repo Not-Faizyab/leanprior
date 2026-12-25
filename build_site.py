@@ -10,7 +10,29 @@ import collections, datetime, json, os, re, shutil, sys
 import leanprior as L
 
 SHARDS, BLOCK, HEAD = 4096, 128, L.HEAD
+BUDGET = 800_000_000  # GitHub Pages allows 1 GB, and the site must be able to grow between checks
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def shorten(text, size):
+    return text if len(text) <= size else text[:size].rsplit(" ", 1)[0] + " …"
+
+
+def weight(rows):
+    """Estimated size of the finished site in bytes: the entries, plus a third for the word index."""
+    return round(1.33 * sum(len(r[0].encode()) + len(r[1].encode()) + len(r[2].encode()) + 28 for r in rows))
+
+
+def fit(rows, budget=BUDGET):
+    """Shorten excerpts until the site fits its host, results without a bold name first. Never drops a result."""
+    for minor, size in ((True, 110), (True, 80), (False, 130), (False, 100), (False, 70)):
+        if weight(rows) <= budget:
+            break
+        for r in rows:
+            if not minor or "**" not in r[1]:
+                r[1] = shorten(r[1], size)
+        print(f"over the size budget: {'minor' if minor else 'all'} excerpts cut to {size} characters")
+    return rows
 
 
 def main(dbfiles, out):
@@ -28,7 +50,7 @@ def main(dbfiles, out):
             if not L.wanted(kind, doc, stmt):
                 continue
             size = 120 if kind == "module" else HEAD  # file introductions need only their title
-            head = doc if len(doc) <= size else doc[:size].rsplit(" ", 1)[0] + " …"
+            head = shorten(doc, size)
             key = hash((name, head, os.path.basename(path)))
             if key not in seen:
                 seen.add(key)
@@ -39,6 +61,7 @@ def main(dbfiles, out):
         bold = re.match(r"\W*\*\*(.+?)\*\*", r[1])
         return (r[6], r[5] == "m", not bold, L.plain(L.title_of(r[1]) or (bold and bold[1]) or ""), -repos[r[3]][2])
     rows.sort(key=order)
+    fit(rows)
     if os.path.isdir(out):
         shutil.rmtree(out)
     shutil.copytree(os.path.join(HERE, "site"), out)

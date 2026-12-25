@@ -5,7 +5,7 @@ Usage: build_index.py REPOS.json INDEX.db [SECONDS] [--named-only] [--part=0/4]
 --named-only keeps just what the search site shows, which needs far less memory and disk.
 --part=I/N handles every Nth repository starting at I, so that several machines can share the work.
 """
-import json, os, signal, sys, tempfile, time, urllib.request
+import json, os, signal, sys, tempfile, time, urllib.error, urllib.request
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import leanprior as L
 
@@ -28,13 +28,27 @@ def fetch(repo, named_only=False):
         signal.alarm(0)
 
 
+def reach(request, tries=4):
+    """Open a URL, trying again when the server is briefly unavailable."""
+    for left in reversed(range(tries)):
+        try:
+            return urllib.request.urlopen(request, timeout=40)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 and e.code != 429 or not left:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if not left:
+                raise
+        time.sleep(5 * (tries - left))
+
+
 def download(repo, named_only):
     name, branch = repo["name"], repo["branch"]
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "src.tar.gz")
         req = urllib.request.Request(f"https://codeload.github.com/{name}/tar.gz/refs/heads/{branch}",
                                      headers={"User-Agent": "lean-index"})
-        with urllib.request.urlopen(req, timeout=40) as r, open(path, "wb") as f:
+        with reach(req) as r, open(path, "wb") as f:
             size = 0
             while chunk := r.read(1 << 18):
                 size += len(chunk)

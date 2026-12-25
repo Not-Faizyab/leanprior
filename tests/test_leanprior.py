@@ -82,6 +82,15 @@ class T(unittest.TestCase):
                 else:
                     self.assertRaises(ValueError, L.rows_of, ("a/b", path))
 
+    def test_site_fits_its_host(self):
+        make = lambda: [["n", ("**Name.** " if i % 2 else "") + "word " * 30, "p", 0, 1, "t", 0] for i in range(100)]
+        full = build_site.weight(make())
+        self.assertEqual(build_site.fit(make(), full), make())
+        some = build_site.fit(make(), full * 0.9)
+        self.assertEqual((len(some), some[1][1]), (100, make()[1][1]))
+        self.assertLess(len(some[0][1]), len(make()[0][1]))
+        self.assertLessEqual(build_site.weight(build_site.fit(make(), full * 0.7)), full * 0.7)
+
     def test_names_only(self):
         self.assertEqual([build_pages.names_only(x) for x in ("Kutta–Joukowski theorem", "Lester's theorem", "Lee Hwa Chung theorem")],
                          ["Kutta Joukowski", "Lester", "Lee Hwa Chung"])

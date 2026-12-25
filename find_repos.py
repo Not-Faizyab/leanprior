@@ -22,9 +22,13 @@ def ask(query, page=1, tries=3, language="language:Lean"):
             if e.code == 422 and query.startswith("repo:"):
                 print("not found, skipped:", query[5:])
                 return []
-            if e.code not in (403, 429) or not left:
+            if e.code not in (403, 429, 500, 502, 503, 504) or not left:
                 raise
             time.sleep(61)
+        except (urllib.error.URLError, TimeoutError):
+            if not left:
+                raise
+            time.sleep(10)
 
 
 def main(out, days=14):

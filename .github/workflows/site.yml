@@ -42,7 +42,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: "index-*", merge-multiple: true }
       - run: python build_site.py public part0.db part1.db part2.db part3.db
-      - run: curl -sSfL -o 1000.yaml https://raw.githubusercontent.com/leanprover-community/mathlib4/master/docs/1000.yaml
+      - name: Get Mathlib's current theorem list, or use the spare copy
+        run: >
+          curl -sSfL --retry 6 --retry-all-errors --retry-delay 10 -o 1000.yaml
+          https://raw.githubusercontent.com/leanprover-community/mathlib4/master/docs/1000.yaml
+          || cp theorems.yaml 1000.yaml
       - run: python build_pages.py public 1000.yaml
       - name: Stop if the site is too large for GitHub Pages
         run: test "$(du -sm --apparent-size public | cut -f1)" -lt 950
