@@ -1,6 +1,6 @@
 {
   "name": "leanprior",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Search public Lean 4 projects for existing formalisations before starting a proof",
   "author": {
     "name": "Not-Faizyab"

@@ -8,7 +8,7 @@ import argparse, bisect, json, os, re, sqlite3, sys, tarfile, unicodedata, urlli
 from concurrent.futures import ThreadPoolExecutor
 from itertools import accumulate
 
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 SITE = "https://not-faizyab.github.io/leanprior"
 
 DECL = re.compile(
@@ -170,6 +170,14 @@ def exact(title, doc):
     return bool(bold) and plain(bold[1]) == plain(title)
 
 
+def rank(title, doc):
+    """How plainly a docstring states the theorem: 0 for "**Name.** ...", 1 for "**Name** in some form", 2 for
+    "**Name (variant).**", 3 when the name does not open it."""
+    if exact(title, doc):
+        return 0 if re.match(r"\W*\*\*[^*]+?(?:[.:]\s*\*\*|\*\*\s*[.:])", doc) else 1
+    return 2 if states(title, doc) else 3
+
+
 def states(title, doc):
     """True when a docstring opens by naming the result, as in "**Frucht's theorem.** Every ..."."""
     bold = re.match(r"\W*\*\*(.+?)\*\*", doc)
@@ -267,23 +275,27 @@ class Site:
         if not ids and tokens(words(text)) != want:  # a Lean name such as mulEquiv, rather than a person's such as McMillan
             text, want = words(text), tokens(words(text))
             titled, ids = self.match(text, want, ids_of, limit, reach)
-        if not ids:
-            # Gentlest repair first: a missing apostrophe ("mengers"), then words that match nothing, then unknown names.
-            trim = lambda t: t[:-1] if t.endswith("s") and ids_of(t[:-1]) else None
-            for repair in (trim, lambda t: None if ids_of(t) else trim(t) or correct(t, self.names()),
-                           lambda t: None if t in self.names() else trim(t) or correct(t, self.names())):
-                fixed = {t: fix for t in want if (fix := repair(t))}
-                other = " ".join(fixed.get(t, t) for t in fold(text).split())
-                titled, ids = self.match(other, tokens(other), ids_of, limit, reach) if fixed else ([], [])
-                if ids:
-                    text, want = other, tokens(other)
-                    self.note = f"Showing results for: {text}"
-                    break
+        # Gentlest repair first: a missing apostrophe ("mengers"), then words that match nothing, then unknown names.
+        trim = lambda t: t[:-1] if t.endswith("s") and ids_of(t[:-1]) else None
+        for repair in (trim, lambda t: None if ids_of(t) else trim(t) or correct(t, self.names()),
+                       lambda t: None if t in self.names() else trim(t) or correct(t, self.names())):
+            # Someone else may have made the same slip, so a few matches do not prove that the spelling is right.
+            if len(ids) >= (10 if repair is trim else 1):
+                break
+            fixed = {t: fix for t in want if (fix := repair(t))}
+            if not fixed:
+                continue
+            other = " ".join(fixed.get(t, t) for t in fold(text).split())
+            found = self.match(other, tokens(other), ids_of, limit, reach)
+            if len(found[1]) > 5 * len(ids):
+                (titled, ids), text, want = found, other, tokens(other)
+                self.note = f"Showing results for: {text}"
+                break
         blocks = sorted({i // meta["block"] for i in ids})
         with ThreadPoolExecutor(8) as pool:
             got = dict(zip(blocks, pool.map(lambda b: self.get(f"e/{b}.json"), blocks)))
         rows = [got[i // meta["block"]][i % meta["block"]] for i in ids]
-        rows.sort(key=lambda r: (r[6], not exact(text, r[1]), not states(text, r[1]), r[5] == "m", not want <= tokens(words(r[0]))))
+        rows.sort(key=lambda r: (r[6], rank(text, r[1]), r[5] == "m", not want <= tokens(words(r[0]))))
         kinds, hits = {"t": "theorem", "l": "lemma", "m": "module"}, []
         for name, doc, path, repo, line, kind, bad in rows[:limit]:
             repo, ref, _ = meta["repos"][repo]
@@ -322,7 +334,7 @@ def search(db, text, limit=10):
           + d.sorry * 4 LIMIT ?""", (q, max(200, limit)))
     keys = [c[0] for c in cur.description]
     hits = [dict(zip(keys, r)) for r in cur]
-    hits.sort(key=lambda h: (h["sorry"], is_private(h["stmt"]), not exact(text, h["doc"]), h["kind"] not in ("theorem", "lemma") or not states(text, h["doc"])))
+    hits.sort(key=lambda h: (h["sorry"], is_private(h["stmt"]), h["kind"] not in ("theorem", "lemma"), rank(text, h["doc"])))
     hits = hits[:limit]
     for h in hits:
         h["sorry"] = bool(h["sorry"])

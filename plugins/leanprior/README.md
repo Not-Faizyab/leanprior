@@ -1,7 +1,7 @@
 # leanprior for Claude Code
 
 Checks whether a theorem has already been formalised in Lean 4 before you spend time proving it. It searches theorem
-names and docstrings across more than 2,200 public Lean projects, not only Mathlib.
+names and docstrings across more than 5,000 public Lean projects, not only Mathlib.
 
 ## Install
 

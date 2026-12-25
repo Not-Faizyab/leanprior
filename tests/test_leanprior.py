@@ -123,6 +123,25 @@ class T(unittest.TestCase):
             for q in ("Euler theorem", "Euler's theorem", "the euler theorem"):
                 self.assertEqual(L.Site(pathlib.Path(out).as_uri()).search(q)[0]["name"], "wanted", q)
 
+    def test_plain_statements_rank_first(self):
+        docs = ["Menger's cube.", "**Menger's theorem (edge form).** x", "**Menger's theorem** in digraph form: x",
+                "**Menger's theorem.** x", "**Menger's theorem**: x"]
+        self.assertEqual([L.rank("Menger theorem", d) for d in docs], [3, 2, 1, 0, 0])
+
+    def test_shared_slips_are_still_repaired(self):
+        code = "/-- **Mengers theorem.** x -/\ntheorem slip : True := trivial\n" + "".join(
+            f"/-- **Menger's theorem.** Form {i}. -/\ntheorem good{i} : True := trivial\n" for i in range(12))
+        with tempfile.TemporaryDirectory() as d:
+            src, db, out = os.path.join(d, "src"), os.path.join(d, "i.db"), os.path.join(d, "out")
+            os.mkdir(src)
+            with open(os.path.join(src, "A.lean"), "w", encoding="utf-8") as f:
+                f.write(code)
+            con = L.connect(db); L.add_repo(con, "a/b", "main", 0, L.rows_of(("a/b", src))); con.commit(); con.close()
+            build_site.main([db], out)
+            site = L.Site(pathlib.Path(out).as_uri())
+            self.assertEqual((len(site.search("mengers theorem", 30)), site.note), (12, "Showing results for: menger theorem"))
+            self.assertEqual((len(site.search("Menger theorem", 30)), site.note), (12, ""))
+
     def test_spelling(self):
         self.assertEqual([L.near(*p, 2) for p in (("abc", "abc"), ("abc", "acb"), ("shroder", "schroder"), ("a", "bcde"))], [0, 1, 1, 3])
         names = {"schroder": 5, "baranyai": 2, "menger": 9, "hand": 99, "hahn": 7}

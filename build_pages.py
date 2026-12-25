@@ -115,7 +115,7 @@ def named(site, title, limit=20, only=None, skip=(), good=()):
     hits = [h for h in site.search(title, 10**6, reach=10**6)
             if h["kind"] != "module" and not h["sorry"] and L.states(title, h["doc"]) and (h["repo"], h["name"]) not in skip
             and (only is None or (h["repo"], h["name"]) in only)]
-    hits.sort(key=lambda h: ((h["repo"], h["name"]) not in good, not L.exact(title, h["doc"])))
+    hits.sort(key=lambda h: ((h["repo"], h["name"]) not in good, L.rank(title, h["doc"])))
     out, per = [], {}
     for h in hits:
         per[h["repo"]] = per.get(h["repo"], 0) + 1

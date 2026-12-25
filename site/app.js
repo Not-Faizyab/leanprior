@@ -19,11 +19,12 @@ const shard = (word, n) => {
   return h % n;
 };
 const plain = s => fold(s).replace(/\bs (?=\S)/g, "").replace(/^the /, "");
-// 2 when the bold heading is exactly the name, 1 when the docstring opens with it, else 0.
+// How plainly a docstring states the theorem: 3 for "**Name.** ...", 2 for "**Name** in some form",
+// 1 for "**Name (variant).**", 0 when the name does not open it.
 function opensWith(title, doc) {
   const bold = doc.match(/^[^\p{L}\p{N}]*\*\*(.+?)\*\*/u), name = plain(title);
   if (!name) return 0;
-  if (bold && plain(bold[1]) === name) return 2;
+  if (bold && plain(bold[1]) === name) return /^[^\p{L}\p{N}]*\*\*[^*]+?(?:[.:]\s*\*\*|\*\*\s*[.:])/u.test(doc) ? 3 : 2;
   const head = plain(bold ? bold[1] : doc.split(/[.:]\s/)[0].slice(0, 80)).replace(/^(a|an) /, "");
   if (/^(by|using|from|via|see|cf|in|of|for|and|with) /.test(head)) return 0;
   return (head + " ").startsWith(name + " ") || (head.replace(/^\S+ /, "") + " ").startsWith(name + " ") ? 1 : 0;
@@ -80,20 +81,22 @@ async function find(text, early) {
     text = split(text); want = tokens(text);
     ({ first, ids } = await match(text, want));
   }
-  if (!ids.length) {
-    // Gentlest repair first: a missing apostrophe ("mengers"), then words that match nothing, then unknown names.
+  // Gentlest repair first: a missing apostrophe ("mengers"), then words that match nothing, then unknown names.
+  if (ids.length < 10) {
     const names = await get("names.json"), empty = async t => !(await idsOf(t)).length;
     const trim = async t => t.endsWith("s") && !(await empty(t.slice(0, -1))) ? t.slice(0, -1) : null;
     const repairs = [trim,
       async t => (await empty(t)) ? (await trim(t)) || correct(t, names) : null,
       async t => Object.hasOwn(names, t) ? null : (await trim(t)) || correct(t, names)];
     for (const repair of repairs) {
+      // Someone else may have made the same slip, so a few matches do not prove that the spelling is right.
+      if (repair !== trim && ids.length) break;
       const fixed = new Map();
       for (const t of want) { const fix = await repair(t); if (fix) fixed.set(t, fix); }
       if (!fixed.size) continue;
       const other = fold(text).split(" ").map(t => fixed.get(t) || t).join(" ");
       const found = await match(other, tokens(other));
-      if (found.ids.length) {
+      if (found.ids.length > 5 * ids.length) {
         text = other; want = tokens(other); ({ first, ids } = found);
         note = `Showing results for “${other}”. `;
         break;
