@@ -804,3 +804,30 @@ Q105222412 miolini/xerj-math-formalizations five_color_theorem  # Five color the
 Q107535899 miolini/xerj-math-formalizations bochner_tube_theorem  # Bochner's tube theorem
 Q107709489 miolini/xerj-math-formalizations buchi_elgot_trakhtenbrot  # Büchi-Elgot-Trakhtenbrot theorem
 Q112659261 miolini/xerj-math-formalizations gamas_theorem  # Gamas's Theorem
+Q172298 pd4st8hb95-hub/gauss-bonnet-chern-lean isLasker  # Lasker–Noether theorem
+Q191693 pd4st8hb95-hub/gauss-bonnet-chern-lean singularPart_add_withDensity_rnDeriv_eq  # Lebesgue's decomposition theorem
+Q379048 lsernau/abc-lean riemann_roch  # Riemann–Roch theorem
+Q386292 gotrevor/lean-formalizations prime_number_theorem  # Prime number theorem
+Q909517 yawara/odd-order-submission feitThompson  # Feit–Thompson theorem
+Q927051 QuanyuTang/polya-dirichlet-simply-connected-formalization-Palomar-version riemann_mapping_theorem  # Riemann mapping theorem
+Q1191862 google-deepmind/formal-papers-2023 rouche_analyticOrderNatAt_sum  # Rouché's theorem
+Q1196729 gersh/ternary-goldbach-lean sum_Ioc_one_eq_sum_Ioc_zero  # Mertens's theorems
+Q1227702 tamnd/math3-lean dirichlet_unit_theorem  # Dirichlet's unit theorem
+Q1551745 pd4st8hb95-hub/gauss-bonnet-chern-lean invOf_add_mul_mul'  # Binomial inverse theorem
+Q1727461 pd4st8hb95-hub/gauss-bonnet-chern-lean mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero  # Intersecting secants theorem
+Q2226625 pd4st8hb95-hub/gauss-bonnet-chern-lean point_vsub_centroid_eq_smul_vsub  # Commandino's theorem
+Q2266397 pd4st8hb95-hub/gauss-bonnet-chern-lean mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi  # Intersecting chords theorem
+Q2267175 pd4st8hb95-hub/gauss-bonnet-chern-lean dist_sq_eq_mul_dist_of_tangent_and_secant  # Tangent-secant theorem
+Q4378868 google-deepmind/formal-papers-2025 phragmenLindelof_sector  # Phragmén–Lindelöf theorem
+Q4455037 1337isnot1337/solved-conjectures hardy_zeros  # Hardy's theorem
+Q4830725 pd4st8hb95-hub/gauss-bonnet-chern-lean ax_grothendieck_zeroLocus  # Ax–Grothendieck theorem
+Q4950096 pd4st8hb95-hub/gauss-bonnet-chern-lean nonempty_fixedPoints_of_inflationary  # Bourbaki–Witt theorem
+Q4971339 pd4st8hb95-hub/gauss-bonnet-chern-lean dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two  # British flag theorem
+Q5042898 miolini/xerj-math-formalizations carlsons_theorem  # Carlson's theorem
+Q5421989 pd4st8hb95-hub/gauss-bonnet-chern-lean exterior_angle_eq_angle_add_angle  # Exterior angle theorem
+Q5463860 pd4st8hb95-hub/gauss-bonnet-chern-lean commutator_inf_eq_focalSubgroup  # Focal subgroup theorem
+Q5638886 pd4st8hb95-hub/gauss-bonnet-chern-lean hahnEmbedding_isOrderedAddMonoid  # Hahn embedding theorem
+Q6795830 miolini/xerj-math-formalizations separating_axis_iff_proj_disjoint  # Separating axis theorem
+Q6813106 anotb/erdos-687-palomar mellin_inversion_bridge  # Mellin inversion theorem
+Q7510574 Visio-Vanitas/all-scales-eps-elliott siegelWalfisz  # Siegel–Walfisz theorem
+Q25099402 geoconuk/kolmogorov-arnold kolmogorov_arnold  # Kolmogorov–Arnold representation theorem

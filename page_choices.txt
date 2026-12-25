@@ -149,3 +149,6 @@ not Q4455023 cslib-community/cslib-frontier not_models_exp  # Sazonov's theorem
 not Q5507285 will1491/RiemannDynamics IsQCAnalytic.chainRule_exceptional_modulus_zero  # Fuglede's theorem
 not Q5005143 mingfengchen99/PlanarNikodym bocher_interior  # Bôcher's theorem
 not Q7140218 miolini/xerj-math-formalizations parthasarathy_theorem  # Parthasarathy's theorem
+not Q755991 primaryhosting/brockian-mathematics atiyah_singer_index_complex  # Atiyah–Singer index theorem
+not Q5005143 mingfengchen99/PlanarNikodym exists_variationJetDet_ne_zero  # Bôcher's theorem
+not Q5638112 miolini/xerj-math-formalizations finsler_hadwiger_euclidean  # Hadwiger's theorem
