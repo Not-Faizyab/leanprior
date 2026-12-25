@@ -2,9 +2,23 @@
 
 **Has this theorem already been formalised in Lean?**
 
-`leanprior` searches public Lean 4 projects, not only Mathlib, by theorem name and docstring.
+Before you spend a weekend proving something in Lean 4, check whether someone has done it. `leanprior` searches the
+theorem names and docstrings of more than 5,000 public Lean projects, not only Mathlib.
 
-**Search online: https://not-faizyab.github.io/leanprior/**
+**[Search online](https://not-faizyab.github.io/leanprior/)** · [Browse well-known theorems](https://not-faizyab.github.io/leanprior/theorems/) ·
+[Theorems not found in Lean](https://not-faizyab.github.io/leanprior/theorems/not-found.html)
+
+<a href="https://not-faizyab.github.io/leanprior/?q=Baranyai%27s%20theorem"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/search-dark.png">
+<img src="docs/search-light.png" width="700" alt="A search for Baranyai's theorem lists matching Lean results, each with its description and project">
+</picture></a>
+
+It started when a theorem that Mathlib's own list shows as missing turned out to be proved in another public project,
+where no search had shown it.
+
+- Forgives missing apostrophes and misspellings: "mengers theorem" and "Hanh Banach" both work.
+- Finds research papers formalised in [formal-papers](https://github.com/google-deepmind/formal-papers) by arXiv number.
+- No account, API key or tracking. The index is set to rebuild every day.
 
 ## Use it from an AI agent
 
