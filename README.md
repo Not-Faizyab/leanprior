@@ -13,8 +13,8 @@ theorem names and docstrings of more than 5,000 public Lean projects, not only M
 <img src="docs/search-light.png" width="700" alt="A search for Baranyai's theorem lists matching Lean results, each with its description and project">
 </picture></a>
 
-It started when a theorem that Mathlib's own list shows as missing turned out to be proved in another public project,
-where no search had shown it.
+It started when a theorem that Mathlib's own list shows as missing turned out to be proved in another public project.
+The web searches I tried first had not found it.
 
 - Forgives missing apostrophes and misspellings: "mengers theorem" and "Hanh Banach" both work.
 - Finds research papers formalised in [formal-papers](https://github.com/google-deepmind/formal-papers) by arXiv number.
