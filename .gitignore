@@ -5,3 +5,4 @@ repos.json
 build/
 *.egg-info/
 public/
+*.mcpb

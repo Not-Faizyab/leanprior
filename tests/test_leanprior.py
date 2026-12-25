@@ -222,7 +222,9 @@ class T(unittest.TestCase):
         server = json.loads((root / "server.json").read_text())
         plugin = json.loads((root / "plugins/leanprior/.claude-plugin/plugin.json").read_text())
         self.assertIn(f'version = "{L.VERSION}"', (root / "pyproject.toml").read_text())
-        self.assertEqual({server["version"], server["packages"][0]["version"], plugin["version"]}, {L.VERSION})
+        bundle = json.loads((root / "bundle/manifest.json").read_text())
+        self.assertEqual({server["version"], bundle["version"], plugin["version"]}, {L.VERSION})
+        self.assertIn(f"/download/v{L.VERSION}/leanprior.mcpb", server["packages"][0]["identifier"])
         self.assertIn(f"<!-- mcp-name: {server['name']} -->", (root / "README.md").read_text())
 
 if __name__ == "__main__": unittest.main()

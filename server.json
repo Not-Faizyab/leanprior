@@ -11,19 +11,11 @@
   },
   "packages": [
     {
-      "registryType": "pypi",
-      "identifier": "leanprior",
-      "version": "0.3.2",
-      "runtimeHint": "uvx",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Not-Faizyab/leanprior/releases/download/v0.3.2/leanprior.mcpb",
       "transport": {
         "type": "stdio"
-      },
-      "packageArguments": [
-        {
-          "type": "positional",
-          "value": "mcp"
-        }
-      ]
+      }
     }
   ]
 }

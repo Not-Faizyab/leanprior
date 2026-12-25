@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.3",
+  "name": "leanprior",
+  "display_name": "leanprior",
+  "version": "0.3.2",
+  "description": "Check whether a theorem has already been formalised in a public Lean 4 project",
+  "long_description": "Before you or Claude start a Lean proof, find out whether someone has already done it. leanprior searches the theorem names and descriptions of thousands of public Lean 4 projects, not only Mathlib.\n\nIt matches names and descriptions and compiles nothing, so a result is a lead to open and check.\n\nNeeds Python 3.9 or newer. No account or API key. Searches fetch static files from not-faizyab.github.io.",
+  "author": { "name": "Not-Faizyab", "url": "https://github.com/Not-Faizyab" },
+  "repository": { "type": "git", "url": "https://github.com/Not-Faizyab/leanprior.git" },
+  "homepage": "https://not-faizyab.github.io/leanprior/",
+  "documentation": "https://github.com/Not-Faizyab/leanprior#readme",
+  "support": "https://github.com/Not-Faizyab/leanprior/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "python",
+    "entry_point": "server/leanprior.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": ["${__dirname}/server/leanprior.py", "mcp"],
+      "platform_overrides": { "win32": { "command": "python" } }
+    }
+  },
+  "tools_generated": true,
+  "keywords": ["lean", "lean4", "mathlib", "theorem proving", "formal verification"],
+  "license": "MIT",
+  "privacy_policies": ["https://github.com/Not-Faizyab/leanprior/blob/main/PRIVACY.md"],
+  "compatibility": { "platforms": ["darwin", "linux", "win32"], "runtimes": { "python": ">=3.9" } }
+}
