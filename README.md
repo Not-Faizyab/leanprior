@@ -41,8 +41,6 @@ claude mcp add leanprior -- uvx --from git+https://github.com/Not-Faizyab/leanpr
 For other clients, use the command `uvx` with the arguments
 `--from git+https://github.com/Not-Faizyab/leanprior leanprior mcp`.
 
-In Claude Desktop, download [leanprior.mcpb](https://github.com/Not-Faizyab/leanprior/releases/latest/download/leanprior.mcpb) and open it. It needs Python 3.9 or newer on your computer.
-
 ## Use it from the command line
 
 ```
